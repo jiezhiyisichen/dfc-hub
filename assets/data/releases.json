@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T00:30:43.586Z",
+  "generatedAt": "2026-11-29T03:10:58.281Z",
   "source": {
     "tool": "jiezhiyisichen/DFC-Map-Creation-Tool",
     "api": "https://api.github.com",
@@ -8,58 +8,58 @@
       "api": "https://gitee.com/api/v5",
       "enabled": true,
       "ok": true,
-      "mergedAssets": 16,
+      "mergedAssets": 17,
       "extraReleases": 0,
       "primary": false
     }
   },
   "counts": {
-    "all": 18,
-    "release": 7,
+    "all": 19,
+    "release": 8,
     "beta": 11,
     "preview": 0,
-    "hotfix": 2,
+    "hotfix": 3,
     "major": 2,
     "unstable": 0
   },
   "latest": {
     "release": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6-stable",
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6.2-hotfix",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.6-stable",
-      "version": "5.6-stable",
+      "tag": "v5.6.2-hotfix",
+      "version": "5.6.2-hotfix",
       "channel": "release",
-      "hotfix": false,
-      "major": true,
+      "hotfix": true,
+      "major": false,
       "unstable": false,
-      "name": "v5.6 稳定版 —— SSS 聚光灯定稿（重大更新）",
-      "publishedAt": "2026-11-21T03:55:35Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.6-stable",
+      "name": "v5.6.2 紧急修复（显示器崩溃 / 中继器延迟）",
+      "publishedAt": "2026-11-29T03:09:13Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.6.2-hotfix",
       "prerelease": false,
       "draft": false,
       "assets": [
         {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.6.jar",
+          "name": "jiezhi-1.12.2-dfcmaptools-5.6.2.jar",
           "kind": "tool",
-          "size": 461545,
-          "downloads": 15,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6-stable/jiezhi-1.12.2-dfcmaptools-5.6.jar",
-          "updatedAt": "2026-11-21T03:55:37Z",
+          "size": 465680,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.2-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.2.jar",
+          "updatedAt": "2026-11-29T03:09:16Z",
           "mirrors": [
             {
               "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.6-stable/jiezhi-1.12.2-dfcmaptools-5.6.jar"
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.6.2-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.2.jar"
             }
           ]
         }
       ],
-      "notes": "v5.6-stable —— 重大更新：SSS 屏幕空间聚光灯定稿\n\n- SSS 屏幕空间聚光灯（DepthDebugPass）：基于深度图 + 逆视图矩阵的世界重建，\n  三种灯型全部动态出光 —— 立杆（2 束对扫 35°/55°·8 格）、吊装（垂直向下 45°/75°·10 格）、\n  挂壁（单束贴墙画圆 15°/45°·10 格，圆心在灯口、SEEP=0.2）；\n  挂壁不打射线、无裁剪平面（trace 提前 return），Z-Buffer 兜底防切碎防闪烁。\n- 旋转警示灯三件套：alarm_light / alarm_console / alarm_connector（全 TESR 外形 + 光锥）。\n- 灯圈（整格发光方块 + 原版 tint 着色 + 自绘彩色光晕，16 级亮度）。\n- 告警联动：AlertRules 统一告警映射，灯自动读屏取数。\n- 激光屏独立面板、入游提示、高级红石中继器（1~1200 tick 状态机）。\n\n- 相机基准改用眼位（posY + getEyeHeight()），修复所有光斑整体上浮 1.62 格。\n- GLSL 源码强制纯 ASCII（中文注释曾导致 NVIDIA 前端整段拒收、全屏无光）。\n- 圆心必须在灯口水平面：任何下移都会让光斑只扫下半圆。\n\n- 排查日志停用（保留注释体可随时恢复）；版本锁定 5.6。\n\n\n\n---\n\n**构建验证**：BUILD SUCCESSFUL · ProGuard · Seal self-check OK · StackMap OK · 自测 909/909 ALL GREEN。\n**mods 文件名**：`jiezhi-1.12.2-dfcmaptools-5.6.jar`",
-      "notesText": "v5.6 stable —— 重大更新：SSS 屏幕空间聚光灯定稿 SSS 屏幕空间聚光灯（DepthDebugPass）：基于深度图 + 逆视图矩阵的世界重建， 三种灯型全部动态出光 —— 立杆（2 束对扫 35°/55°·8 格）、吊装（垂直向下 45°/75°·10 格）、 挂壁（单束贴墙画圆 15°/45°·10 格，圆心在灯口、SEEP=0.2）； 挂壁不打射线、无裁剪平面（trace 提前 return），Z Buffer 兜底防切碎防闪烁。 旋转警示灯三件套：alarm_light / alarm_console / alarm_connector（全 TESR 外形 + 光锥）。 灯圈（整格发光方块 + 原版 tint 着色 + 自绘彩色光晕，16 级亮度）。 告警联动：AlertRules 统一告警映射，灯自动读屏取数。 激光屏独立面板、入游提示、高级红石中继器（1 1200 tick 状态机）。 相机基准改用眼位（posY + getEyeHeight()），修复所有光斑整体上浮 1.62 格。 GLSL 源码强制纯 ASCII（中文注释曾导致 NVIDIA 前端整段拒收、全屏无光）。 圆心必须在灯口水平面：任何下移都会让光斑只扫下半圆。 排查日志停用（保留注释体可随时恢复）；版本锁定 5.6。 构建验证 ：BUILD SUCCESSFUL · ProGuard · Seal self check OK · StackMap OK · 自测 909/909 ALL GREEN。 mods 文件名 ： jiezhi 1.12.2 dfcmaptools 5.6.jar",
-      "notesHtml": "<p>v5.6-stable —— 重大更新：SSS 屏幕空间聚光灯定稿</p>\n<ul>\n<li>SSS 屏幕空间聚光灯（DepthDebugPass）：基于深度图 + 逆视图矩阵的世界重建， 三种灯型全部动态出光 —— 立杆（2 束对扫 35°/55°·8 格）、吊装（垂直向下 45°/75°·10 格）、 挂壁（单束贴墙画圆 15°/45°·10 格，圆心在灯口、SEEP=0.2）； 挂壁不打射线、无裁剪平面（trace 提前 return），Z-Buffer 兜底防切碎防闪烁。</li>\n<li>旋转警示灯三件套：alarm_light / alarm_console / alarm_connector（全 TESR 外形 + 光锥）。</li>\n<li>灯圈（整格发光方块 + 原版 tint 着色 + 自绘彩色光晕，16 级亮度）。</li>\n<li>告警联动：AlertRules 统一告警映射，灯自动读屏取数。</li>\n<li>激光屏独立面板、入游提示、高级红石中继器（1~1200 tick 状态机）。</li>\n</ul>\n<ul>\n<li>相机基准改用眼位（posY + getEyeHeight()），修复所有光斑整体上浮 1.62 格。</li>\n<li>GLSL 源码强制纯 ASCII（中文注释曾导致 NVIDIA 前端整段拒收、全屏无光）。</li>\n<li>圆心必须在灯口水平面：任何下移都会让光斑只扫下半圆。</li>\n</ul>\n<ul>\n<li>排查日志停用（保留注释体可随时恢复）；版本锁定 5.6。</li>\n</ul>\n<p><strong>构建验证</strong>：BUILD SUCCESSFUL · ProGuard · Seal self-check OK · StackMap OK · 自测 909/909 ALL GREEN。</p>\n<p><strong>mods 文件名</strong>：<code>jiezhi-1.12.2-dfcmaptools-5.6.jar</code></p>",
+      "notes": "## 紧急修复 v5.6.2\n\n**症状**：进入世界后显示器自检走到 `ready` 就不再往下走，随后游戏崩溃。\n\ncrash 报告：\n\n```\njava.nio.BufferOverflowException\n  at java.nio.DirectIntBufferU.put\n  at com.jiezhimod.client.dfc.ScreenCanvas.uploadIfDirty\n```\n\n**根因**：脏矩形上传每轮都现取 int 视图 `uploadBuf.asIntBuffer()`，而视图容量 =\n**建视图那一刻**父缓冲的 `remaining()/4`；上一轮为了让 GL 只读脏矩形把父缓冲\n`limit` 收成了 `w*h*4`，于是下一次视图容量只剩上一块脏矩形那么大，\n再传一块更大的区域就 `put()` 越界，渲染线程直接崩。\n启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。\n\n**修法**：int 视图只建一次（`uploadIntBuf`）+ 每轮 `clear()`；父缓冲 `limit`\n用完立即还原；脏矩形算出非法范围时退回整屏上传。\n\n---\n\n## 同时包含 v5.6.1（上一版未单独发布）\n\n**高级红石中继器\"改好的延迟自己变回默认\"**\n\n`TileEntity.shouldRefresh()` 对非原版类默认是 `oldState != newState`，而中继器每走一个\n红石沿都要写 `POWERED / LOCKED / INPUT` —— 每次写状态，方块实体就被销毁重建，\n`delay` 回到默认 2 tick、计时器清零。\n中继器 / 灯圈（每档 `LEVEL`）/ 警示灯（每次 `ON`）三处覆写 `shouldRefresh`，\n只在方块被换掉时才丢弃方块实体。\n\n界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、\n切换单位会把输入打回原值、方块实体被构造期缓存成 `final`。\n改延时改为自己发 `SPacketUpdateTileEntity`（`notifyBlockUpdate` 只带方块状态），\n并新增\"打开界面请求权威值\"，镜像过期也能立刻纠正。\n\n---\n\n## 显示器稳定度口径 + 局部刷新（v5.6）\n\n- **显示**走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 **2000.00%**）。\n- **告警**另按当前在线台数归一（`full = min(20, 台数×5)`），打掉一台 SL 后 15/15 仍是正常，\n  不再误报 75% / 50% 危急；阈值放宽到 `<50%` 危急、`<80%` 警告。\n- **性能**：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、\n  脏矩形上传（`glTexSubImage2D` 只传变化区，从 1.7MB 降到几十 KB）。\n\n## 校验\n\n`build` → ProGuard → seal（`self-check OK`）→ `check_stackmap` OK → `SEAL OK`\n→ 离线自测 **913 条 ALL GREEN（EXIT=0）** → 画面导出 `PARTIAL REPAINT diff=0` / `WRAP OK`。\n\n对应 commit `8ae6edd`，tag `v5.6.2-hotfix`。\n",
+      "notesText": "紧急修复 v5.6.2 症状 ：进入世界后显示器自检走到 ready 就不再往下走，随后游戏崩溃。 crash 报告： 根因 ：脏矩形上传每轮都现取 int 视图 uploadBuf.asIntBuffer() ，而视图容量 = 建视图那一刻 父缓冲的 remaining()/4 ；上一轮为了让 GL 只读脏矩形把父缓冲 limit 收成了 w h 4 ，于是下一次视图容量只剩上一块脏矩形那么大， 再传一块更大的区域就 put() 越界，渲染线程直接崩。 启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。 修法 ：int 视图只建一次（ uploadIntBuf ）+ 每轮 clear() ；父缓冲 limit 用完立即还原；脏矩形算出非法范围时退回整屏上传。 同时包含 v5.6.1（上一版未单独发布） 高级红石中继器\"改好的延迟自己变回默认\" TileEntity.shouldRefresh() 对非原版类默认是 oldState != newState ，而中继器每走一个 红石沿都要写 POWERED / LOCKED / INPUT —— 每次写状态，方块实体就被销毁重建， delay 回到默认 2 tick、计时器清零。 中继器 / 灯圈（每档 LEVEL ）/ 警示灯（每次 ON ）三处覆写 shouldRefresh ， 只在方块被换掉时才丢弃方块实体。 界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、 切换单位会把输入打回原值、方块实体被构造期缓存成 final 。 改延时改为自己发 SPacketUpdateTileEntity （ notifyBlockUpdate 只带方块状态）， 并新增\"打开界面请求权威值\"，镜像过期也能立刻纠正。 显示器稳定度口径 + 局部刷新（v5.6） 显示 走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 2000.00% ）。 告警 另按当前在线台数归一（ full = min(20, 台数×5) ），打掉一台 SL 后 15/15 仍是正常， 不再误报 75% / 50% 危急；阈值放宽到 <50% 危急、 <80% 警告。 性能 ：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、 脏矩形上传（ glTexSubImage2D 只传变化区，从 1.7MB 降到几十 KB）。 校验 build → ProGuard → seal（ self check OK ）→ check_stackmap OK → SEAL OK → 离线自测 913 条 ALL GREEN（EXIT=0） → 画面导出 PARTIAL REPAINT diff=0 / WRAP OK 。 对应 commit 8ae6edd ，tag v5.6.2 hotfix 。",
+      "notesHtml": "<h4>紧急修复 v5.6.2</h4>\n<p><strong>症状</strong>：进入世界后显示器自检走到 <code>ready</code> 就不再往下走，随后游戏崩溃。</p>\n<p>crash 报告：</p>\n<pre class=\"notes-pre\"><code>java.nio.BufferOverflowException\n  at java.nio.DirectIntBufferU.put\n  at com.jiezhimod.client.dfc.ScreenCanvas.uploadIfDirty</code></pre>\n<p><strong>根因</strong>：脏矩形上传每轮都现取 int 视图 <code>uploadBuf.asIntBuffer()</code>，而视图容量 =</p>\n<p><strong>建视图那一刻</strong>父缓冲的 <code>remaining()/4</code>；上一轮为了让 GL 只读脏矩形把父缓冲</p>\n<p><code>limit</code> 收成了 <code>w*h*4</code>，于是下一次视图容量只剩上一块脏矩形那么大，</p>\n<p>再传一块更大的区域就 <code>put()</code> 越界，渲染线程直接崩。</p>\n<p>启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。</p>\n<p><strong>修法</strong>：int 视图只建一次（<code>uploadIntBuf</code>）+ 每轮 <code>clear()</code>；父缓冲 <code>limit</code></p>\n<p>用完立即还原；脏矩形算出非法范围时退回整屏上传。</p>\n<h4>同时包含 v5.6.1（上一版未单独发布）</h4>\n<p><strong>高级红石中继器&quot;改好的延迟自己变回默认&quot;</strong></p>\n<p><code>TileEntity.shouldRefresh()</code> 对非原版类默认是 <code>oldState != newState</code>，而中继器每走一个</p>\n<p>红石沿都要写 <code>POWERED / LOCKED / INPUT</code> —— 每次写状态，方块实体就被销毁重建，</p>\n<p><code>delay</code> 回到默认 2 tick、计时器清零。</p>\n<p>中继器 / 灯圈（每档 <code>LEVEL</code>）/ 警示灯（每次 <code>ON</code>）三处覆写 <code>shouldRefresh</code>，</p>\n<p>只在方块被换掉时才丢弃方块实体。</p>\n<p>界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、</p>\n<p>切换单位会把输入打回原值、方块实体被构造期缓存成 <code>final</code>。</p>\n<p>改延时改为自己发 <code>SPacketUpdateTileEntity</code>（<code>notifyBlockUpdate</code> 只带方块状态），</p>\n<p>并新增&quot;打开界面请求权威值&quot;，镜像过期也能立刻纠正。</p>\n<h4>显示器稳定度口径 + 局部刷新（v5.6）</h4>\n<ul>\n<li><strong>显示</strong>走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 <strong>2000.00%</strong>）。</li>\n<li><strong>告警</strong>另按当前在线台数归一（<code>full = min(20, 台数×5)</code>），打掉一台 SL 后 15/15 仍是正常， 不再误报 75% / 50% 危急；阈值放宽到 <code>&lt;50%</code> 危急、<code>&lt;80%</code> 警告。</li>\n<li><strong>性能</strong>：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、 脏矩形上传（<code>glTexSubImage2D</code> 只传变化区，从 1.7MB 降到几十 KB）。</li>\n</ul>\n<h4>校验</h4>\n<p><code>build</code> → ProGuard → seal（<code>self-check OK</code>）→ <code>check_stackmap</code> OK → <code>SEAL OK</code></p>\n<p>→ 离线自测 <strong>913 条 ALL GREEN（EXIT=0）</strong> → 画面导出 <code>PARTIAL REPAINT diff=0</code> / <code>WRAP OK</code>。</p>\n<p>对应 commit <code>8ae6edd</code>，tag <code>v5.6.2-hotfix</code>。</p>",
       "mirrors": {
         "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.6-stable",
-          "tag": "v5.6-stable"
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.6.2-hotfix",
+          "tag": "v5.6.2-hotfix"
         }
       }
     },
@@ -105,128 +105,129 @@
     },
     "preview": null,
     "hotfix": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v3.9.4-beta",
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6.2-hotfix",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v3.9.4-beta",
-      "version": "3.9.4-beta",
-      "channel": "beta",
+      "tag": "v5.6.2-hotfix",
+      "version": "5.6.2-hotfix",
+      "channel": "release",
       "hotfix": true,
       "major": false,
       "unstable": false,
-      "name": "v3.9.4 · 紧急修复：底纹/密码盘/弹窗三态",
-      "publishedAt": "2026-10-20T14:57:57Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v3.9.4-beta",
-      "prerelease": true,
-      "draft": false,
-      "assets": [
-        {
-          "name": "jiezhi-1.12.2-dfcmaptools-3.9.4.jar",
-          "kind": "tool",
-          "size": 274154,
-          "downloads": 3,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v3.9.4-beta/jiezhi-1.12.2-dfcmaptools-3.9.4.jar",
-          "updatedAt": "2026-10-20T14:58:02Z",
-          "mirrors": [
-            {
-              "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v3.9.4-beta/jiezhi-1.12.2-dfcmaptools-3.9.4.jar"
-            }
-          ]
-        }
-      ],
-      "notes": "## 3.9.4 — 紧急修复：界面底纹 / 密码盘 / 弹窗三态 / 倒计时单位\n\n### ① 界面底纹：彻底收敛到原版 `Gui.drawRect`\n\n3.9.2 把填充改成\"逐行四边形\"后，密码控制台**仍然鼠标出现、界面一片空白**。\n这次不再在自绘路径上试：**圆角矩形直接退化成原版 `Gui.drawRect`** ——\n全游戏每个 GUI 的底纹都走它，不可能出错。圆角以后用贴图做（贴图不经过 Tessellator）。\n\n额外给 `GuiPasswordConsole` 的绘制加了 try/catch：万一还有别的异常，\n屏幕上会直接显示 `GUI paint error: …` 并写日志，**不再是一片空白**。\n\n### ② 密码盘面板：加纯色兜底\n\n3.9.2 之后底座（模型）能看到了，但**顶面面板仍不显示**。\n现在拿不到画布纹理时，**用 `POSITION_COLOR + GL_QUADS` 画一块深色顶面**\n（TESR 里这条路确认可用，DFC 外壳就是它），并打 `[KeypadRender]` 日志说明原因。\n\n### ③ 弹窗三态（不再整块盖住核心数据）\n\n| 状态 | 判据 | 表现 |\n| --- | --- | --- |\n| 熔毁预警 | `explosionIn > 0` 且尚未坍缩 | 大弹窗（红）+ 倒计时 |\n| 引爆 | `detonation == true` | 大弹窗（橙） |\n| **熔毁进行中** | `collapsing > 0` | **顶部 20px 小条**，左右轻微摆动 + 扫光，只盖标题栏 |\n\n- 文案按反馈改掉「至储备仓库」→「**立即撤离或紧急关机**」。\n- **预警为什么看 `explosionIn`**：作者时序是\"达到熔毁温度 → 先走预警倒计时 → 结束后坍缩度才 > 0\"。\n  只盯 `collapsing > 0` 会整段漏掉最该警告的那两分钟。\n\n### ④ 倒计时单位：从读数自动校准\n\n`explosionIn` / `detonationTimer` 在作者代码里没有单位注释（秒 / tick 差 20 倍）。\n现在服务端比较前后两次读数：**每秒掉约 20 个 = tick 计时**、**约 1 个 = 秒计时**，\n算成秒数随快照下发。你说的\"引爆 30 秒\"会在实机自动对上，不用手写换算。\n\n### 校验\n\n- 自测 **629 PASS / 0 FAIL**（三态判定 / 单位校准 / 秒换算）\n- 离屏导出新增 `dfc_canvas_banner_active_strip.png`\n- `check_stackmap` OK ｜ `TestMain` SEAL OK ｜ 资源 39 条\n\n### ⚠️ 本轮**没有**包含的东西\n\n**折线图显示器**（温度 / 发电量双图）**没做** —— 它需要新方块 + 新页面 + 历史采样缓冲，\n规模与上一轮的弹窗系统相当。先把上面这些会挡住玩的问题修掉，下一轮专门做图表，\n避免又出现\"半成品\"。\n\n### 需要实机确认\n\n1. 密码控制台右键：**界面有没有出来**（出不来时屏幕上会显示 `GUI paint error: …`，请截图给我）；\n2. 密码盘：顶面是不是有一块面板（哪怕是纯色兜底）；\n3. 拉引爆器：倒计时是不是 **30 秒** 左右；熔毁进行中是否只剩顶部小条；\n4. 日志关键字：`[GuiPasswordConsole]` / `[KeypadRender]` / `[DFC] detonation started`。\n\n源码镜像：GitHub `jiezhiyisichen/DFC-Map-Creation-Tool` ｜ Gitee `yi-sichen-jiezhi/DFC-Map-Creation-Tool`\n",
-      "notesText": "3.9.4 — 紧急修复：界面底纹 / 密码盘 / 弹窗三态 / 倒计时单位 ① 界面底纹：彻底收敛到原版 Gui.drawRect 3.9.2 把填充改成\"逐行四边形\"后，密码控制台 仍然鼠标出现、界面一片空白 。 这次不再在自绘路径上试： 圆角矩形直接退化成原版 Gui.drawRect —— 全游戏每个 GUI 的底纹都走它，不可能出错。圆角以后用贴图做（贴图不经过 Tessellator）。 额外给 GuiPasswordConsole 的绘制加了 try/catch：万一还有别的异常， 屏幕上会直接显示 GUI paint error: … 并写日志， 不再是一片空白 。 ② 密码盘面板：加纯色兜底 3.9.2 之后底座（模型）能看到了，但 顶面面板仍不显示 。 现在拿不到画布纹理时， 用 POSITION_COLOR + GL_QUADS 画一块深色顶面 （TESR 里这条路确认可用，DFC 外壳就是它），并打 [KeypadRender] 日志说明原因。 ③ 弹窗三态（不再整块盖住核心数据） 状态 判据 表现 熔毁预警 explosionIn 0 且尚未坍缩 大弹窗（红）+ 倒计时 引爆 detonation == true 大弹窗（橙） 熔毁进行中 collapsing 0 顶部 20px 小条 ，左右轻微摆动 + 扫光，只盖标题栏 文案按反馈改掉「至储备仓库」→「 立即撤离或紧急关机 」。 预警为什么看 explosionIn ：作者时序是\"达到熔毁温度 → 先走预警倒计时 → 结束后坍缩度才 0\"。 只盯 collapsing 0 会整段漏掉最该警告的那两分钟。 ④ 倒计时单位：从读数自动校准 explosionIn / detonationTimer 在作者代码里没有单位注释（秒 / tick 差 20 倍）。 现在服务端比较前后两次读数： 每秒掉约 20 个 = tick 计时 、 约 1 个 = 秒计时 ， 算成秒数随快照下发。你说的\"引爆 30 秒\"会在实机自动对上，不用手写换算。 校验 自测 629 PASS / 0 FAIL （三态判定 / 单位校准 / 秒换算） 离屏导出新增 dfc_canvas_banner_active_strip.png check_stackmap OK ｜ TestMain SEAL OK ｜ 资源 39 条 ⚠️ 本轮 没有 包含的东西 折线图显示器 （温度 / 发电量双图） 没做 —— 它需要新方块 + 新页面 + 历史采样缓冲， 规模与上一轮的弹窗系统相当。先把上面这些会挡住玩的问题修掉，下一轮专门做图表， 避免又出现\"半成品\"。 需要实机确认 1. 密码控制台右键： 界面有没有出来 （出不来时屏幕上会显示 GUI paint error: … ，请截图给我）； 2. 密码盘：顶面是不是有一块面板（哪怕是纯色兜底）； 3. 拉引爆器：倒计时是不是 30 秒 左右；熔毁进行中是否只剩顶部小条； 4. 日志关键字： [GuiPasswordConsole] / [KeypadRender] / [DFC] detonation started 。 源码镜像：GitHub jiezhiyisichen/DFC Map Creation Tool ｜ Gitee yi sichen jiezhi/DFC Map Creation Tool",
-      "notesHtml": "<h4>3.9.4 — 紧急修复：界面底纹 / 密码盘 / 弹窗三态 / 倒计时单位</h4>\n<h5>① 界面底纹：彻底收敛到原版 <code>Gui.drawRect</code></h5>\n<p>3.9.2 把填充改成&quot;逐行四边形&quot;后，密码控制台<strong>仍然鼠标出现、界面一片空白</strong>。</p>\n<p>这次不再在自绘路径上试：<strong>圆角矩形直接退化成原版 <code>Gui.drawRect</code></strong> ——</p>\n<p>全游戏每个 GUI 的底纹都走它，不可能出错。圆角以后用贴图做（贴图不经过 Tessellator）。</p>\n<p>额外给 <code>GuiPasswordConsole</code> 的绘制加了 try/catch：万一还有别的异常，</p>\n<p>屏幕上会直接显示 <code>GUI paint error: …</code> 并写日志，<strong>不再是一片空白</strong>。</p>\n<h5>② 密码盘面板：加纯色兜底</h5>\n<p>3.9.2 之后底座（模型）能看到了，但<strong>顶面面板仍不显示</strong>。</p>\n<p>现在拿不到画布纹理时，<strong>用 <code>POSITION_COLOR + GL_QUADS</code> 画一块深色顶面</strong></p>\n<p>（TESR 里这条路确认可用，DFC 外壳就是它），并打 <code>[KeypadRender]</code> 日志说明原因。</p>\n<h5>③ 弹窗三态（不再整块盖住核心数据）</h5>\n<table><thead><tr><th>状态</th><th>判据</th><th>表现</th></tr></thead><tbody><tr><td>熔毁预警</td><td><code>explosionIn &gt; 0</code> 且尚未坍缩</td><td>大弹窗（红）+ 倒计时</td></tr><tr><td>引爆</td><td><code>detonation == true</code></td><td>大弹窗（橙）</td></tr><tr><td><strong>熔毁进行中</strong></td><td><code>collapsing &gt; 0</code></td><td><strong>顶部 20px 小条</strong>，左右轻微摆动 + 扫光，只盖标题栏</td></tr></tbody></table>\n<ul>\n<li>文案按反馈改掉「至储备仓库」→「<strong>立即撤离或紧急关机</strong>」。</li>\n<li><strong>预警为什么看 <code>explosionIn</code></strong>：作者时序是&quot;达到熔毁温度 → 先走预警倒计时 → 结束后坍缩度才 &gt; 0&quot;。 只盯 <code>collapsing &gt; 0</code> 会整段漏掉最该警告的那两分钟。</li>\n</ul>\n<h5>④ 倒计时单位：从读数自动校准</h5>\n<p><code>explosionIn</code> / <code>detonationTimer</code> 在作者代码里没有单位注释（秒 / tick 差 20 倍）。</p>\n<p>现在服务端比较前后两次读数：<strong>每秒掉约 20 个 = tick 计时</strong>、<strong>约 1 个 = 秒计时</strong>，</p>\n<p>算成秒数随快照下发。你说的&quot;引爆 30 秒&quot;会在实机自动对上，不用手写换算。</p>\n<h5>校验</h5>\n<ul>\n<li>自测 <strong>629 PASS / 0 FAIL</strong>（三态判定 / 单位校准 / 秒换算）</li>\n<li>离屏导出新增 <code>dfc_canvas_banner_active_strip.png</code></li>\n<li><code>check_stackmap</code> OK ｜ <code>TestMain</code> SEAL OK ｜ 资源 39 条</li>\n</ul>\n<h5>⚠️ 本轮<strong>没有</strong>包含的东西</h5>\n<p><strong>折线图显示器</strong>（温度 / 发电量双图）<strong>没做</strong> —— 它需要新方块 + 新页面 + 历史采样缓冲，</p>\n<p>规模与上一轮的弹窗系统相当。先把上面这些会挡住玩的问题修掉，下一轮专门做图表，</p>\n<p>避免又出现&quot;半成品&quot;。</p>\n<h5>需要实机确认</h5>\n<ul>\n<li>密码控制台右键：<strong>界面有没有出来</strong>（出不来时屏幕上会显示 <code>GUI paint error: …</code>，请截图给我）；</li>\n<li>密码盘：顶面是不是有一块面板（哪怕是纯色兜底）；</li>\n<li>拉引爆器：倒计时是不是 <strong>30 秒</strong> 左右；熔毁进行中是否只剩顶部小条；</li>\n<li>日志关键字：<code>[GuiPasswordConsole]</code> / <code>[KeypadRender]</code> / <code>[DFC] detonation started</code>。</li>\n</ul>\n<p>源码镜像：GitHub <code>jiezhiyisichen/DFC-Map-Creation-Tool</code> ｜ Gitee <code>yi-sichen-jiezhi/DFC-Map-Creation-Tool</code></p>",
-      "mirrors": {
-        "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v3.9.4-beta",
-          "tag": "v3.9.4-beta"
-        }
-      }
-    },
-    "major": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6-stable",
-      "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.6-stable",
-      "version": "5.6-stable",
-      "channel": "release",
-      "hotfix": false,
-      "major": true,
-      "unstable": false,
-      "name": "v5.6 稳定版 —— SSS 聚光灯定稿（重大更新）",
-      "publishedAt": "2026-11-21T03:55:35Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.6-stable",
+      "name": "v5.6.2 紧急修复（显示器崩溃 / 中继器延迟）",
+      "publishedAt": "2026-11-29T03:09:13Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.6.2-hotfix",
       "prerelease": false,
       "draft": false,
       "assets": [
         {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.6.jar",
+          "name": "jiezhi-1.12.2-dfcmaptools-5.6.2.jar",
           "kind": "tool",
-          "size": 461545,
-          "downloads": 15,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6-stable/jiezhi-1.12.2-dfcmaptools-5.6.jar",
-          "updatedAt": "2026-11-21T03:55:37Z",
+          "size": 465680,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.2-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.2.jar",
+          "updatedAt": "2026-11-29T03:09:16Z",
           "mirrors": [
             {
               "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.6-stable/jiezhi-1.12.2-dfcmaptools-5.6.jar"
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.6.2-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.2.jar"
             }
           ]
         }
       ],
-      "notes": "v5.6-stable —— 重大更新：SSS 屏幕空间聚光灯定稿\n\n- SSS 屏幕空间聚光灯（DepthDebugPass）：基于深度图 + 逆视图矩阵的世界重建，\n  三种灯型全部动态出光 —— 立杆（2 束对扫 35°/55°·8 格）、吊装（垂直向下 45°/75°·10 格）、\n  挂壁（单束贴墙画圆 15°/45°·10 格，圆心在灯口、SEEP=0.2）；\n  挂壁不打射线、无裁剪平面（trace 提前 return），Z-Buffer 兜底防切碎防闪烁。\n- 旋转警示灯三件套：alarm_light / alarm_console / alarm_connector（全 TESR 外形 + 光锥）。\n- 灯圈（整格发光方块 + 原版 tint 着色 + 自绘彩色光晕，16 级亮度）。\n- 告警联动：AlertRules 统一告警映射，灯自动读屏取数。\n- 激光屏独立面板、入游提示、高级红石中继器（1~1200 tick 状态机）。\n\n- 相机基准改用眼位（posY + getEyeHeight()），修复所有光斑整体上浮 1.62 格。\n- GLSL 源码强制纯 ASCII（中文注释曾导致 NVIDIA 前端整段拒收、全屏无光）。\n- 圆心必须在灯口水平面：任何下移都会让光斑只扫下半圆。\n\n- 排查日志停用（保留注释体可随时恢复）；版本锁定 5.6。\n\n\n\n---\n\n**构建验证**：BUILD SUCCESSFUL · ProGuard · Seal self-check OK · StackMap OK · 自测 909/909 ALL GREEN。\n**mods 文件名**：`jiezhi-1.12.2-dfcmaptools-5.6.jar`",
-      "notesText": "v5.6 stable —— 重大更新：SSS 屏幕空间聚光灯定稿 SSS 屏幕空间聚光灯（DepthDebugPass）：基于深度图 + 逆视图矩阵的世界重建， 三种灯型全部动态出光 —— 立杆（2 束对扫 35°/55°·8 格）、吊装（垂直向下 45°/75°·10 格）、 挂壁（单束贴墙画圆 15°/45°·10 格，圆心在灯口、SEEP=0.2）； 挂壁不打射线、无裁剪平面（trace 提前 return），Z Buffer 兜底防切碎防闪烁。 旋转警示灯三件套：alarm_light / alarm_console / alarm_connector（全 TESR 外形 + 光锥）。 灯圈（整格发光方块 + 原版 tint 着色 + 自绘彩色光晕，16 级亮度）。 告警联动：AlertRules 统一告警映射，灯自动读屏取数。 激光屏独立面板、入游提示、高级红石中继器（1 1200 tick 状态机）。 相机基准改用眼位（posY + getEyeHeight()），修复所有光斑整体上浮 1.62 格。 GLSL 源码强制纯 ASCII（中文注释曾导致 NVIDIA 前端整段拒收、全屏无光）。 圆心必须在灯口水平面：任何下移都会让光斑只扫下半圆。 排查日志停用（保留注释体可随时恢复）；版本锁定 5.6。 构建验证 ：BUILD SUCCESSFUL · ProGuard · Seal self check OK · StackMap OK · 自测 909/909 ALL GREEN。 mods 文件名 ： jiezhi 1.12.2 dfcmaptools 5.6.jar",
-      "notesHtml": "<p>v5.6-stable —— 重大更新：SSS 屏幕空间聚光灯定稿</p>\n<ul>\n<li>SSS 屏幕空间聚光灯（DepthDebugPass）：基于深度图 + 逆视图矩阵的世界重建， 三种灯型全部动态出光 —— 立杆（2 束对扫 35°/55°·8 格）、吊装（垂直向下 45°/75°·10 格）、 挂壁（单束贴墙画圆 15°/45°·10 格，圆心在灯口、SEEP=0.2）； 挂壁不打射线、无裁剪平面（trace 提前 return），Z-Buffer 兜底防切碎防闪烁。</li>\n<li>旋转警示灯三件套：alarm_light / alarm_console / alarm_connector（全 TESR 外形 + 光锥）。</li>\n<li>灯圈（整格发光方块 + 原版 tint 着色 + 自绘彩色光晕，16 级亮度）。</li>\n<li>告警联动：AlertRules 统一告警映射，灯自动读屏取数。</li>\n<li>激光屏独立面板、入游提示、高级红石中继器（1~1200 tick 状态机）。</li>\n</ul>\n<ul>\n<li>相机基准改用眼位（posY + getEyeHeight()），修复所有光斑整体上浮 1.62 格。</li>\n<li>GLSL 源码强制纯 ASCII（中文注释曾导致 NVIDIA 前端整段拒收、全屏无光）。</li>\n<li>圆心必须在灯口水平面：任何下移都会让光斑只扫下半圆。</li>\n</ul>\n<ul>\n<li>排查日志停用（保留注释体可随时恢复）；版本锁定 5.6。</li>\n</ul>\n<p><strong>构建验证</strong>：BUILD SUCCESSFUL · ProGuard · Seal self-check OK · StackMap OK · 自测 909/909 ALL GREEN。</p>\n<p><strong>mods 文件名</strong>：<code>jiezhi-1.12.2-dfcmaptools-5.6.jar</code></p>",
+      "notes": "## 紧急修复 v5.6.2\n\n**症状**：进入世界后显示器自检走到 `ready` 就不再往下走，随后游戏崩溃。\n\ncrash 报告：\n\n```\njava.nio.BufferOverflowException\n  at java.nio.DirectIntBufferU.put\n  at com.jiezhimod.client.dfc.ScreenCanvas.uploadIfDirty\n```\n\n**根因**：脏矩形上传每轮都现取 int 视图 `uploadBuf.asIntBuffer()`，而视图容量 =\n**建视图那一刻**父缓冲的 `remaining()/4`；上一轮为了让 GL 只读脏矩形把父缓冲\n`limit` 收成了 `w*h*4`，于是下一次视图容量只剩上一块脏矩形那么大，\n再传一块更大的区域就 `put()` 越界，渲染线程直接崩。\n启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。\n\n**修法**：int 视图只建一次（`uploadIntBuf`）+ 每轮 `clear()`；父缓冲 `limit`\n用完立即还原；脏矩形算出非法范围时退回整屏上传。\n\n---\n\n## 同时包含 v5.6.1（上一版未单独发布）\n\n**高级红石中继器\"改好的延迟自己变回默认\"**\n\n`TileEntity.shouldRefresh()` 对非原版类默认是 `oldState != newState`，而中继器每走一个\n红石沿都要写 `POWERED / LOCKED / INPUT` —— 每次写状态，方块实体就被销毁重建，\n`delay` 回到默认 2 tick、计时器清零。\n中继器 / 灯圈（每档 `LEVEL`）/ 警示灯（每次 `ON`）三处覆写 `shouldRefresh`，\n只在方块被换掉时才丢弃方块实体。\n\n界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、\n切换单位会把输入打回原值、方块实体被构造期缓存成 `final`。\n改延时改为自己发 `SPacketUpdateTileEntity`（`notifyBlockUpdate` 只带方块状态），\n并新增\"打开界面请求权威值\"，镜像过期也能立刻纠正。\n\n---\n\n## 显示器稳定度口径 + 局部刷新（v5.6）\n\n- **显示**走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 **2000.00%**）。\n- **告警**另按当前在线台数归一（`full = min(20, 台数×5)`），打掉一台 SL 后 15/15 仍是正常，\n  不再误报 75% / 50% 危急；阈值放宽到 `<50%` 危急、`<80%` 警告。\n- **性能**：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、\n  脏矩形上传（`glTexSubImage2D` 只传变化区，从 1.7MB 降到几十 KB）。\n\n## 校验\n\n`build` → ProGuard → seal（`self-check OK`）→ `check_stackmap` OK → `SEAL OK`\n→ 离线自测 **913 条 ALL GREEN（EXIT=0）** → 画面导出 `PARTIAL REPAINT diff=0` / `WRAP OK`。\n\n对应 commit `8ae6edd`，tag `v5.6.2-hotfix`。\n",
+      "notesText": "紧急修复 v5.6.2 症状 ：进入世界后显示器自检走到 ready 就不再往下走，随后游戏崩溃。 crash 报告： 根因 ：脏矩形上传每轮都现取 int 视图 uploadBuf.asIntBuffer() ，而视图容量 = 建视图那一刻 父缓冲的 remaining()/4 ；上一轮为了让 GL 只读脏矩形把父缓冲 limit 收成了 w h 4 ，于是下一次视图容量只剩上一块脏矩形那么大， 再传一块更大的区域就 put() 越界，渲染线程直接崩。 启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。 修法 ：int 视图只建一次（ uploadIntBuf ）+ 每轮 clear() ；父缓冲 limit 用完立即还原；脏矩形算出非法范围时退回整屏上传。 同时包含 v5.6.1（上一版未单独发布） 高级红石中继器\"改好的延迟自己变回默认\" TileEntity.shouldRefresh() 对非原版类默认是 oldState != newState ，而中继器每走一个 红石沿都要写 POWERED / LOCKED / INPUT —— 每次写状态，方块实体就被销毁重建， delay 回到默认 2 tick、计时器清零。 中继器 / 灯圈（每档 LEVEL ）/ 警示灯（每次 ON ）三处覆写 shouldRefresh ， 只在方块被换掉时才丢弃方块实体。 界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、 切换单位会把输入打回原值、方块实体被构造期缓存成 final 。 改延时改为自己发 SPacketUpdateTileEntity （ notifyBlockUpdate 只带方块状态）， 并新增\"打开界面请求权威值\"，镜像过期也能立刻纠正。 显示器稳定度口径 + 局部刷新（v5.6） 显示 走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 2000.00% ）。 告警 另按当前在线台数归一（ full = min(20, 台数×5) ），打掉一台 SL 后 15/15 仍是正常， 不再误报 75% / 50% 危急；阈值放宽到 <50% 危急、 <80% 警告。 性能 ：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、 脏矩形上传（ glTexSubImage2D 只传变化区，从 1.7MB 降到几十 KB）。 校验 build → ProGuard → seal（ self check OK ）→ check_stackmap OK → SEAL OK → 离线自测 913 条 ALL GREEN（EXIT=0） → 画面导出 PARTIAL REPAINT diff=0 / WRAP OK 。 对应 commit 8ae6edd ，tag v5.6.2 hotfix 。",
+      "notesHtml": "<h4>紧急修复 v5.6.2</h4>\n<p><strong>症状</strong>：进入世界后显示器自检走到 <code>ready</code> 就不再往下走，随后游戏崩溃。</p>\n<p>crash 报告：</p>\n<pre class=\"notes-pre\"><code>java.nio.BufferOverflowException\n  at java.nio.DirectIntBufferU.put\n  at com.jiezhimod.client.dfc.ScreenCanvas.uploadIfDirty</code></pre>\n<p><strong>根因</strong>：脏矩形上传每轮都现取 int 视图 <code>uploadBuf.asIntBuffer()</code>，而视图容量 =</p>\n<p><strong>建视图那一刻</strong>父缓冲的 <code>remaining()/4</code>；上一轮为了让 GL 只读脏矩形把父缓冲</p>\n<p><code>limit</code> 收成了 <code>w*h*4</code>，于是下一次视图容量只剩上一块脏矩形那么大，</p>\n<p>再传一块更大的区域就 <code>put()</code> 越界，渲染线程直接崩。</p>\n<p>启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。</p>\n<p><strong>修法</strong>：int 视图只建一次（<code>uploadIntBuf</code>）+ 每轮 <code>clear()</code>；父缓冲 <code>limit</code></p>\n<p>用完立即还原；脏矩形算出非法范围时退回整屏上传。</p>\n<h4>同时包含 v5.6.1（上一版未单独发布）</h4>\n<p><strong>高级红石中继器&quot;改好的延迟自己变回默认&quot;</strong></p>\n<p><code>TileEntity.shouldRefresh()</code> 对非原版类默认是 <code>oldState != newState</code>，而中继器每走一个</p>\n<p>红石沿都要写 <code>POWERED / LOCKED / INPUT</code> —— 每次写状态，方块实体就被销毁重建，</p>\n<p><code>delay</code> 回到默认 2 tick、计时器清零。</p>\n<p>中继器 / 灯圈（每档 <code>LEVEL</code>）/ 警示灯（每次 <code>ON</code>）三处覆写 <code>shouldRefresh</code>，</p>\n<p>只在方块被换掉时才丢弃方块实体。</p>\n<p>界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、</p>\n<p>切换单位会把输入打回原值、方块实体被构造期缓存成 <code>final</code>。</p>\n<p>改延时改为自己发 <code>SPacketUpdateTileEntity</code>（<code>notifyBlockUpdate</code> 只带方块状态），</p>\n<p>并新增&quot;打开界面请求权威值&quot;，镜像过期也能立刻纠正。</p>\n<h4>显示器稳定度口径 + 局部刷新（v5.6）</h4>\n<ul>\n<li><strong>显示</strong>走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 <strong>2000.00%</strong>）。</li>\n<li><strong>告警</strong>另按当前在线台数归一（<code>full = min(20, 台数×5)</code>），打掉一台 SL 后 15/15 仍是正常， 不再误报 75% / 50% 危急；阈值放宽到 <code>&lt;50%</code> 危急、<code>&lt;80%</code> 警告。</li>\n<li><strong>性能</strong>：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、 脏矩形上传（<code>glTexSubImage2D</code> 只传变化区，从 1.7MB 降到几十 KB）。</li>\n</ul>\n<h4>校验</h4>\n<p><code>build</code> → ProGuard → seal（<code>self-check OK</code>）→ <code>check_stackmap</code> OK → <code>SEAL OK</code></p>\n<p>→ 离线自测 <strong>913 条 ALL GREEN（EXIT=0）</strong> → 画面导出 <code>PARTIAL REPAINT diff=0</code> / <code>WRAP OK</code>。</p>\n<p>对应 commit <code>8ae6edd</code>，tag <code>v5.6.2-hotfix</code>。</p>",
       "mirrors": {
         "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.6-stable",
-          "tag": "v5.6-stable"
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.6.2-hotfix",
+          "tag": "v5.6.2-hotfix"
         }
       }
     },
+    "major": null,
     "unstable": null,
     "tool": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6-stable",
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6.2-hotfix",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.6-stable",
-      "version": "5.6-stable",
+      "tag": "v5.6.2-hotfix",
+      "version": "5.6.2-hotfix",
       "channel": "release",
-      "hotfix": false,
-      "major": true,
+      "hotfix": true,
+      "major": false,
       "unstable": false,
-      "name": "v5.6 稳定版 —— SSS 聚光灯定稿（重大更新）",
-      "publishedAt": "2026-11-21T03:55:35Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.6-stable",
+      "name": "v5.6.2 紧急修复（显示器崩溃 / 中继器延迟）",
+      "publishedAt": "2026-11-29T03:09:13Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.6.2-hotfix",
       "prerelease": false,
       "draft": false,
       "assets": [
         {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.6.jar",
+          "name": "jiezhi-1.12.2-dfcmaptools-5.6.2.jar",
           "kind": "tool",
-          "size": 461545,
-          "downloads": 15,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6-stable/jiezhi-1.12.2-dfcmaptools-5.6.jar",
-          "updatedAt": "2026-11-21T03:55:37Z",
+          "size": 465680,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.2-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.2.jar",
+          "updatedAt": "2026-11-29T03:09:16Z",
           "mirrors": [
             {
               "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.6-stable/jiezhi-1.12.2-dfcmaptools-5.6.jar"
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.6.2-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.2.jar"
             }
           ]
         }
       ],
-      "notes": "v5.6-stable —— 重大更新：SSS 屏幕空间聚光灯定稿\n\n- SSS 屏幕空间聚光灯（DepthDebugPass）：基于深度图 + 逆视图矩阵的世界重建，\n  三种灯型全部动态出光 —— 立杆（2 束对扫 35°/55°·8 格）、吊装（垂直向下 45°/75°·10 格）、\n  挂壁（单束贴墙画圆 15°/45°·10 格，圆心在灯口、SEEP=0.2）；\n  挂壁不打射线、无裁剪平面（trace 提前 return），Z-Buffer 兜底防切碎防闪烁。\n- 旋转警示灯三件套：alarm_light / alarm_console / alarm_connector（全 TESR 外形 + 光锥）。\n- 灯圈（整格发光方块 + 原版 tint 着色 + 自绘彩色光晕，16 级亮度）。\n- 告警联动：AlertRules 统一告警映射，灯自动读屏取数。\n- 激光屏独立面板、入游提示、高级红石中继器（1~1200 tick 状态机）。\n\n- 相机基准改用眼位（posY + getEyeHeight()），修复所有光斑整体上浮 1.62 格。\n- GLSL 源码强制纯 ASCII（中文注释曾导致 NVIDIA 前端整段拒收、全屏无光）。\n- 圆心必须在灯口水平面：任何下移都会让光斑只扫下半圆。\n\n- 排查日志停用（保留注释体可随时恢复）；版本锁定 5.6。\n\n\n\n---\n\n**构建验证**：BUILD SUCCESSFUL · ProGuard · Seal self-check OK · StackMap OK · 自测 909/909 ALL GREEN。\n**mods 文件名**：`jiezhi-1.12.2-dfcmaptools-5.6.jar`",
-      "notesText": "v5.6 stable —— 重大更新：SSS 屏幕空间聚光灯定稿 SSS 屏幕空间聚光灯（DepthDebugPass）：基于深度图 + 逆视图矩阵的世界重建， 三种灯型全部动态出光 —— 立杆（2 束对扫 35°/55°·8 格）、吊装（垂直向下 45°/75°·10 格）、 挂壁（单束贴墙画圆 15°/45°·10 格，圆心在灯口、SEEP=0.2）； 挂壁不打射线、无裁剪平面（trace 提前 return），Z Buffer 兜底防切碎防闪烁。 旋转警示灯三件套：alarm_light / alarm_console / alarm_connector（全 TESR 外形 + 光锥）。 灯圈（整格发光方块 + 原版 tint 着色 + 自绘彩色光晕，16 级亮度）。 告警联动：AlertRules 统一告警映射，灯自动读屏取数。 激光屏独立面板、入游提示、高级红石中继器（1 1200 tick 状态机）。 相机基准改用眼位（posY + getEyeHeight()），修复所有光斑整体上浮 1.62 格。 GLSL 源码强制纯 ASCII（中文注释曾导致 NVIDIA 前端整段拒收、全屏无光）。 圆心必须在灯口水平面：任何下移都会让光斑只扫下半圆。 排查日志停用（保留注释体可随时恢复）；版本锁定 5.6。 构建验证 ：BUILD SUCCESSFUL · ProGuard · Seal self check OK · StackMap OK · 自测 909/909 ALL GREEN。 mods 文件名 ： jiezhi 1.12.2 dfcmaptools 5.6.jar",
-      "notesHtml": "<p>v5.6-stable —— 重大更新：SSS 屏幕空间聚光灯定稿</p>\n<ul>\n<li>SSS 屏幕空间聚光灯（DepthDebugPass）：基于深度图 + 逆视图矩阵的世界重建， 三种灯型全部动态出光 —— 立杆（2 束对扫 35°/55°·8 格）、吊装（垂直向下 45°/75°·10 格）、 挂壁（单束贴墙画圆 15°/45°·10 格，圆心在灯口、SEEP=0.2）； 挂壁不打射线、无裁剪平面（trace 提前 return），Z-Buffer 兜底防切碎防闪烁。</li>\n<li>旋转警示灯三件套：alarm_light / alarm_console / alarm_connector（全 TESR 外形 + 光锥）。</li>\n<li>灯圈（整格发光方块 + 原版 tint 着色 + 自绘彩色光晕，16 级亮度）。</li>\n<li>告警联动：AlertRules 统一告警映射，灯自动读屏取数。</li>\n<li>激光屏独立面板、入游提示、高级红石中继器（1~1200 tick 状态机）。</li>\n</ul>\n<ul>\n<li>相机基准改用眼位（posY + getEyeHeight()），修复所有光斑整体上浮 1.62 格。</li>\n<li>GLSL 源码强制纯 ASCII（中文注释曾导致 NVIDIA 前端整段拒收、全屏无光）。</li>\n<li>圆心必须在灯口水平面：任何下移都会让光斑只扫下半圆。</li>\n</ul>\n<ul>\n<li>排查日志停用（保留注释体可随时恢复）；版本锁定 5.6。</li>\n</ul>\n<p><strong>构建验证</strong>：BUILD SUCCESSFUL · ProGuard · Seal self-check OK · StackMap OK · 自测 909/909 ALL GREEN。</p>\n<p><strong>mods 文件名</strong>：<code>jiezhi-1.12.2-dfcmaptools-5.6.jar</code></p>",
+      "notes": "## 紧急修复 v5.6.2\n\n**症状**：进入世界后显示器自检走到 `ready` 就不再往下走，随后游戏崩溃。\n\ncrash 报告：\n\n```\njava.nio.BufferOverflowException\n  at java.nio.DirectIntBufferU.put\n  at com.jiezhimod.client.dfc.ScreenCanvas.uploadIfDirty\n```\n\n**根因**：脏矩形上传每轮都现取 int 视图 `uploadBuf.asIntBuffer()`，而视图容量 =\n**建视图那一刻**父缓冲的 `remaining()/4`；上一轮为了让 GL 只读脏矩形把父缓冲\n`limit` 收成了 `w*h*4`，于是下一次视图容量只剩上一块脏矩形那么大，\n再传一块更大的区域就 `put()` 越界，渲染线程直接崩。\n启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。\n\n**修法**：int 视图只建一次（`uploadIntBuf`）+ 每轮 `clear()`；父缓冲 `limit`\n用完立即还原；脏矩形算出非法范围时退回整屏上传。\n\n---\n\n## 同时包含 v5.6.1（上一版未单独发布）\n\n**高级红石中继器\"改好的延迟自己变回默认\"**\n\n`TileEntity.shouldRefresh()` 对非原版类默认是 `oldState != newState`，而中继器每走一个\n红石沿都要写 `POWERED / LOCKED / INPUT` —— 每次写状态，方块实体就被销毁重建，\n`delay` 回到默认 2 tick、计时器清零。\n中继器 / 灯圈（每档 `LEVEL`）/ 警示灯（每次 `ON`）三处覆写 `shouldRefresh`，\n只在方块被换掉时才丢弃方块实体。\n\n界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、\n切换单位会把输入打回原值、方块实体被构造期缓存成 `final`。\n改延时改为自己发 `SPacketUpdateTileEntity`（`notifyBlockUpdate` 只带方块状态），\n并新增\"打开界面请求权威值\"，镜像过期也能立刻纠正。\n\n---\n\n## 显示器稳定度口径 + 局部刷新（v5.6）\n\n- **显示**走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 **2000.00%**）。\n- **告警**另按当前在线台数归一（`full = min(20, 台数×5)`），打掉一台 SL 后 15/15 仍是正常，\n  不再误报 75% / 50% 危急；阈值放宽到 `<50%` 危急、`<80%` 警告。\n- **性能**：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、\n  脏矩形上传（`glTexSubImage2D` 只传变化区，从 1.7MB 降到几十 KB）。\n\n## 校验\n\n`build` → ProGuard → seal（`self-check OK`）→ `check_stackmap` OK → `SEAL OK`\n→ 离线自测 **913 条 ALL GREEN（EXIT=0）** → 画面导出 `PARTIAL REPAINT diff=0` / `WRAP OK`。\n\n对应 commit `8ae6edd`，tag `v5.6.2-hotfix`。\n",
+      "notesText": "紧急修复 v5.6.2 症状 ：进入世界后显示器自检走到 ready 就不再往下走，随后游戏崩溃。 crash 报告： 根因 ：脏矩形上传每轮都现取 int 视图 uploadBuf.asIntBuffer() ，而视图容量 = 建视图那一刻 父缓冲的 remaining()/4 ；上一轮为了让 GL 只读脏矩形把父缓冲 limit 收成了 w h 4 ，于是下一次视图容量只剩上一块脏矩形那么大， 再传一块更大的区域就 put() 越界，渲染线程直接崩。 启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。 修法 ：int 视图只建一次（ uploadIntBuf ）+ 每轮 clear() ；父缓冲 limit 用完立即还原；脏矩形算出非法范围时退回整屏上传。 同时包含 v5.6.1（上一版未单独发布） 高级红石中继器\"改好的延迟自己变回默认\" TileEntity.shouldRefresh() 对非原版类默认是 oldState != newState ，而中继器每走一个 红石沿都要写 POWERED / LOCKED / INPUT —— 每次写状态，方块实体就被销毁重建， delay 回到默认 2 tick、计时器清零。 中继器 / 灯圈（每档 LEVEL ）/ 警示灯（每次 ON ）三处覆写 shouldRefresh ， 只在方块被换掉时才丢弃方块实体。 界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、 切换单位会把输入打回原值、方块实体被构造期缓存成 final 。 改延时改为自己发 SPacketUpdateTileEntity （ notifyBlockUpdate 只带方块状态）， 并新增\"打开界面请求权威值\"，镜像过期也能立刻纠正。 显示器稳定度口径 + 局部刷新（v5.6） 显示 走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 2000.00% ）。 告警 另按当前在线台数归一（ full = min(20, 台数×5) ），打掉一台 SL 后 15/15 仍是正常， 不再误报 75% / 50% 危急；阈值放宽到 <50% 危急、 <80% 警告。 性能 ：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、 脏矩形上传（ glTexSubImage2D 只传变化区，从 1.7MB 降到几十 KB）。 校验 build → ProGuard → seal（ self check OK ）→ check_stackmap OK → SEAL OK → 离线自测 913 条 ALL GREEN（EXIT=0） → 画面导出 PARTIAL REPAINT diff=0 / WRAP OK 。 对应 commit 8ae6edd ，tag v5.6.2 hotfix 。",
+      "notesHtml": "<h4>紧急修复 v5.6.2</h4>\n<p><strong>症状</strong>：进入世界后显示器自检走到 <code>ready</code> 就不再往下走，随后游戏崩溃。</p>\n<p>crash 报告：</p>\n<pre class=\"notes-pre\"><code>java.nio.BufferOverflowException\n  at java.nio.DirectIntBufferU.put\n  at com.jiezhimod.client.dfc.ScreenCanvas.uploadIfDirty</code></pre>\n<p><strong>根因</strong>：脏矩形上传每轮都现取 int 视图 <code>uploadBuf.asIntBuffer()</code>，而视图容量 =</p>\n<p><strong>建视图那一刻</strong>父缓冲的 <code>remaining()/4</code>；上一轮为了让 GL 只读脏矩形把父缓冲</p>\n<p><code>limit</code> 收成了 <code>w*h*4</code>，于是下一次视图容量只剩上一块脏矩形那么大，</p>\n<p>再传一块更大的区域就 <code>put()</code> 越界，渲染线程直接崩。</p>\n<p>启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。</p>\n<p><strong>修法</strong>：int 视图只建一次（<code>uploadIntBuf</code>）+ 每轮 <code>clear()</code>；父缓冲 <code>limit</code></p>\n<p>用完立即还原；脏矩形算出非法范围时退回整屏上传。</p>\n<h4>同时包含 v5.6.1（上一版未单独发布）</h4>\n<p><strong>高级红石中继器&quot;改好的延迟自己变回默认&quot;</strong></p>\n<p><code>TileEntity.shouldRefresh()</code> 对非原版类默认是 <code>oldState != newState</code>，而中继器每走一个</p>\n<p>红石沿都要写 <code>POWERED / LOCKED / INPUT</code> —— 每次写状态，方块实体就被销毁重建，</p>\n<p><code>delay</code> 回到默认 2 tick、计时器清零。</p>\n<p>中继器 / 灯圈（每档 <code>LEVEL</code>）/ 警示灯（每次 <code>ON</code>）三处覆写 <code>shouldRefresh</code>，</p>\n<p>只在方块被换掉时才丢弃方块实体。</p>\n<p>界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、</p>\n<p>切换单位会把输入打回原值、方块实体被构造期缓存成 <code>final</code>。</p>\n<p>改延时改为自己发 <code>SPacketUpdateTileEntity</code>（<code>notifyBlockUpdate</code> 只带方块状态），</p>\n<p>并新增&quot;打开界面请求权威值&quot;，镜像过期也能立刻纠正。</p>\n<h4>显示器稳定度口径 + 局部刷新（v5.6）</h4>\n<ul>\n<li><strong>显示</strong>走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 <strong>2000.00%</strong>）。</li>\n<li><strong>告警</strong>另按当前在线台数归一（<code>full = min(20, 台数×5)</code>），打掉一台 SL 后 15/15 仍是正常， 不再误报 75% / 50% 危急；阈值放宽到 <code>&lt;50%</code> 危急、<code>&lt;80%</code> 警告。</li>\n<li><strong>性能</strong>：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、 脏矩形上传（<code>glTexSubImage2D</code> 只传变化区，从 1.7MB 降到几十 KB）。</li>\n</ul>\n<h4>校验</h4>\n<p><code>build</code> → ProGuard → seal（<code>self-check OK</code>）→ <code>check_stackmap</code> OK → <code>SEAL OK</code></p>\n<p>→ 离线自测 <strong>913 条 ALL GREEN（EXIT=0）</strong> → 画面导出 <code>PARTIAL REPAINT diff=0</code> / <code>WRAP OK</code>。</p>\n<p>对应 commit <code>8ae6edd</code>，tag <code>v5.6.2-hotfix</code>。</p>",
       "mirrors": {
         "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.6-stable",
-          "tag": "v5.6-stable"
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.6.2-hotfix",
+          "tag": "v5.6.2-hotfix"
         }
       }
     }
   },
   "releases": [
+    {
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6.2-hotfix",
+      "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
+      "tag": "v5.6.2-hotfix",
+      "version": "5.6.2-hotfix",
+      "channel": "release",
+      "hotfix": true,
+      "major": false,
+      "unstable": false,
+      "name": "v5.6.2 紧急修复（显示器崩溃 / 中继器延迟）",
+      "publishedAt": "2026-11-29T03:09:13Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.6.2-hotfix",
+      "prerelease": false,
+      "draft": false,
+      "assets": [
+        {
+          "name": "jiezhi-1.12.2-dfcmaptools-5.6.2.jar",
+          "kind": "tool",
+          "size": 465680,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.2-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.2.jar",
+          "updatedAt": "2026-11-29T03:09:16Z",
+          "mirrors": [
+            {
+              "host": "gitee",
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.6.2-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.2.jar"
+            }
+          ]
+        }
+      ],
+      "notes": "## 紧急修复 v5.6.2\n\n**症状**：进入世界后显示器自检走到 `ready` 就不再往下走，随后游戏崩溃。\n\ncrash 报告：\n\n```\njava.nio.BufferOverflowException\n  at java.nio.DirectIntBufferU.put\n  at com.jiezhimod.client.dfc.ScreenCanvas.uploadIfDirty\n```\n\n**根因**：脏矩形上传每轮都现取 int 视图 `uploadBuf.asIntBuffer()`，而视图容量 =\n**建视图那一刻**父缓冲的 `remaining()/4`；上一轮为了让 GL 只读脏矩形把父缓冲\n`limit` 收成了 `w*h*4`，于是下一次视图容量只剩上一块脏矩形那么大，\n再传一块更大的区域就 `put()` 越界，渲染线程直接崩。\n启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。\n\n**修法**：int 视图只建一次（`uploadIntBuf`）+ 每轮 `clear()`；父缓冲 `limit`\n用完立即还原；脏矩形算出非法范围时退回整屏上传。\n\n---\n\n## 同时包含 v5.6.1（上一版未单独发布）\n\n**高级红石中继器\"改好的延迟自己变回默认\"**\n\n`TileEntity.shouldRefresh()` 对非原版类默认是 `oldState != newState`，而中继器每走一个\n红石沿都要写 `POWERED / LOCKED / INPUT` —— 每次写状态，方块实体就被销毁重建，\n`delay` 回到默认 2 tick、计时器清零。\n中继器 / 灯圈（每档 `LEVEL`）/ 警示灯（每次 `ON`）三处覆写 `shouldRefresh`，\n只在方块被换掉时才丢弃方块实体。\n\n界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、\n切换单位会把输入打回原值、方块实体被构造期缓存成 `final`。\n改延时改为自己发 `SPacketUpdateTileEntity`（`notifyBlockUpdate` 只带方块状态），\n并新增\"打开界面请求权威值\"，镜像过期也能立刻纠正。\n\n---\n\n## 显示器稳定度口径 + 局部刷新（v5.6）\n\n- **显示**走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 **2000.00%**）。\n- **告警**另按当前在线台数归一（`full = min(20, 台数×5)`），打掉一台 SL 后 15/15 仍是正常，\n  不再误报 75% / 50% 危急；阈值放宽到 `<50%` 危急、`<80%` 警告。\n- **性能**：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、\n  脏矩形上传（`glTexSubImage2D` 只传变化区，从 1.7MB 降到几十 KB）。\n\n## 校验\n\n`build` → ProGuard → seal（`self-check OK`）→ `check_stackmap` OK → `SEAL OK`\n→ 离线自测 **913 条 ALL GREEN（EXIT=0）** → 画面导出 `PARTIAL REPAINT diff=0` / `WRAP OK`。\n\n对应 commit `8ae6edd`，tag `v5.6.2-hotfix`。\n",
+      "notesText": "紧急修复 v5.6.2 症状 ：进入世界后显示器自检走到 ready 就不再往下走，随后游戏崩溃。 crash 报告： 根因 ：脏矩形上传每轮都现取 int 视图 uploadBuf.asIntBuffer() ，而视图容量 = 建视图那一刻 父缓冲的 remaining()/4 ；上一轮为了让 GL 只读脏矩形把父缓冲 limit 收成了 w h 4 ，于是下一次视图容量只剩上一块脏矩形那么大， 再传一块更大的区域就 put() 越界，渲染线程直接崩。 启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。 修法 ：int 视图只建一次（ uploadIntBuf ）+ 每轮 clear() ；父缓冲 limit 用完立即还原；脏矩形算出非法范围时退回整屏上传。 同时包含 v5.6.1（上一版未单独发布） 高级红石中继器\"改好的延迟自己变回默认\" TileEntity.shouldRefresh() 对非原版类默认是 oldState != newState ，而中继器每走一个 红石沿都要写 POWERED / LOCKED / INPUT —— 每次写状态，方块实体就被销毁重建， delay 回到默认 2 tick、计时器清零。 中继器 / 灯圈（每档 LEVEL ）/ 警示灯（每次 ON ）三处覆写 shouldRefresh ， 只在方块被换掉时才丢弃方块实体。 界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、 切换单位会把输入打回原值、方块实体被构造期缓存成 final 。 改延时改为自己发 SPacketUpdateTileEntity （ notifyBlockUpdate 只带方块状态）， 并新增\"打开界面请求权威值\"，镜像过期也能立刻纠正。 显示器稳定度口径 + 局部刷新（v5.6） 显示 走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 2000.00% ）。 告警 另按当前在线台数归一（ full = min(20, 台数×5) ），打掉一台 SL 后 15/15 仍是正常， 不再误报 75% / 50% 危急；阈值放宽到 <50% 危急、 <80% 警告。 性能 ：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、 脏矩形上传（ glTexSubImage2D 只传变化区，从 1.7MB 降到几十 KB）。 校验 build → ProGuard → seal（ self check OK ）→ check_stackmap OK → SEAL OK → 离线自测 913 条 ALL GREEN（EXIT=0） → 画面导出 PARTIAL REPAINT diff=0 / WRAP OK 。 对应 commit 8ae6edd ，tag v5.6.2 hotfix 。",
+      "notesHtml": "<h4>紧急修复 v5.6.2</h4>\n<p><strong>症状</strong>：进入世界后显示器自检走到 <code>ready</code> 就不再往下走，随后游戏崩溃。</p>\n<p>crash 报告：</p>\n<pre class=\"notes-pre\"><code>java.nio.BufferOverflowException\n  at java.nio.DirectIntBufferU.put\n  at com.jiezhimod.client.dfc.ScreenCanvas.uploadIfDirty</code></pre>\n<p><strong>根因</strong>：脏矩形上传每轮都现取 int 视图 <code>uploadBuf.asIntBuffer()</code>，而视图容量 =</p>\n<p><strong>建视图那一刻</strong>父缓冲的 <code>remaining()/4</code>；上一轮为了让 GL 只读脏矩形把父缓冲</p>\n<p><code>limit</code> 收成了 <code>w*h*4</code>，于是下一次视图容量只剩上一块脏矩形那么大，</p>\n<p>再传一块更大的区域就 <code>put()</code> 越界，渲染线程直接崩。</p>\n<p>启动自检正好是最容易踩中的序列（整屏 → 连续小块 → 进主界面整屏重画）。</p>\n<p><strong>修法</strong>：int 视图只建一次（<code>uploadIntBuf</code>）+ 每轮 <code>clear()</code>；父缓冲 <code>limit</code></p>\n<p>用完立即还原；脏矩形算出非法范围时退回整屏上传。</p>\n<h4>同时包含 v5.6.1（上一版未单独发布）</h4>\n<p><strong>高级红石中继器&quot;改好的延迟自己变回默认&quot;</strong></p>\n<p><code>TileEntity.shouldRefresh()</code> 对非原版类默认是 <code>oldState != newState</code>，而中继器每走一个</p>\n<p>红石沿都要写 <code>POWERED / LOCKED / INPUT</code> —— 每次写状态，方块实体就被销毁重建，</p>\n<p><code>delay</code> 回到默认 2 tick、计时器清零。</p>\n<p>中继器 / 灯圈（每档 <code>LEVEL</code>）/ 警示灯（每次 <code>ON</code>）三处覆写 <code>shouldRefresh</code>，</p>\n<p>只在方块被换掉时才丢弃方块实体。</p>\n<p>界面侧同源问题一并修掉：输入框从不自动获得焦点（打字进不去）、回车要求输入框有焦点、</p>\n<p>切换单位会把输入打回原值、方块实体被构造期缓存成 <code>final</code>。</p>\n<p>改延时改为自己发 <code>SPacketUpdateTileEntity</code>（<code>notifyBlockUpdate</code> 只带方块状态），</p>\n<p>并新增&quot;打开界面请求权威值&quot;，镜像过期也能立刻纠正。</p>\n<h4>显示器稳定度口径 + 局部刷新（v5.6）</h4>\n<ul>\n<li><strong>显示</strong>走作者口径：原始累加值 ×100、不封顶（4 台 SL 满配显示 <strong>2000.00%</strong>）。</li>\n<li><strong>告警</strong>另按当前在线台数归一（<code>full = min(20, 台数×5)</code>），打掉一台 SL 后 15/15 仍是正常， 不再误报 75% / 50% 危急；阈值放宽到 <code>&lt;50%</code> 危急、<code>&lt;80%</code> 警告。</li>\n<li><strong>性能</strong>：数据指纹（内容没变整帧跳过 AWT 重绘 + 纹理上传）、核心页七分区各自重绘、 脏矩形上传（<code>glTexSubImage2D</code> 只传变化区，从 1.7MB 降到几十 KB）。</li>\n</ul>\n<h4>校验</h4>\n<p><code>build</code> → ProGuard → seal（<code>self-check OK</code>）→ <code>check_stackmap</code> OK → <code>SEAL OK</code></p>\n<p>→ 离线自测 <strong>913 条 ALL GREEN（EXIT=0）</strong> → 画面导出 <code>PARTIAL REPAINT diff=0</code> / <code>WRAP OK</code>。</p>\n<p>对应 commit <code>8ae6edd</code>，tag <code>v5.6.2-hotfix</code>。</p>",
+      "mirrors": {
+        "gitee": {
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.6.2-hotfix",
+          "tag": "v5.6.2-hotfix"
+        }
+      }
+    },
     {
       "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6-stable",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",

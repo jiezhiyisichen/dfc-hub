@@ -166,10 +166,16 @@ check(
   majors.every((r) => r.channel === "release"),
   majors.filter((r) => r.channel !== "release").map((r) => r.tag).join(",")
 );
+/* 原来这里断言「最新正式版一定带 major」。但重大更新线上出紧急修复之后
+   （例如 v5.6-stable → v5.6.2-hotfix），最新的正式版是 hotfix、major 仍留在
+   那条线的首发版本上 —— 这是正常状态，不该判红。
+   现在改成：最新正式版**要么自己带 major，要么是对某个 major 正式版的紧急修复**。 */
+const latestRel = RAW.latest && RAW.latest.release ? RAW.latest.release : null;
+const majoredRelease = (r) => r.channel === "release" && r.major;
 check(
-  "最新正式版带重大更新标记",
-  !!(RAW.latest && RAW.latest.release && RAW.latest.release.major),
-  RAW.latest && RAW.latest.release ? RAW.latest.release.tag : "no latest"
+  "最新正式版带重大更新标记（或是对重大更新的紧急修复）",
+  !!latestRel && (latestRel.major || (latestRel.hotfix && majors.some(majoredRelease))),
+  latestRel ? latestRel.tag + (latestRel.hotfix ? " (hotfix)" : "") : "no latest"
 );
 const majorTag = majors.length ? majors[0].tag : "";
 if (majorTag) {
