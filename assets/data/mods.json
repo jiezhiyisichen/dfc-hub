@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T08:39:44.625Z",
+  "generatedAt": "2026-11-29T17:43:02.449Z",
   "count": 2,
   "mods": [
     {
@@ -1008,7 +1008,7 @@
           "unstable": false,
           "name": "HBMZZ 5.0.0 — AI 直接接管 DFC，AI 终端，和一枚能抹平整座设施的核弹",
           "publishedAt": "2026-11-25T04:18:15Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v5.0.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v5.0.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1017,7 +1017,7 @@
               "kind": "mod",
               "size": 24060516,
               "downloads": 22,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v5.0.0/hbmzz-5.0.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v5.0.0/hbmzz-5.0.0.jar",
               "mirror": null
             }
           ],
@@ -1038,7 +1038,7 @@
           "unstable": false,
           "name": "HBMZZ 4.0.0 — 五块拼一台堆，和一面会呼吸的全息屏",
           "publishedAt": "2026-11-25T04:15:02Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v4.0.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v4.0.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1047,7 +1047,7 @@
               "kind": "mod",
               "size": 23998195,
               "downloads": 1,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v4.0.0/hbmzz-4.0.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v4.0.0/hbmzz-4.0.0.jar",
               "mirror": null
             }
           ],
@@ -1068,7 +1068,7 @@
           "unstable": false,
           "name": "HBMZZ 3.8.0 — 视频上墙：一面 32×32 的大屏，和屏正中的一台电视",
           "publishedAt": "2026-11-18T10:54:05Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.8.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.8.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1077,7 +1077,7 @@
               "kind": "mod",
               "size": 23763691,
               "downloads": 37,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.8.0/hbmzz-3.8.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.8.0/hbmzz-3.8.0.jar",
               "mirror": null
             }
           ],
@@ -1098,7 +1098,7 @@
           "unstable": false,
           "name": "HBMZZ 3.7.1",
           "publishedAt": "2026-11-17T13:57:09Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.7.1",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.7.1",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1107,7 +1107,7 @@
               "kind": "mod",
               "size": 17058255,
               "downloads": 5,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.7.1/hbmzz-3.7.1.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.7.1/hbmzz-3.7.1.jar",
               "mirror": null
             },
             {
@@ -1115,7 +1115,7 @@
               "kind": "pack",
               "size": 60747521,
               "downloads": 2,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.7.1/hbmzz-credits.zip",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.7.1/hbmzz-credits.zip",
               "mirror": null
             },
             {
@@ -1123,7 +1123,7 @@
               "kind": "pack",
               "size": 1722782,
               "downloads": 1,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.7.1/hbmzz-intro.zip",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.7.1/hbmzz-intro.zip",
               "mirror": null
             }
           ],
@@ -1144,7 +1144,7 @@
           "unstable": false,
           "name": "HBMZZ 3.7.0 — 防爆窗帘 · 纪念挂画 · 在线 FFmpeg",
           "publishedAt": "2026-11-17T08:38:11Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.7.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.7.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1153,7 +1153,7 @@
               "kind": "mod",
               "size": 19636644,
               "downloads": 4,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.7.0/hbmzz-3.7.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.7.0/hbmzz-3.7.0.jar",
               "mirror": null
             }
           ],
@@ -1174,7 +1174,7 @@
           "unstable": false,
           "name": "3.6.0 — mp3 直接放，并掉一处点面板就崩的老 bug",
           "publishedAt": "2026-11-16T14:17:33Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.6.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.6.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1183,7 +1183,7 @@
               "kind": "mod",
               "size": 17054958,
               "downloads": 8,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.6.0/hbmzz-3.6.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.6.0/hbmzz-3.6.0.jar",
               "mirror": null
             }
           ],
@@ -1204,7 +1204,7 @@
           "unstable": false,
           "name": "3.5.2 — 第一个能开机的版本：修掉启动崩溃，三处方块状态",
           "publishedAt": "2026-11-16T09:43:02Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.5.2",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.5.2",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1213,7 +1213,7 @@
               "kind": "mod",
               "size": 2295638,
               "downloads": 9,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.5.2/hbmzz-3.5.2.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.5.2/hbmzz-3.5.2.jar",
               "mirror": null
             }
           ],
@@ -1234,7 +1234,7 @@
           "unstable": false,
           "name": "3.5.1 — 先把 3.5.0 起不来这件事修好，再把管道、控制台和播放器接回去",
           "publishedAt": "2026-11-16T01:33:01Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/V3.5.1",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/V3.5.1",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1243,7 +1243,7 @@
               "kind": "mod",
               "size": 41673400,
               "downloads": 7,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/V3.5.1/hbmzz-3.5.1-fix.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/V3.5.1/hbmzz-3.5.1-fix.jar",
               "mirror": null
             }
           ],
@@ -1264,7 +1264,7 @@
           "unstable": false,
           "name": "3.5.0 — DFC 自动停机、DFC-TSTX 三秒环绕、塔塔鲁斯大门",
           "publishedAt": "2026-11-15T14:01:44Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.5.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.5.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1273,7 +1273,7 @@
               "kind": "mod",
               "size": 2295499,
               "downloads": 16,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.5.0/hbmzz-3.5.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.5.0/hbmzz-3.5.0.jar",
               "mirror": null
             }
           ],
@@ -1294,7 +1294,7 @@
           "unstable": false,
           "name": "3.3.0 — 巨型管道 64 态压到 16 态，播放器多 14 种格式",
           "publishedAt": "2026-11-15T09:44:29Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.3.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.3.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1303,7 +1303,7 @@
               "kind": "mod",
               "size": 41597266,
               "downloads": 12,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.3.0/hbmzz-3.3.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.3.0/hbmzz-3.3.0.jar",
               "mirror": null
             }
           ],
@@ -1324,7 +1324,7 @@
           "unstable": false,
           "name": "3.2.0 — DFC 一炸就输出红石的爆炸传感器",
           "publishedAt": "2026-11-15T08:15:27Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.2.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.2.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1333,7 +1333,7 @@
               "kind": "mod",
               "size": 2241916,
               "downloads": 9,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.2.0/hbmzz-3.2.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.2.0/hbmzz-3.2.0.jar",
               "mirror": null
             }
           ],
@@ -1354,7 +1354,7 @@
           "unstable": false,
           "name": "3.1.1 — 两块屏改成 2×2 吊装面板，修掉黑客平板图标",
           "publishedAt": "2026-11-15T04:22:25Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.1.1",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.1.1",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1363,7 +1363,7 @@
               "kind": "mod",
               "size": 2229069,
               "downloads": 8,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.1.1/hbmzz-3.1.1.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.1.1/hbmzz-3.1.1.jar",
               "mirror": null
             }
           ],
@@ -1384,7 +1384,7 @@
           "unstable": false,
           "name": "HBMZZ 3.1.0 — 核事故系统：一颗核弹、一套设施广播、八级代码",
           "publishedAt": "2026-11-14T16:20:52Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.1.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.1.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1393,7 +1393,7 @@
               "kind": "mod",
               "size": 2226512,
               "downloads": 8,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.1.0/hbmzz-3.1.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.1.0/hbmzz-3.1.0.jar",
               "mirror": null
             }
           ],
@@ -1414,7 +1414,7 @@
           "unstable": false,
           "name": "3.0.0 — 一台能改写任意机器数值的平板",
           "publishedAt": "2026-11-14T15:02:03Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v3.0.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v3.0.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1423,7 +1423,7 @@
               "kind": "mod",
               "size": 2129528,
               "downloads": 6,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v3.0.0/hbmzz-3.0.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v3.0.0/hbmzz-3.0.0.jar",
               "mirror": null
             }
           ],
@@ -1444,7 +1444,7 @@
           "unstable": false,
           "name": "2.9.0 — rsaudio 并进来，播放器学会装破喇叭",
           "publishedAt": "2026-11-11T17:04:12Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.9.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.9.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1453,7 +1453,7 @@
               "kind": "mod",
               "size": 2091887,
               "downloads": 14,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.9.0/hbmzz-2.9.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.9.0/hbmzz-2.9.0.jar",
               "mirror": null
             }
           ],
@@ -1474,7 +1474,7 @@
           "unstable": false,
           "name": "HBMZZ 2.8.0 — 掀盖真的把盖掀了",
           "publishedAt": "2026-11-07T15:58:46Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.8.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.8.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1483,7 +1483,7 @@
               "kind": "mod",
               "size": 1082691,
               "downloads": 19,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.8.0/hbmzz-2.8.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.8.0/hbmzz-2.8.0.jar",
               "mirror": null
             }
           ],
@@ -1504,7 +1504,7 @@
           "unstable": false,
           "name": "2.7.1 — 碎块不再能长成反应堆，事故链路学会失败",
           "publishedAt": "2026-11-07T11:56:41Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.7.1",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.7.1",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1513,7 +1513,7 @@
               "kind": "mod",
               "size": 1059457,
               "downloads": 6,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.7.1/hbmzz-2.7.1.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.7.1/hbmzz-2.7.1.jar",
               "mirror": null
             }
           ],
@@ -1534,7 +1534,7 @@
           "unstable": false,
           "name": "2.7.0 — RBMK 过热先跳一分钟，再把顶盖掀两次",
           "publishedAt": "2026-11-06T12:02:15Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.7.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.7.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1543,7 +1543,7 @@
               "kind": "mod",
               "size": 1057581,
               "downloads": 9,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.7.0/hbmzz-2.7.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.7.0/hbmzz-2.7.0.jar",
               "mirror": null
             }
           ],
@@ -1564,7 +1564,7 @@
           "unstable": false,
           "name": "v2.6.1 归类不再量距离，一台终端就是一台反应堆",
           "publishedAt": "2026-11-06T05:16:54Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.6.1",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.6.1",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1573,7 +1573,7 @@
               "kind": "mod",
               "size": 1025923,
               "downloads": 12,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.6.1/hbmzz-2.6.1.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.6.1/hbmzz-2.6.1.jar",
               "mirror": null
             }
           ],
@@ -1594,7 +1594,7 @@
           "unstable": false,
           "name": "v2.6.0 同类部件自动归类，同名部件广播联动",
           "publishedAt": "2026-11-06T00:26:44Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.6.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.6.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1603,7 +1603,7 @@
               "kind": "mod",
               "size": 1025412,
               "downloads": 7,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.6.0/hbmzz-2.6.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.6.0/hbmzz-2.6.0.jar",
               "mirror": null
             }
           ],
@@ -1624,7 +1624,7 @@
           "unstable": false,
           "name": "v2.5.1 中文槽位名不再印成豆腐块",
           "publishedAt": "2026-11-05T15:10:44Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.5.1",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.5.1",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1633,7 +1633,7 @@
               "kind": "mod",
               "size": 1007579,
               "downloads": 8,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.5.1/hbmzz-2.5.1.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.5.1/hbmzz-2.5.1.jar",
               "mirror": null
             }
           ],
@@ -1654,7 +1654,7 @@
           "unstable": false,
           "name": "v2.5.0 终端搬进 CE 控制台",
           "publishedAt": "2026-11-05T13:57:41Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.5.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.5.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1663,7 +1663,7 @@
               "kind": "mod",
               "size": 1007665,
               "downloads": 4,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.5.0/hbmzz-2.5.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.5.0/hbmzz-2.5.0.jar",
               "mirror": null
             }
           ],
@@ -1684,7 +1684,7 @@
           "unstable": false,
           "name": "v2.4.2 控制台编辑器一开就崩",
           "publishedAt": "2026-11-05T10:17:36Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.4.2",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.4.2",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1693,7 +1693,7 @@
               "kind": "mod",
               "size": 988998,
               "downloads": 7,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.4.2/hbmzz-2.4.2.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.4.2/hbmzz-2.4.2.jar",
               "mirror": null
             }
           ],
@@ -1714,7 +1714,7 @@
           "unstable": false,
           "name": "v2.4.1 终端里的豆腐块",
           "publishedAt": "2026-11-05T05:18:01Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.4.1",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.4.1",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1723,7 +1723,7 @@
               "kind": "mod",
               "size": 987937,
               "downloads": 6,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.4.1/hbmzz-2.4.1.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.4.1/hbmzz-2.4.1.jar",
               "mirror": null
             }
           ],
@@ -1744,7 +1744,7 @@
           "unstable": false,
           "name": "v2.4.0 控制面板的终端",
           "publishedAt": "2026-11-05T04:50:17Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.4.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.4.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1753,7 +1753,7 @@
               "kind": "mod",
               "size": 987849,
               "downloads": 5,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.4.0/hbmzz-2.4.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.4.0/hbmzz-2.4.0.jar",
               "mirror": null
             }
           ],
@@ -1774,7 +1774,7 @@
           "unstable": false,
           "name": "v2.3.2 连不上的线，点不开的窗",
           "publishedAt": "2026-11-04T13:52:14Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.3.2",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.3.2",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1783,7 +1783,7 @@
               "kind": "mod",
               "size": 946930,
               "downloads": 7,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.3.2/hbmzz-2.3.2.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.3.2/hbmzz-2.3.2.jar",
               "mirror": null
             }
           ],
@@ -1804,7 +1804,7 @@
           "unstable": false,
           "name": "HBMZZ 2.3.1 — 两个注册漏项",
           "publishedAt": "2026-11-04T13:03:25Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.3.1",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.3.1",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1813,7 +1813,7 @@
               "kind": "mod",
               "size": 944988,
               "downloads": 5,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.3.1/hbmzz-2.3.1.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.3.1/hbmzz-2.3.1.jar",
               "mirror": null
             }
           ],
@@ -1834,7 +1834,7 @@
           "unstable": false,
           "name": "HBMZZ 2.3.0 — 视频广播器",
           "publishedAt": "2026-11-04T11:55:33Z",
-          "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v2.3.0",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.3.0",
           "prerelease": false,
           "draft": false,
           "assets": [
@@ -1843,7 +1843,7 @@
               "kind": "mod",
               "size": 944936,
               "downloads": 6,
-              "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v2.3.0/hbmzz-2.3.0.jar",
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.3.0/hbmzz-2.3.0.jar",
               "mirror": null
             }
           ],
@@ -1865,7 +1865,7 @@
         "unstable": false,
         "name": "HBMZZ 5.0.0 — AI 直接接管 DFC，AI 终端，和一枚能抹平整座设施的核弹",
         "publishedAt": "2026-11-25T04:18:15Z",
-        "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/tag/v5.0.0",
+        "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v5.0.0",
         "prerelease": false,
         "draft": false,
         "assets": [
@@ -1874,7 +1874,7 @@
             "kind": "mod",
             "size": 24060516,
             "downloads": 22,
-            "url": "https://github.com/ysb-discowave/HBMZZ-MOD/releases/download/v5.0.0/hbmzz-5.0.0.jar",
+            "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v5.0.0/hbmzz-5.0.0.jar",
             "mirror": null
           }
         ],
