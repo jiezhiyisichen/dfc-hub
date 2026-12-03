@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T08:52:45.789Z",
+  "generatedAt": "2026-12-03T11:23:44.042Z",
   "source": {
     "tool": "jiezhiyisichen/DFC-Map-Creation-Tool",
     "api": "https://api.github.com",
@@ -42,7 +42,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "kind": "tool",
           "size": 465920,
-          "downloads": 4,
+          "downloads": 6,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "updatedAt": "2026-11-29T03:59:29Z",
           "mirrors": [
@@ -123,7 +123,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "kind": "tool",
           "size": 465920,
-          "downloads": 4,
+          "downloads": 6,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "updatedAt": "2026-11-29T03:59:29Z",
           "mirrors": [
@@ -165,7 +165,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "kind": "tool",
           "size": 465920,
-          "downloads": 4,
+          "downloads": 6,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "updatedAt": "2026-11-29T03:59:29Z",
           "mirrors": [
@@ -207,7 +207,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "kind": "tool",
           "size": 465920,
-          "downloads": 4,
+          "downloads": 6,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "updatedAt": "2026-11-29T03:59:29Z",
           "mirrors": [
