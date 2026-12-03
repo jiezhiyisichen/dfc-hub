@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>HBMZZ · 百科</title>
-    <meta name="description" content="HBMZZ 百科：DFC 监控屏、AHBSSMFI-OS 四个视图、面板工坊、终端操作、功率计绑定与融毁倒计时。" />
+    <meta name="description" content="HBMZZ 百科：DFC 监控三件套、机器控制面板与节点图、视频广播、核事故系统与核弹档位、AI 控制节点、Redstone Audio 设施全家桶。" />
     <meta name="theme-color" content="#0a0b0d" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="assets/css/style.css" />
@@ -20,7 +20,7 @@
         <p>
           <span>附属模组 · <b>HBMZZ</b></span>
           <span class="sep hide-sm"></span>
-          <span class="hide-sm">面向 NTM:CE 与其 Leafia 附属</span>
+          <span class="hide-sm">文档对应 v5.0</span>
           <span class="sep hide-sm"></span>
           <a href="downloads.html?mod=hbmzz">去下载 →</a>
         </p>
@@ -69,11 +69,14 @@
           <p class="wiki-toc-title">目录</p>
           <a href="#what">这是什么</a>
           <a href="#install">前置与安装</a>
-          <a href="#screen">监控屏</a>
-          <a href="#views">四个视图</a>
-          <a href="#workshop">面板工坊</a>
-          <a href="#terminal">终端操作</a>
-          <a href="#extra">控制台与武器</a>
+          <a href="#monitor">看反应堆</a>
+          <a href="#control">控机器</a>
+          <a href="#video">拍视频</a>
+          <a href="#accident">拍事故</a>
+          <a href="#ai">AI 接管</a>
+          <a href="#reactor">反应堆与道具</a>
+          <a href="#rsaudio">Redstone Audio</a>
+          <a href="#config">配置项</a>
           <a href="#faq">常见问题</a>
           <a href="#credit">许可与署名</a>
           <p class="wiki-toc-title wiki-toc-title--sub">其他模组</p>
@@ -85,134 +88,304 @@
           <header class="wiki-head">
             <h1>HBMZZ</h1>
             <p class="wiki-lede">
-              面向 HBM 核科技社区版（NTM:CE）与其 Leafia 诅咒版附属的附属模组。
-              放下一台 DFC 监控屏，它的正面就是一台工业控制台：开机自检、滚动 POST 日志，然后进入实时遥测。
+              给 HBM 的核科技装一块真的显示器，再顺手配齐一整套核电站、安保、电影和娱乐设施。
+              一个 jar 里塞了三块东西：<strong>看得见的仪表盘</strong>、<strong>拍得出来的核事故</strong>、<strong>一整套基地设施</strong>。
             </p>
             <ul class="wiki-meta">
               <li>Minecraft 1.12.2</li>
               <li>Forge 1.12.2</li>
+              <li>需要 HBM NTM-CE</li>
               <li><strong>不需要</strong> JiezhiMod 本体</li>
-              <li>NTM:CE 可选</li>
               <li>模组 ID <code>hbmzz</code></li>
-              <li>GPL-3.0</li>
+              <li>文档对应 v5.0</li>
             </ul>
           </header>
 
           <section id="what" class="doc-section">
             <h2>这是什么</h2>
-            <p>除了一块真在绘制的 DFC 监控屏，还带了机器控制面板、诅咒版控制台移植、制式枪械，
-              以及 Roblox 风格的线圈与喷气背包。屏幕的渲染结构借鉴了节枝特效工具（已获作者授权），
-              屏上那套叫 <strong>AHBSSMFI-OS</strong> 的界面是本项目自己写的。</p>
-            <p class="doc-hint">它有自己的模组 ID，<strong>不需要装本体</strong>，和本体一起加载也不冲突。</p>
+            <div class="doc-grid">
+              <div class="doc-card">
+                <h3>让反应堆看得见</h3>
+                <p>DFC 监控屏 + 可缩放终端 + 面板工坊 + 监控摄像头，加一套驱动物理机器的控制面板与节点图控制台。</p>
+              </div>
+              <div class="doc-card">
+                <h3>让事故拍得出来</h3>
+                <p>核弹、事故代码广播、爆炸传感器、自动停机、塔塔鲁斯大门、DFC 塌缩时的电影机位。</p>
+              </div>
+              <div class="doc-card">
+                <h3>给基地配齐设施</h3>
+                <p>内嵌 Redstone Audio：音频播放器、六色警报灯、防核门、防爆窗帘、电梯、列车、门禁、气闸、起重机。</p>
+              </div>
+            </div>
+            <p class="doc-hint">同一个 jar 里还带着枪械、三种线圈和喷气背包这些 Roblox 风格的小玩意，以及 5.0 新增的 AI 控制节点与 AI 终端。</p>
           </section>
 
           <section id="install" class="doc-section">
             <h2>前置与安装</h2>
             <div class="table-wrap">
               <table class="doc-table">
-                <thead><tr><th>项</th><th>说明</th></tr></thead>
+                <thead><tr><th>项</th><th>要求</th></tr></thead>
                 <tbody>
-                  <tr><td>JiezhiMod</td><td>不需要</td></tr>
-                  <tr><td>HBM NTM-CE</td><td>可选。不装则读不到反应堆数据，屏幕会写「离线」</td></tr>
-                  <tr><td>Leafia 诅咒版附属</td><td>可选。装了之后控制台能多出一批附属节点与控件</td></tr>
-                  <tr><td>Java</td><td>8</td></tr>
+                  <tr><td>Minecraft / 加载器</td><td>1.12.2 + Forge</td></tr>
+                  <tr><td>前置模组</td><td><strong>HBM's Nuclear Tech 社区版（NTM:CE）</strong></td></tr>
+                  <tr><td>可选附属</td><td>NTM Cursed Addon（诅咒版附属）—— 机器控制台、节点图要用</td></tr>
+                  <tr><td>本模组</td><td>HBMZZ（内含 Redstone Audio，<strong>不用再单独装</strong>）</td></tr>
+                  <tr><td>JiezhiMod 本体</td><td>不需要，两者可以一起装，互不冲突</td></tr>
                 </tbody>
               </table>
             </div>
-            <p>把 <code>hbmzz-x.x.x.jar</code> 丢进 <code>mods/</code> 就行。官网在
-              <a href="https://hbm-zz.ysbdwz.dpdns.org/" target="_blank" rel="noopener noreferrer">hbm-zz.ysbdwz.dpdns.org</a>。</p>
+            <ol class="doc-list">
+              <li>把 HBMZZ 的 jar 放进 <code>mods/</code>，不用解压。</li>
+              <li>它自带第二个模组容器 <code>rsaudio</code>，所以旧存档里的红石音频方块 id 不会因为换模组而错位。</li>
+              <li>视频放各自客户端的 <code>config/hbmzz/videos/</code>，音乐放 <code>config/rsaudio/audio/</code>。</li>
+            </ol>
+            <p class="doc-hint">视频和音乐是<strong>每台客户端各自读</strong>的：服务端不存素材，服务器里每个人要自己准备文件，否则别人看不到你放的东西。</p>
           </section>
 
-          <section id="screen" class="doc-section">
-            <h2>监控屏</h2>
-            <p>屏幕正面不是贴图，是一台真在绘制的显示器：内容用 AWT 离屏画布画到一张位图上，
-              再作为单个纹理贴到一个 quad。画布按 256×192 逻辑像素排版，实际纹理 768×576（3 倍超采样）。</p>
+          <section id="monitor" class="doc-section">
+            <h2>看反应堆：DFC 监控三件套</h2>
+            <p>把 DFC 反应堆装起来，再用下面几样东西把它的状态「投影」出来。</p>
+
+            <h3>DFC 监控屏</h3>
             <ul class="doc-list">
-              <li><strong>任意墙屏尺寸不变形</strong>：面板可跨 1–4 格宽、1–3 格高，内容始终 4:3 等比居中，多出来的地方是黑边。</li>
-              <li><strong>整面墙只渲染一次</strong>：只有控制器格有方块实体，其余是无实体的占位块。</li>
-              <li><strong>吊装</strong>：贴着天花板下表面放置即吊装，面板绕顶边下倾，倾角 0/15/30/45/60 五档。</li>
-              <li><strong>被打掉</strong>：挂钩留在天花板，电缆吊着整块屏掉下来摆动，切成 NO SIGNAL，30 秒后断电。</li>
-              <li><strong>离线与故障</strong>：温度不到 100°C 整屏显示「离线」；坍缩时切 ERROR 301，4 秒后自动重启。</li>
-              <li><strong>链路指示灯</strong>：LINK OK / LINK SLOW / 数据中断，按最新样本的年龄变色。</li>
+              <li><strong>右键</strong>打开监控终端：拖右下角、滚轮、双击标题栏都能缩放，按 <code>R</code> 复位。</li>
+              <li>屏幕正面实时整面渲染完整仪表盘，准星对准就能看，不用开 GUI。</li>
+              <li>左列底部按钮调<strong>墙屏尺寸</strong>（最大 4×3），按钮下方就是面板工坊。</li>
+            </ul>
+
+            <h3>面板工坊</h3>
+            <p>自定义监控屏的<strong>第 4 页</strong>：放哪些控件、怎么摆布局、写什么报警逻辑。
+              逻辑是「<strong>当…… 若…… 则……</strong>」三段式 —— 反应堆异常时，屏幕按你的设定亮起来、跳数字。</p>
+
+            <h3>监控摄像头 + 数据线</h3>
+            <ul class="doc-list">
+              <li>摄像头摆在想看的角度，用<strong>监控数据线</strong>右键记录，再右键监控屏，屏幕自动切到第 4 页显示画面。潜行右键断开。</li>
+              <li>数据线是万能接线工具：右键功率计 / DFC 核心 / 摄像头记录坐标，再右键屏完成绑定。</li>
+              <li>右键可控机器记录后，手持它右键<strong>机器控制面板</strong>开窗；潜行右键直接绑进空槽位。</li>
+              <li>机器距离上限 <strong>24 格</strong>，太远绑不上。</li>
             </ul>
           </section>
 
-          <section id="views" class="doc-section">
-            <h2>四个视图</h2>
+          <section id="control" class="doc-section">
+            <h2>控机器</h2>
+            <h3>机器控制面板</h3>
+            <p>通过 <code>IControllable</code> 协议直接驱动 NTM 的物理机器，面板上每个控件对应一台机器的一个可写参数。
+              空手右键按下面板控件；面板本身还能用红石节点驱动，做「看仪表盘 → 联动红石」的自动化。六个槽位对应六台机器。</p>
+
+            <h3>机器控制台（节点图）</h3>
+            <p>比面板更自由：把控件、事件、变量和节点逻辑拖出来连成图。
+              控件移植自 NTM: Cursed Edition，节点图控件二十余种、节点三十余种。
+              手持监控数据线右键打开布局编辑器；「建立连接」页也能吃多发起爆器的记录。</p>
+
+            <h3>黑客平板</h3>
+            <p>全模组里唯一能「绕过控制棒直接写字段」的工具，所以做得很贵。</p>
+            <pre class="doc-code"><code>target x y z          锁定一台机器
+set 字段 数值          直接改写它的内部字段</code></pre>
+            <p class="doc-hint">还能入侵机器：短暂断连、降级、切断，配合事故玩法用（可在配置里关掉）。</p>
+          </section>
+
+          <section id="video" class="doc-section">
+            <h2>拍视频</h2>
             <div class="table-wrap">
               <table class="doc-table">
-                <thead><tr><th>视图</th><th>内容</th></tr></thead>
+                <thead><tr><th>东西</th><th>怎么用</th></tr></thead>
                 <tbody>
-                  <tr><td>01 核心</td><td>双环量表：外环是「当前温度 / 熔点」并带指针刻度，内环是稳定度；右侧七路结构灯柱（STA / ABS / PLS / EMT / INJ / EXC / CMT），往下是储能 / 输出 / 增益、崩溃风险条与熔毁预测</td></tr>
-                  <tr><td>02 部件</td><td>MIMIC 结构图：七路通道摆成环接到堆芯，装了的通道连线是琥珀色；下方 A/B 两列燃料条</td></tr>
-                  <tr><td>03 曲线</td><td>温度填色曲线 + 发电量细线，各用各的量程；顶部时间刻度，图底标 <code>-60s / now</code>，下方六项统计</td></tr>
-                  <tr><td>04 自定义</td><td>自己搭的面板，显示什么、怎么排、什么时候报警都由「面板工坊」定义</td></tr>
+                  <tr>
+                    <td>视频广播器</td>
+                    <td>红石<strong>上升沿</strong>触发：被选中的玩家屏幕被接管、播放视频。画面读自各自客户端的 <code>config/hbmzz/videos/</code></td>
+                  </tr>
+                  <tr>
+                    <td>视频大屏</td>
+                    <td>右键在屏正中开电视（<code>F</code> 全屏 / 再按回窗口）；<strong>Shift + 右键</strong> 开菜单（进度、±5s / ±30s、暂停、回开头、尺寸）</td>
+                  </tr>
+                  <tr>
+                    <td>大屏遥控器</td>
+                    <td>右键播放器对准它，再右键大屏完成连接。播放 / 停止由播放器上的拉杆控制。遥控器<strong>不能放置</strong>，只能连</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
-            <p class="doc-hint">开机动画只在三个时机播放：屏刚放下、存档刚加载、堆芯开始坍缩（这时播的是 ERROR 301）。其余时间一直停在实时主界面。</p>
+            <p class="doc-hint">视频要先在广播器窗口里导入，然后把 <code>.mp4</code> 放进自己客户端的 videos 目录。分辨率上限 960×540，帧缓存 6 帧。</p>
           </section>
 
-          <section id="workshop" class="doc-section">
-            <h2>面板工坊</h2>
-            <p>终端左列的「面板工坊」打开独立编辑窗口，改的是这块屏的一份副本，只有点「保存并应用」才写回世界。</p>
+          <section id="accident" class="doc-section">
+            <h2>拍事故</h2>
+
+            <h3>核弹</h3>
             <ul class="doc-list">
-              <li>画布 <strong>31×19 格</strong>（1 格 = 8 个逻辑像素），标题带与页脚不参与布局。</li>
-              <li>控件 7 种：数值表、条形仪表、环形仪表、状态灯、文本标签等；最多 24 个。</li>
-              <li>规则最多 8 条，每条 4 个条件 + 4 个动作。</li>
-              <li>预设最多存 32 个，可以复制粘贴。</li>
+              <li><strong>全图只允许放一台</strong>，红石信号一到就起爆。</li>
+              <li><strong>威力 6 档</strong>：斧子右键（不蹲）循环切 —— 试验 / 战术 / 战略 / 重型 / 破芯 / <strong>毁档</strong>。</li>
+              <li><strong>引信 6 档</strong>：空手蹲下右键循环切 —— 5 / 15 / <strong>30（默认）</strong> / 60 / 120 / 300 秒。</li>
+              <li>斧子蹲下右键记录坐标 → 蹲下右键<strong>核弹信号控制器</strong>或<strong>核弹监视屏</strong>完成联动；蹲下右键正在倒计时的核弹可中止。</li>
+              <li>倒计时中不能调档，先中止再改。档位存进核弹自己的 NBT，重启不丢。</li>
             </ul>
-            <p class="doc-hint">网格是编辑器和方块共用的坐标：窗口里排好的位置，在 1×1 和 4×3 的屏上都按同一比例缩放，不重排也不拉伸。</p>
+            <div class="callout callout--warn">
+              <p><strong>「毁档」是真抹档。</strong>DELTA 引爆后先来一发大爆炸，随后一道湮灭波逐 tick 清掉半径 <strong>512 格</strong>内
+                所有已加载区块的方块和实体，只留基岩和屏障 —— 不是大号弹坑，是整个基地从存档里消失。
+                默认每 tick 清 65536 格；掉帧就调小，抹得慢但稳。只清<strong>已加载</strong>区块，不会为了抹档去强载区块。</p>
+            </div>
+            <p class="doc-hint">不想这么狠：<code>annihilate=false</code> 把毁档降级成单纯的大爆炸；<code>blastCap</code> 往下调能缩小弹坑。</p>
+
+            <h3>配套的仪表与传感</h3>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>方块</th><th>作用</th></tr></thead>
+                <tbody>
+                  <tr><td>核弹信号控制器</td><td>接在核弹上，红石控制起爆 / 中止，状态回显到监视屏</td></tr>
+                  <tr><td>核弹监视屏</td><td>实时显示状态 / 威力档 / 当量 kT / 引信档 / 控制器 / 设施代码，毁档红色高亮</td></tr>
+                  <tr><td>代码广播器</td><td>预设一套设施事故代码，红石信号一到全图广播；也支持自定义状态文字</td></tr>
+                  <tr><td>事故显示器</td><td>收到事故代码后亮起并显示当前设施状态，靠近的玩家会被同步进事故画面</td></tr>
+                  <tr><td>状态提示灯</td><td>把某个条件（事故级别、机器状态）转成一盏灯</td></tr>
+                  <tr><td>代码旋转警报灯</td><td>代码级别<strong>高于</strong>设定安全级别时点亮并旋转（默认 2 级 / 橙色起）</td></tr>
+                  <tr><td>DFC 爆炸传感器</td><td>同维度内有 DFC 炸了才输出红石（只认堆芯上方），信号强度默认 15，可配范围与衰减</td></tr>
+                  <tr><td>DFC 自动停机</td><td>挂在监控屏上：反应堆开始坍缩时自动降温、最后一分钟收回，减少爆炸</td></tr>
+                  <tr><td>DFC-TSTX</td><td>电影机位：堆芯刚进入坍缩的瞬间接管镜头，约三秒环绕轨道拍摄</td></tr>
+                  <tr><td>塔塔鲁斯大门</td><td>巨型结构门，需要 <strong>26×26</strong> 空位，用结构板搭框架</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-hint">RBMK 堆芯过热另有一条独立的连锁：<strong>盖体抛飞 → 落地二次爆炸</strong>，伴随相机震动和热区地面扩散环。
+              过热温度、二次爆炸威力、是否震屏都能关。</p>
           </section>
 
-          <section id="terminal" class="doc-section">
-            <h2>终端操作</h2>
+          <section id="ai" class="doc-section">
+            <h2>AI 接管 <span class="doc-tag">v5.0</span></h2>
+            <p>把「AI 管机器」从纸上谈兵做成闭环，分三块：</p>
+
+            <h3>AI 控制节点 <code>aicontrolnode</code></h3>
             <ul class="doc-list">
-              <li><strong>缩放</strong>：拖右下角、滚轮、双击标题栏最大化、点「复位」。上限就是游戏窗口。</li>
-              <li><strong>左列</strong>：电源与四个视图（2×2 排布），下面是面板工坊入口。</li>
-              <li><strong>底边</strong>：墙屏宽 / 高 / 复位固定在这里，窗口再小也点得到。</li>
-              <li><strong>右侧</strong>：这块屏的实时预览，跑的是同一套画布。</li>
-              <li><strong>服务端权威</strong>：页面、电源、尺寸都发消息由服务端改再广播，两人同时开终端不会各改各的。</li>
+              <li>用 <code>/ai bind</code> 绑到任意机器：DFC 堆芯走专用遥测（温度 / 稳定度 / 能量 / 燃料），其他方块读 NBT 数值。</li>
+              <li>节点定期把读数打包成 JSON，POST 到你在 <code>/ai</code> 里配的接口（endpoint / key / model 写进 <code>config/hbmzz-ai.cfg</code>）。</li>
+              <li>AI 判定异常时三件事一起发生：<strong>TTS 全图语音广播</strong>、全图显示器同步告警、聊天与音频播放器脉冲。</li>
+              <li>AI 还能通过反射<strong>直接操作 DFC</strong> 的稳定器 / 接收器 / 发射器与核心启停（兜底 SCRAM 受 <code>autoScram</code> 门控，默认关）。</li>
             </ul>
-            <h3>功率计绑定</h3>
-            <p>用「监控数据线」右键一个 NTM 功率计（红色电缆仪表 <code>red_cable_gauge</code>），再右键监控屏，
-              就能读到每 tick / 每秒输出。</p>
-            <h3>融毁倒计时</h3>
-            <p>坍缩阶段直接用 DFC 的 <code>explosionIn</code>（精确到秒）；稳定阶段按两颗催化剂 damage 的实测增长速率
-              （滑动平均）推算到 100 的时间。损伤不再增长时不显示预测，而不是拿写死的速率假装在算。</p>
+
+            <h3>AI 终端</h3>
+            <p>右键开 GUI 打自然语言指令，服务端拼上机器上下文去问 AI，回复直接回显。个人提示词按玩家存。</p>
+            <p><strong>三层提示词</strong>：预设 / 全局自定义 / 个人覆盖。默认提示词是「只报告，等待指令」——
+              也就是说它默认不会自己动手，要它动手得先改提示词或下指令。</p>
+
+            <h3>协议与手动覆盖</h3>
+            <pre class="doc-code"><code>请求  {"model":"FAAS-REMIX","prompt":"...","machine":{...},"values":{...}}
+返回  {"abnormal":true,"message":"...","reason":"...","level":"RED",
+       "display":{"level":3,"label":"AI 警报","rgb":16727770,
+                  "zhTitle":"...","enTitle":"...","zhDetail":"...","enDetail":"..."}}</code></pre>
+            <ul class="doc-list">
+              <li><code>level</code> 可直接映射成标准事故代码（<code>RED</code> / <code>DELTA</code> / 0–7）；不写 <code>display</code> 也能工作。</li>
+              <li>管理员覆盖：<code>/ai display on|off</code> 开关 AI 自动显示器控制、<code>/ai show &lt;代码&gt; [文字]</code> 立即推送、<code>/ai clear</code> 恢复 GREEN。</li>
+              <li><code>display</code> 里的颜色接受 <code>0xRRGGBB</code> 或 <code>#RRGGBB</code>；被覆盖的字段空着就回退到标准代码。</li>
+            </ul>
+            <p class="doc-hint">AI 是外挂接口：不配 endpoint 就完全不联网，节点只做本地采样，不影响原版玩法。</p>
           </section>
 
-          <section id="extra" class="doc-section">
-            <h2>控制台与武器</h2>
-            <p><strong>机器控制面板</strong>是本项目自己设计的扁平版：6 个槽位、一句话规则。
-              <strong>机器控制台</strong>则把 NTM 诅咒版的 <code>com.hbm.inventory.control_panel</code> 整套搬了过来 ——
-              控件、事件、变量、节点图、连线器都在，界面文字改成了中文。</p>
-            <p>另外还有制式枪械、Roblox 风格的线圈（加速 / 重力 / 治愈）与喷气背包套装。</p>
+          <section id="reactor" class="doc-section">
+            <h2>反应堆与道具</h2>
+            <h3>反应堆</h3>
+            <ul class="doc-list">
+              <li><strong>HBMZZ 单块堆芯</strong>：单方块形态的 DFC 堆芯，方便做小型机组。</li>
+              <li><strong>多区块 DFC 反应堆</strong>：跨区块拼装的大型堆，配套监控屏。</li>
+              <li>Redstone Audio 里还带 <strong>DMR 反应堆</strong>（控制柜 + 外壳 + 堆芯腔体）与 <strong>F9 反应堆</strong>（控制柜 + 外壳 + 压力容器）。</li>
+            </ul>
+
+            <h3>Roblox 风格小件</h3>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>东西</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td>枪械</td><td>hitscan 命中判定，打出去立刻结算</td></tr>
+                  <tr><td>线圈（三种）</td><td>被动道具，拿在手上生效</td></tr>
+                  <tr><td>喷气背包</td><td>和本体同类，装在胸甲槽</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h3>HUD</h3>
+            <p>打开后在屏幕上叠一层监控 HUD：在 <code>hudRange</code> 格范围内对准 DFC 堆芯就能看到关键读数，不用贴到屏幕前。</p>
+          </section>
+
+          <section id="rsaudio" class="doc-section">
+            <h2>Redstone Audio</h2>
+            <p>HBMZZ 内嵌的第二个模组，和 HBMZZ 一起装、一起用。它把整个基地的「设施」都包了：</p>
+
+            <h3>音频与信号</h3>
+            <ul class="doc-list">
+              <li><strong>音频播放器</strong>：从 <code>config/rsaudio/audio/</code> 读 <code>.ogg</code>，每格音量、回声、失真、低音质喇叭模型；支持脉冲 / 循环 / 脉冲循环，可开「播完输出红石」。5.0 起内置网易云搜索（在线下载缓存后播放）。</li>
+              <li><strong>红石延迟器</strong>：背面进、正面出，右键填延迟（<code>2</code> / <code>1.5s</code> / <code>500ms</code> / <code>10t</code> / <code>1m</code> 都认）。</li>
+              <li><strong>结构加载器 / 自动化红石信号输出计算机 / 广播器</strong>：结构、脚本、聊天栏广播各管一块。</li>
+            </ul>
+
+            <h3>警报灯（六色）</h3>
+            <p>红 / 橙 / 黄 / 绿 / 蓝 / 紫，配合事故代码和事故显示器做全基地视觉报警。</p>
+
+            <h3>设施</h3>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>分类</th><th>部件</th></tr></thead>
+                <tbody>
+                  <tr><td>防护</td><td>防核门（木斧右键开关，潜行右键进设置）、防爆窗帘、巨大管道、排风扇、7 色巨大标志牌、纪念挂画</td></tr>
+                  <tr><td>运输</td><td>起重机、货运卡车车位、列车轨道、列车站台、电梯（井道 + 轿厢 + 层门 + 客运 / 货运 / 斜面控制柜）</td></tr>
+                  <tr><td>安保</td><td>监控摄像头、监控控制台、FAAS 门禁终端、气闸控制器、远程控制面板、塔塔鲁斯舱盖门</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="config" class="doc-section">
+            <h2>配置项</h2>
+            <p>全部在 <code>config/hbmzz.cfg</code>（客户端 / 服务端各一份）。最常改的这些：</p>
+            <div class="table-wrap">
+              <table class="doc-table">
+                <thead><tr><th>分组</th><th>键</th><th>默认</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td>monitor</td><td><code>scanRadius</code></td><td>16</td><td>扫描半径（4–64）</td></tr>
+                  <tr><td>monitor</td><td><code>updateInterval</code></td><td>10</td><td>更新间隔（tick，2–100）</td></tr>
+                  <tr><td>display</td><td><code>maxScreenCols / Rows</code></td><td>4 / 3</td><td>墙屏最大尺寸</td></tr>
+                  <tr><td>display</td><td><code>hudOverlay</code> / <code>hudRange</code></td><td>true / 16</td><td>HUD 开关与触发范围</td></tr>
+                  <tr><td>video</td><td><code>maxWidth / maxHeight</code></td><td>960 / 540</td><td>视频最大分辨率</td></tr>
+                  <tr><td>video</td><td><code>operatorOnly</code></td><td>false</td><td>是否仅操作端能触发视频</td></tr>
+                  <tr><td>hacker</td><td><code>enabled</code></td><td>true</td><td>黑客平板总开关</td></tr>
+                  <tr><td>rbmk</td><td><code>heat</code> / <code>surge</code></td><td>1000 / true</td><td>过热温度与连锁触发</td></tr>
+                  <tr><td>nuke</td><td><code>powerTier</code> / <code>fuseTier</code></td><td>5 / 2</td><td>放置时默认威力档与引信档</td></tr>
+                  <tr><td>nuke</td><td><code>annihilate</code> / <code>annihilateRadius</code></td><td>true / 512</td><td>毁档湮灭波与半径</td></tr>
+                  <tr><td>nuke</td><td><code>annihilateBlocksPerTick</code></td><td>65536</td><td>每 tick 清除量，掉帧就调小</td></tr>
+                  <tr><td>alert</td><td><code>klaxon</code></td><td>true</td><td>广播事故代码时全基地音效</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-hint">调 <code>nuke</code> 那几项之前先备份存档 —— <code>annihilateRadius</code> 写大了，抹的是半径内的所有已加载区块。</p>
           </section>
 
           <section id="faq" class="doc-section">
             <h2>常见问题</h2>
             <details class="doc-faq">
-              <summary>屏上一直写「离线」</summary>
-              <p>堆芯温度不到 100°C 就是离线，正常。堆启动后会自己切到实时界面。</p>
+              <summary>监控屏打开了但没数据？</summary>
+              <p>先确认 NTM:CE 装了、版本对；再用监控数据线把功率计或 DFC 核心绑到屏上。
+                机器控制面板那一路还有 24 格距离限制。</p>
             </details>
             <details class="doc-faq">
-              <summary>看不到数据 / 侧栏写了原因</summary>
-              <p>模组用反射读 NTM，不编译依赖。装不上或者版本对不上时会降级成「读不到数据」并把原因写在侧栏，不会崩。</p>
+              <summary>视频只有自己能看见？</summary>
+              <p>视频是每台客户端各自读本地文件的。别人要在自己的 <code>config/hbmzz/videos/</code> 里放同名文件，服务端不会替他传。</p>
             </details>
             <details class="doc-faq">
-              <summary>要装节枝特效工具吗？</summary>
-              <p>不用。两者 modid 不同，各自管各自的方块；一起装也没问题。</p>
+              <summary>节点图控制台用不了？</summary>
+              <p>它依赖 NTM Cursed Addon（诅咒版附属）。只装 NTM:CE 的话控制面板能用，节点图不行。</p>
+            </details>
+            <details class="doc-faq">
+              <summary>核弹档位存不住 / 改不了？</summary>
+              <p>倒计时中不能调档，先蹲下右键中止再改。档位写在核弹自己的 NBT 里，重启会保留。</p>
+            </details>
+            <details class="doc-faq">
+              <summary>AI 节点会自己动手停堆吗？</summary>
+              <p>默认不会。兜底 SCRAM 受 <code>autoScram</code> 门控且默认关闭，默认提示词也是「只报告，等待指令」。</p>
             </details>
           </section>
 
           <section id="credit" class="doc-section">
             <h2>许可与署名</h2>
-            <p>作者 ysb-discowave，仓库在
-              <a href="https://github.com/ysb-discowave/HBMZZ-MOD" target="_blank" rel="noopener noreferrer">GitHub</a>。</p>
-            <p>显示屏的整机 TESR 渲染、控制器 + 占位格结构、吊装变换、画布到纹理的上传管线取自「树上的节枝」的
-              DFC-Map-Creation-Tool，已获作者书面授权；屏上界面与配色是本项目自己的实现。</p>
-            <p>开源许可：<strong>GPL-3.0</strong>（以仓库里的 LICENSE 为准，本站每小时同步一次）。</p>
+            <p>作者 <strong>YSB-NOYB</strong>，仓库 <a href="https://github.com/YSB-NOYB/HBMZZ-MOD" target="_blank" rel="noopener noreferrer">github.com/YSB-NOYB/HBMZZ-MOD</a>，
+              官网 <a href="https://hbm-zz.ysbdwz.dpdns.org/" target="_blank" rel="noopener noreferrer">hbm-zz.ysbdwz.dpdns.org</a>。</p>
+            <p>开源许可：<strong>GPL-3.0</strong>（以仓库里的 LICENSE 为准，本站每小时同步一次）。
+              显示屏的渲染部分借用了 JiezhiMod 的实现，作者保留了对原作者的授权说明。</p>
           </section>
         </article>
       </div>
@@ -245,8 +418,9 @@
           </div>
           <div class="footer-col">
             <h4>资源</h4>
-            <a href="https://github.com/ysb-discowave/HBMZZ-MOD" target="_blank" rel="noopener noreferrer">模组仓库</a>
-            <a href="https://hbm-zz.ysbdwz.dpdns.org/" target="_blank" rel="noopener noreferrer">模组官网</a>
+            <a href="https://github.com/YSB-NOYB/HBMZZ-MOD" target="_blank" rel="noopener noreferrer">模组仓库</a>
+            <a href="https://hbm-zz.ysbdwz.dpdns.org/" target="_blank" rel="noopener noreferrer">官方站</a>
+            <a href="https://space.bilibili.com/3494363348863838" target="_blank" rel="noopener noreferrer">B 站主页</a>
           </div>
         </div>
         <div class="footer-bottom">

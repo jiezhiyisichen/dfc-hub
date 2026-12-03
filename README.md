@@ -16,7 +16,7 @@ Minecraft **1.12.2 · HBM 核科技** 圈子的下载站：节枝特效工具（
 ```
 dfc-hub/
 ├── index.html                  首页：标题 / 两个入口 / 收录一览（每个 mod 的最新版本与下载量）
-├── wiki.html                   百科（本体）：安装、指令手册、倒计时、DFC 显示器、物品、FAQ、视频
+├── wiki.html                   百科（本体）：安装、指令手册、倒计时、DFC 显示器、物品、旋转警示灯与聚光灯、FAQ、视频
 ├── wiki-rbmk.html              百科：RBMK 监视器（附属）
 ├── wiki-hbmzz.html             百科：HBMZZ（附属）
 ├── downloads.html              下载中心：模组选项卡（本体★ + 附属）/ 参数表 / 版本列表 / 筛选 / 安装说明
@@ -67,7 +67,8 @@ dfc-hub/
 ## 首页与百科
 
 - **首页**只保留标题、两个按钮（下载中心 / 使用教程），下面是一张收录一览：每个 mod 一行，显示最新版本、性质标签和累计下载量，点了直接进对应选项卡。不放截图、视频和长文案。
-- **百科（`wiki.html`）** 承载使用教程：安装、指令手册、倒计时 6 样式、DFC 显示器、物品与方块、常见问题、视频演示。
+- **百科（`wiki.html`）** 承载本体教程：安装、指令手册、倒计时 6 样式、DFC 显示器、物品与方块、旋转警示灯与聚光灯（v4.5 / 5.x）、常见问题、视频演示。
+  两个附属各有独立百科：`wiki-rbmk.html`（对应 v18.2）、`wiki-hbmzz.html`（对应 v5.0），目录互相链接。
   内容依据模组仓库的 `README.md` 与 `docs/*.md` 整理，对应 v3.9；**改版后请同步更新这一页**。
 - 百科样式单独放在 `assets/css/wiki.css`，只负责正文排版，头部与页脚仍用 `style.css`。
 
@@ -143,7 +144,8 @@ dfc-hub/
 > **二创不等于「必须装本体」**：这两条二创都是独立 modid（`jiezhirbmkmod` / `hbmzz`），不需要 JiezhiMod 也能跑。
 > 页面上不要再写「需要和本体一起装」——那会被读成「必须加载 jiezhimod」。要表达的是「和本体一起装也不冲突」。
 
-当前收录：**RBMK 监视器**（Gitee · 独立 modid，自带改好的显示系统）、**HBMZZ**（GitHub · 独立附属，有官网）。
+当前收录：**RBMK 监视器**（Gitee · `jiezhirbmkmod` · MPL-2.0 · 文档到 v18.2，Gitee Release 到 15.3）、
+**HBMZZ**（GitHub · `YSB-NOYB/HBMZZ-MOD` · GPL-3.0 · v5.0，仓库从 `ysb-discowave` 改名而来）。
 
 ---
 
