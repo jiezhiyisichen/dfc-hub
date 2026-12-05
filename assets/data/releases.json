@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T07:31:16.500Z",
+  "generatedAt": "2026-12-05T17:05:54.464Z",
   "source": {
     "tool": "jiezhiyisichen/DFC-Map-Creation-Tool",
     "api": "https://api.github.com",
@@ -8,58 +8,58 @@
       "api": "https://gitee.com/api/v5",
       "enabled": true,
       "ok": true,
-      "mergedAssets": 18,
+      "mergedAssets": 19,
       "extraReleases": 0,
       "primary": false
     }
   },
   "counts": {
-    "all": 20,
-    "release": 9,
+    "all": 21,
+    "release": 10,
     "beta": 11,
     "preview": 0,
     "hotfix": 4,
-    "major": 2,
+    "major": 3,
     "unstable": 0
   },
   "latest": {
     "release": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6.3-hotfix",
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.0",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.6.3-hotfix",
-      "version": "5.6.3-hotfix",
+      "tag": "v5.8.0",
+      "version": "5.8.0",
       "channel": "release",
-      "hotfix": true,
-      "major": false,
+      "hotfix": false,
+      "major": true,
       "unstable": false,
-      "name": "JiezhiMod v5.6.3 — 显示器卡在自检 ready 的紧急修复",
-      "publishedAt": "2026-11-29T03:59:26Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.6.3-hotfix",
+      "name": "v5.8.0 正式版 · 重大更新",
+      "publishedAt": "2026-12-05T14:26:40Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
       "prerelease": false,
       "draft": false,
       "assets": [
         {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
           "kind": "tool",
-          "size": 465920,
-          "downloads": 7,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
-          "updatedAt": "2026-11-29T03:59:29Z",
+          "size": 468434,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
+          "updatedAt": "2026-12-05T14:26:42Z",
           "mirrors": [
             {
               "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar"
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar"
             }
           ]
         }
       ],
-      "notes": "## 修复：显示器永远停在\"启动自检 ready\"\n\n进入世界后，自检跑到 `ready.` 就不再往下走，主界面永远不出现；游戏不崩、不卡、日志里也没有任何异常。\n\n**根因**：5.6 加入的\"内容指纹\"只揉进了**数据**（读数 / 事件 / 页码），没有**界面阶段**。\n\n```java\nif (!animation && !pixelDirty && fp == lastDataFp && efp == lastEventFp\n        && page == lastPageFp) {\n    return;   // ← 自检跑完切主界面的那一帧，这里全部命中\n}\n```\n\n自检 → 主界面的切换**不伴随任何数据变化**（核心还是那台、读数还是那几个值），\n于是三个条件全中，整帧被当作\"没变化\"丢弃，屏幕就永远停留在自检的最后一帧。\n\n**为什么同一次开机，有的屏正常、有的屏卡死**：曲线页（`PAGE_GRAPH`）被归进 `animation`，\n每帧都强制重画，所以唯独它不受影响 —— 这个细节直接指认了根因。\n\n## 改动\n\n- 新增 `lastPhase` / `curStage`（断电 `-1` / 报错页 `-2` / 自检 `0` / 控制台 `1` / 主界面 `2`），\n  整帧跳过判定加 `curStage == lastPhase`。\n- 核心页\"分区局部重画\"的判定另加 `curStage == lastPhase && lastPhase == PHASE_MAIN`：\n  否则切到主界面的第一帧会在自检画面上再叠一层主界面分区，变成花屏。\n- **阶段切换打一行日志**，方便现场确认屏幕到底走到哪一步：\n  `[Screen] jiezhimod:dfc_133_73_395_1a2b stage boot -> console`\n- 自测新增三条哨兵：`lastPhase` / `lastPhase = curStage` / `&& curStage == lastPhase`。\n\n## 安装\n\n1. 备份并移走旧版（`mods/` 里只留一份可加载的 jiezhi jar）。\n2. 把 `jiezhi-1.12.2-dfcmaptools-5.6.3.jar` 放进 `mods/`。\n3. 需要 HBM / leafia 及其前置，Forge 1.12.2-14.23.5.2864。\n\n## 验证\n\n- `build` → ProGuard → `seal_inject` → `check_stackmap` OK\n- `TestMain` = `SEAL OK`\n- `selftest` = ALL GREEN\n- `canvastest` = `PARTIAL REPAINT: diff=0 / 442368`、`WRAP OK`\n\n**完整改动**：见 [CHANGELOG.md](https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/blob/main/CHANGELOG.md)\n",
-      "notesText": "修复：显示器永远停在\"启动自检 ready\" 进入世界后，自检跑到 ready. 就不再往下走，主界面永远不出现；游戏不崩、不卡、日志里也没有任何异常。 根因 ：5.6 加入的\"内容指纹\"只揉进了 数据 （读数 / 事件 / 页码），没有 界面阶段 。 自检 → 主界面的切换 不伴随任何数据变化 （核心还是那台、读数还是那几个值）， 于是三个条件全中，整帧被当作\"没变化\"丢弃，屏幕就永远停留在自检的最后一帧。 为什么同一次开机，有的屏正常、有的屏卡死 ：曲线页（ PAGE_GRAPH ）被归进 animation ， 每帧都强制重画，所以唯独它不受影响 —— 这个细节直接指认了根因。 改动 新增 lastPhase / curStage （断电 1 / 报错页 2 / 自检 0 / 控制台 1 / 主界面 2 ）， 整帧跳过判定加 curStage == lastPhase 。 核心页\"分区局部重画\"的判定另加 curStage == lastPhase && lastPhase == PHASE_MAIN ： 否则切到主界面的第一帧会在自检画面上再叠一层主界面分区，变成花屏。 阶段切换打一行日志 ，方便现场确认屏幕到底走到哪一步： [Screen] jiezhimod:dfc_133_73_395_1a2b stage boot console 自测新增三条哨兵： lastPhase / lastPhase = curStage / && curStage == lastPhase 。 安装 1. 备份并移走旧版（ mods/ 里只留一份可加载的 jiezhi jar）。 2. 把 jiezhi 1.12.2 dfcmaptools 5.6.3.jar 放进 mods/ 。 3. 需要 HBM / leafia 及其前置，Forge 1.12.2 14.23.5.2864。 验证 build → ProGuard → seal_inject → check_stackmap OK TestMain = SEAL OK selftest = ALL GREEN canvastest = PARTIAL REPAINT: diff=0 / 442368 、 WRAP OK 完整改动 ：见 CHANGELOG.md",
-      "notesHtml": "<h4>修复：显示器永远停在&quot;启动自检 ready&quot;</h4>\n<p>进入世界后，自检跑到 <code>ready.</code> 就不再往下走，主界面永远不出现；游戏不崩、不卡、日志里也没有任何异常。</p>\n<p><strong>根因</strong>：5.6 加入的&quot;内容指纹&quot;只揉进了<strong>数据</strong>（读数 / 事件 / 页码），没有<strong>界面阶段</strong>。</p>\n<pre class=\"notes-pre\"><code>if (!animation &amp;&amp; !pixelDirty &amp;&amp; fp == lastDataFp &amp;&amp; efp == lastEventFp\n        &amp;&amp; page == lastPageFp) {\n    return;   // ← 自检跑完切主界面的那一帧，这里全部命中\n}</code></pre>\n<p>自检 → 主界面的切换<strong>不伴随任何数据变化</strong>（核心还是那台、读数还是那几个值），</p>\n<p>于是三个条件全中，整帧被当作&quot;没变化&quot;丢弃，屏幕就永远停留在自检的最后一帧。</p>\n<p><strong>为什么同一次开机，有的屏正常、有的屏卡死</strong>：曲线页（<code>PAGE_GRAPH</code>）被归进 <code>animation</code>，</p>\n<p>每帧都强制重画，所以唯独它不受影响 —— 这个细节直接指认了根因。</p>\n<h4>改动</h4>\n<ul>\n<li>新增 <code>lastPhase</code> / <code>curStage</code>（断电 <code>-1</code> / 报错页 <code>-2</code> / 自检 <code>0</code> / 控制台 <code>1</code> / 主界面 <code>2</code>）， 整帧跳过判定加 <code>curStage == lastPhase</code>。</li>\n<li>核心页&quot;分区局部重画&quot;的判定另加 <code>curStage == lastPhase &amp;&amp; lastPhase == PHASE_MAIN</code>： 否则切到主界面的第一帧会在自检画面上再叠一层主界面分区，变成花屏。</li>\n<li><strong>阶段切换打一行日志</strong>，方便现场确认屏幕到底走到哪一步： <code>[Screen] jiezhimod:dfc_133_73_395_1a2b stage boot -&gt; console</code></li>\n<li>自测新增三条哨兵：<code>lastPhase</code> / <code>lastPhase = curStage</code> / <code>&amp;&amp; curStage == lastPhase</code>。</li>\n</ul>\n<h4>安装</h4>\n<ul>\n<li>备份并移走旧版（<code>mods/</code> 里只留一份可加载的 jiezhi jar）。</li>\n<li>把 <code>jiezhi-1.12.2-dfcmaptools-5.6.3.jar</code> 放进 <code>mods/</code>。</li>\n<li>需要 HBM / leafia 及其前置，Forge 1.12.2-14.23.5.2864。</li>\n</ul>\n<h4>验证</h4>\n<ul>\n<li><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK</li>\n<li><code>TestMain</code> = <code>SEAL OK</code></li>\n<li><code>selftest</code> = ALL GREEN</li>\n<li><code>canvastest</code> = <code>PARTIAL REPAINT: diff=0 / 442368</code>、<code>WRAP OK</code></li>\n</ul>\n<p><strong>完整改动</strong>：见 <a href=\"https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/blob/main/CHANGELOG.md\" target=\"_blank\" rel=\"noopener noreferrer\">CHANGELOG.md</a></p>",
+      "notes": "## v5.8.0 · SSS 光照引擎架构升级\n\n### 32 路多色光源\n- 屏幕空间聚光灯（SSS）光源槽位 **8 → 32**：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。\n- Java 侧数组、着色器 `uniform [32]`、循环上限 `i < 32` 三者强制对齐（自测哨兵盯着，改错必红）。\n- 收集逻辑改为按玩家 **距离升序**，超出 32 个只取最近的 32 个，远处灯自动让位。\n\n### 开放 API：`ISpotLightSource`\n- 新增 `com.jiezhimod.api.ISpotLightSource`：`getLightPos / getLightColor / getLightRange / getLightType`。\n- 任何模组的方块实体实现它，就会被自动收进 SSS 光照，**无需改本模组任何代码**。\n- 扫描逻辑从\"只认警示灯\"改为遍历 `Chunk#getTileEntityMap()` 中所有实现者。\n\n### 新增点光源类型 `LightType.SIGN`\n- 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。\n\n### 旋转警示灯模型（5.7.x 定稿）\n- 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。\n- 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。\n- 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。\n\n### 文档\n- `docs/SSS光源接入指南.md` 新增《如何让你的模组方块接入 SSS 光照系统》。\n\n**验证**：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0\n",
+      "notesText": "v5.8.0 · SSS 光照引擎架构升级 32 路多色光源 屏幕空间聚光灯（SSS）光源槽位 8 → 32 ：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。 Java 侧数组、着色器 uniform [32] 、循环上限 i < 32 三者强制对齐（自测哨兵盯着，改错必红）。 收集逻辑改为按玩家 距离升序 ，超出 32 个只取最近的 32 个，远处灯自动让位。 开放 API： ISpotLightSource 新增 com.jiezhimod.api.ISpotLightSource ： getLightPos / getLightColor / getLightRange / getLightType 。 任何模组的方块实体实现它，就会被自动收进 SSS 光照， 无需改本模组任何代码 。 扫描逻辑从\"只认警示灯\"改为遍历 Chunk getTileEntityMap() 中所有实现者。 新增点光源类型 LightType.SIGN 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。 旋转警示灯模型（5.7.x 定稿） 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。 文档 docs/SSS光源接入指南.md 新增《如何让你的模组方块接入 SSS 光照系统》。 验证 ：build → ProGuard → seal self check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0",
+      "notesHtml": "<h4>v5.8.0 · SSS 光照引擎架构升级</h4>\n<h5>32 路多色光源</h5>\n<ul>\n<li>屏幕空间聚光灯（SSS）光源槽位 <strong>8 → 32</strong>：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。</li>\n<li>Java 侧数组、着色器 <code>uniform [32]</code>、循环上限 <code>i &lt; 32</code> 三者强制对齐（自测哨兵盯着，改错必红）。</li>\n<li>收集逻辑改为按玩家 <strong>距离升序</strong>，超出 32 个只取最近的 32 个，远处灯自动让位。</li>\n</ul>\n<h5>开放 API：<code>ISpotLightSource</code></h5>\n<ul>\n<li>新增 <code>com.jiezhimod.api.ISpotLightSource</code>：<code>getLightPos / getLightColor / getLightRange / getLightType</code>。</li>\n<li>任何模组的方块实体实现它，就会被自动收进 SSS 光照，<strong>无需改本模组任何代码</strong>。</li>\n<li>扫描逻辑从&quot;只认警示灯&quot;改为遍历 <code>Chunk#getTileEntityMap()</code> 中所有实现者。</li>\n</ul>\n<h5>新增点光源类型 <code>LightType.SIGN</code></h5>\n<ul>\n<li>全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。</li>\n</ul>\n<h5>旋转警示灯模型（5.7.x 定稿）</h5>\n<ul>\n<li>厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。</li>\n<li>灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。</li>\n<li>外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。</li>\n</ul>\n<h5>文档</h5>\n<ul>\n<li><code>docs/SSS光源接入指南.md</code> 新增《如何让你的模组方块接入 SSS 光照系统》。</li>\n</ul>\n<p><strong>验证</strong>：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0</p>",
       "mirrors": {
         "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.6.3-hotfix",
-          "tag": "v5.6.3-hotfix"
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
+          "tag": "v5.8.0"
         }
       }
     },
@@ -123,7 +123,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "kind": "tool",
           "size": 465920,
-          "downloads": 7,
+          "downloads": 8,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "updatedAt": "2026-11-29T03:59:29Z",
           "mirrors": [
@@ -144,50 +144,129 @@
         }
       }
     },
-    "major": null,
-    "unstable": null,
-    "tool": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6.3-hotfix",
+    "major": {
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.0",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.6.3-hotfix",
-      "version": "5.6.3-hotfix",
+      "tag": "v5.8.0",
+      "version": "5.8.0",
       "channel": "release",
-      "hotfix": true,
-      "major": false,
+      "hotfix": false,
+      "major": true,
       "unstable": false,
-      "name": "JiezhiMod v5.6.3 — 显示器卡在自检 ready 的紧急修复",
-      "publishedAt": "2026-11-29T03:59:26Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.6.3-hotfix",
+      "name": "v5.8.0 正式版 · 重大更新",
+      "publishedAt": "2026-12-05T14:26:40Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
       "prerelease": false,
       "draft": false,
       "assets": [
         {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
           "kind": "tool",
-          "size": 465920,
-          "downloads": 7,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
-          "updatedAt": "2026-11-29T03:59:29Z",
+          "size": 468434,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
+          "updatedAt": "2026-12-05T14:26:42Z",
           "mirrors": [
             {
               "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar"
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar"
             }
           ]
         }
       ],
-      "notes": "## 修复：显示器永远停在\"启动自检 ready\"\n\n进入世界后，自检跑到 `ready.` 就不再往下走，主界面永远不出现；游戏不崩、不卡、日志里也没有任何异常。\n\n**根因**：5.6 加入的\"内容指纹\"只揉进了**数据**（读数 / 事件 / 页码），没有**界面阶段**。\n\n```java\nif (!animation && !pixelDirty && fp == lastDataFp && efp == lastEventFp\n        && page == lastPageFp) {\n    return;   // ← 自检跑完切主界面的那一帧，这里全部命中\n}\n```\n\n自检 → 主界面的切换**不伴随任何数据变化**（核心还是那台、读数还是那几个值），\n于是三个条件全中，整帧被当作\"没变化\"丢弃，屏幕就永远停留在自检的最后一帧。\n\n**为什么同一次开机，有的屏正常、有的屏卡死**：曲线页（`PAGE_GRAPH`）被归进 `animation`，\n每帧都强制重画，所以唯独它不受影响 —— 这个细节直接指认了根因。\n\n## 改动\n\n- 新增 `lastPhase` / `curStage`（断电 `-1` / 报错页 `-2` / 自检 `0` / 控制台 `1` / 主界面 `2`），\n  整帧跳过判定加 `curStage == lastPhase`。\n- 核心页\"分区局部重画\"的判定另加 `curStage == lastPhase && lastPhase == PHASE_MAIN`：\n  否则切到主界面的第一帧会在自检画面上再叠一层主界面分区，变成花屏。\n- **阶段切换打一行日志**，方便现场确认屏幕到底走到哪一步：\n  `[Screen] jiezhimod:dfc_133_73_395_1a2b stage boot -> console`\n- 自测新增三条哨兵：`lastPhase` / `lastPhase = curStage` / `&& curStage == lastPhase`。\n\n## 安装\n\n1. 备份并移走旧版（`mods/` 里只留一份可加载的 jiezhi jar）。\n2. 把 `jiezhi-1.12.2-dfcmaptools-5.6.3.jar` 放进 `mods/`。\n3. 需要 HBM / leafia 及其前置，Forge 1.12.2-14.23.5.2864。\n\n## 验证\n\n- `build` → ProGuard → `seal_inject` → `check_stackmap` OK\n- `TestMain` = `SEAL OK`\n- `selftest` = ALL GREEN\n- `canvastest` = `PARTIAL REPAINT: diff=0 / 442368`、`WRAP OK`\n\n**完整改动**：见 [CHANGELOG.md](https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/blob/main/CHANGELOG.md)\n",
-      "notesText": "修复：显示器永远停在\"启动自检 ready\" 进入世界后，自检跑到 ready. 就不再往下走，主界面永远不出现；游戏不崩、不卡、日志里也没有任何异常。 根因 ：5.6 加入的\"内容指纹\"只揉进了 数据 （读数 / 事件 / 页码），没有 界面阶段 。 自检 → 主界面的切换 不伴随任何数据变化 （核心还是那台、读数还是那几个值）， 于是三个条件全中，整帧被当作\"没变化\"丢弃，屏幕就永远停留在自检的最后一帧。 为什么同一次开机，有的屏正常、有的屏卡死 ：曲线页（ PAGE_GRAPH ）被归进 animation ， 每帧都强制重画，所以唯独它不受影响 —— 这个细节直接指认了根因。 改动 新增 lastPhase / curStage （断电 1 / 报错页 2 / 自检 0 / 控制台 1 / 主界面 2 ）， 整帧跳过判定加 curStage == lastPhase 。 核心页\"分区局部重画\"的判定另加 curStage == lastPhase && lastPhase == PHASE_MAIN ： 否则切到主界面的第一帧会在自检画面上再叠一层主界面分区，变成花屏。 阶段切换打一行日志 ，方便现场确认屏幕到底走到哪一步： [Screen] jiezhimod:dfc_133_73_395_1a2b stage boot console 自测新增三条哨兵： lastPhase / lastPhase = curStage / && curStage == lastPhase 。 安装 1. 备份并移走旧版（ mods/ 里只留一份可加载的 jiezhi jar）。 2. 把 jiezhi 1.12.2 dfcmaptools 5.6.3.jar 放进 mods/ 。 3. 需要 HBM / leafia 及其前置，Forge 1.12.2 14.23.5.2864。 验证 build → ProGuard → seal_inject → check_stackmap OK TestMain = SEAL OK selftest = ALL GREEN canvastest = PARTIAL REPAINT: diff=0 / 442368 、 WRAP OK 完整改动 ：见 CHANGELOG.md",
-      "notesHtml": "<h4>修复：显示器永远停在&quot;启动自检 ready&quot;</h4>\n<p>进入世界后，自检跑到 <code>ready.</code> 就不再往下走，主界面永远不出现；游戏不崩、不卡、日志里也没有任何异常。</p>\n<p><strong>根因</strong>：5.6 加入的&quot;内容指纹&quot;只揉进了<strong>数据</strong>（读数 / 事件 / 页码），没有<strong>界面阶段</strong>。</p>\n<pre class=\"notes-pre\"><code>if (!animation &amp;&amp; !pixelDirty &amp;&amp; fp == lastDataFp &amp;&amp; efp == lastEventFp\n        &amp;&amp; page == lastPageFp) {\n    return;   // ← 自检跑完切主界面的那一帧，这里全部命中\n}</code></pre>\n<p>自检 → 主界面的切换<strong>不伴随任何数据变化</strong>（核心还是那台、读数还是那几个值），</p>\n<p>于是三个条件全中，整帧被当作&quot;没变化&quot;丢弃，屏幕就永远停留在自检的最后一帧。</p>\n<p><strong>为什么同一次开机，有的屏正常、有的屏卡死</strong>：曲线页（<code>PAGE_GRAPH</code>）被归进 <code>animation</code>，</p>\n<p>每帧都强制重画，所以唯独它不受影响 —— 这个细节直接指认了根因。</p>\n<h4>改动</h4>\n<ul>\n<li>新增 <code>lastPhase</code> / <code>curStage</code>（断电 <code>-1</code> / 报错页 <code>-2</code> / 自检 <code>0</code> / 控制台 <code>1</code> / 主界面 <code>2</code>）， 整帧跳过判定加 <code>curStage == lastPhase</code>。</li>\n<li>核心页&quot;分区局部重画&quot;的判定另加 <code>curStage == lastPhase &amp;&amp; lastPhase == PHASE_MAIN</code>： 否则切到主界面的第一帧会在自检画面上再叠一层主界面分区，变成花屏。</li>\n<li><strong>阶段切换打一行日志</strong>，方便现场确认屏幕到底走到哪一步： <code>[Screen] jiezhimod:dfc_133_73_395_1a2b stage boot -&gt; console</code></li>\n<li>自测新增三条哨兵：<code>lastPhase</code> / <code>lastPhase = curStage</code> / <code>&amp;&amp; curStage == lastPhase</code>。</li>\n</ul>\n<h4>安装</h4>\n<ul>\n<li>备份并移走旧版（<code>mods/</code> 里只留一份可加载的 jiezhi jar）。</li>\n<li>把 <code>jiezhi-1.12.2-dfcmaptools-5.6.3.jar</code> 放进 <code>mods/</code>。</li>\n<li>需要 HBM / leafia 及其前置，Forge 1.12.2-14.23.5.2864。</li>\n</ul>\n<h4>验证</h4>\n<ul>\n<li><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK</li>\n<li><code>TestMain</code> = <code>SEAL OK</code></li>\n<li><code>selftest</code> = ALL GREEN</li>\n<li><code>canvastest</code> = <code>PARTIAL REPAINT: diff=0 / 442368</code>、<code>WRAP OK</code></li>\n</ul>\n<p><strong>完整改动</strong>：见 <a href=\"https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/blob/main/CHANGELOG.md\" target=\"_blank\" rel=\"noopener noreferrer\">CHANGELOG.md</a></p>",
+      "notes": "## v5.8.0 · SSS 光照引擎架构升级\n\n### 32 路多色光源\n- 屏幕空间聚光灯（SSS）光源槽位 **8 → 32**：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。\n- Java 侧数组、着色器 `uniform [32]`、循环上限 `i < 32` 三者强制对齐（自测哨兵盯着，改错必红）。\n- 收集逻辑改为按玩家 **距离升序**，超出 32 个只取最近的 32 个，远处灯自动让位。\n\n### 开放 API：`ISpotLightSource`\n- 新增 `com.jiezhimod.api.ISpotLightSource`：`getLightPos / getLightColor / getLightRange / getLightType`。\n- 任何模组的方块实体实现它，就会被自动收进 SSS 光照，**无需改本模组任何代码**。\n- 扫描逻辑从\"只认警示灯\"改为遍历 `Chunk#getTileEntityMap()` 中所有实现者。\n\n### 新增点光源类型 `LightType.SIGN`\n- 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。\n\n### 旋转警示灯模型（5.7.x 定稿）\n- 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。\n- 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。\n- 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。\n\n### 文档\n- `docs/SSS光源接入指南.md` 新增《如何让你的模组方块接入 SSS 光照系统》。\n\n**验证**：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0\n",
+      "notesText": "v5.8.0 · SSS 光照引擎架构升级 32 路多色光源 屏幕空间聚光灯（SSS）光源槽位 8 → 32 ：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。 Java 侧数组、着色器 uniform [32] 、循环上限 i < 32 三者强制对齐（自测哨兵盯着，改错必红）。 收集逻辑改为按玩家 距离升序 ，超出 32 个只取最近的 32 个，远处灯自动让位。 开放 API： ISpotLightSource 新增 com.jiezhimod.api.ISpotLightSource ： getLightPos / getLightColor / getLightRange / getLightType 。 任何模组的方块实体实现它，就会被自动收进 SSS 光照， 无需改本模组任何代码 。 扫描逻辑从\"只认警示灯\"改为遍历 Chunk getTileEntityMap() 中所有实现者。 新增点光源类型 LightType.SIGN 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。 旋转警示灯模型（5.7.x 定稿） 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。 文档 docs/SSS光源接入指南.md 新增《如何让你的模组方块接入 SSS 光照系统》。 验证 ：build → ProGuard → seal self check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0",
+      "notesHtml": "<h4>v5.8.0 · SSS 光照引擎架构升级</h4>\n<h5>32 路多色光源</h5>\n<ul>\n<li>屏幕空间聚光灯（SSS）光源槽位 <strong>8 → 32</strong>：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。</li>\n<li>Java 侧数组、着色器 <code>uniform [32]</code>、循环上限 <code>i &lt; 32</code> 三者强制对齐（自测哨兵盯着，改错必红）。</li>\n<li>收集逻辑改为按玩家 <strong>距离升序</strong>，超出 32 个只取最近的 32 个，远处灯自动让位。</li>\n</ul>\n<h5>开放 API：<code>ISpotLightSource</code></h5>\n<ul>\n<li>新增 <code>com.jiezhimod.api.ISpotLightSource</code>：<code>getLightPos / getLightColor / getLightRange / getLightType</code>。</li>\n<li>任何模组的方块实体实现它，就会被自动收进 SSS 光照，<strong>无需改本模组任何代码</strong>。</li>\n<li>扫描逻辑从&quot;只认警示灯&quot;改为遍历 <code>Chunk#getTileEntityMap()</code> 中所有实现者。</li>\n</ul>\n<h5>新增点光源类型 <code>LightType.SIGN</code></h5>\n<ul>\n<li>全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。</li>\n</ul>\n<h5>旋转警示灯模型（5.7.x 定稿）</h5>\n<ul>\n<li>厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。</li>\n<li>灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。</li>\n<li>外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。</li>\n</ul>\n<h5>文档</h5>\n<ul>\n<li><code>docs/SSS光源接入指南.md</code> 新增《如何让你的模组方块接入 SSS 光照系统》。</li>\n</ul>\n<p><strong>验证</strong>：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0</p>",
       "mirrors": {
         "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.6.3-hotfix",
-          "tag": "v5.6.3-hotfix"
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
+          "tag": "v5.8.0"
+        }
+      }
+    },
+    "unstable": null,
+    "tool": {
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.0",
+      "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
+      "tag": "v5.8.0",
+      "version": "5.8.0",
+      "channel": "release",
+      "hotfix": false,
+      "major": true,
+      "unstable": false,
+      "name": "v5.8.0 正式版 · 重大更新",
+      "publishedAt": "2026-12-05T14:26:40Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
+      "prerelease": false,
+      "draft": false,
+      "assets": [
+        {
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
+          "kind": "tool",
+          "size": 468434,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
+          "updatedAt": "2026-12-05T14:26:42Z",
+          "mirrors": [
+            {
+              "host": "gitee",
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar"
+            }
+          ]
+        }
+      ],
+      "notes": "## v5.8.0 · SSS 光照引擎架构升级\n\n### 32 路多色光源\n- 屏幕空间聚光灯（SSS）光源槽位 **8 → 32**：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。\n- Java 侧数组、着色器 `uniform [32]`、循环上限 `i < 32` 三者强制对齐（自测哨兵盯着，改错必红）。\n- 收集逻辑改为按玩家 **距离升序**，超出 32 个只取最近的 32 个，远处灯自动让位。\n\n### 开放 API：`ISpotLightSource`\n- 新增 `com.jiezhimod.api.ISpotLightSource`：`getLightPos / getLightColor / getLightRange / getLightType`。\n- 任何模组的方块实体实现它，就会被自动收进 SSS 光照，**无需改本模组任何代码**。\n- 扫描逻辑从\"只认警示灯\"改为遍历 `Chunk#getTileEntityMap()` 中所有实现者。\n\n### 新增点光源类型 `LightType.SIGN`\n- 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。\n\n### 旋转警示灯模型（5.7.x 定稿）\n- 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。\n- 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。\n- 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。\n\n### 文档\n- `docs/SSS光源接入指南.md` 新增《如何让你的模组方块接入 SSS 光照系统》。\n\n**验证**：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0\n",
+      "notesText": "v5.8.0 · SSS 光照引擎架构升级 32 路多色光源 屏幕空间聚光灯（SSS）光源槽位 8 → 32 ：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。 Java 侧数组、着色器 uniform [32] 、循环上限 i < 32 三者强制对齐（自测哨兵盯着，改错必红）。 收集逻辑改为按玩家 距离升序 ，超出 32 个只取最近的 32 个，远处灯自动让位。 开放 API： ISpotLightSource 新增 com.jiezhimod.api.ISpotLightSource ： getLightPos / getLightColor / getLightRange / getLightType 。 任何模组的方块实体实现它，就会被自动收进 SSS 光照， 无需改本模组任何代码 。 扫描逻辑从\"只认警示灯\"改为遍历 Chunk getTileEntityMap() 中所有实现者。 新增点光源类型 LightType.SIGN 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。 旋转警示灯模型（5.7.x 定稿） 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。 文档 docs/SSS光源接入指南.md 新增《如何让你的模组方块接入 SSS 光照系统》。 验证 ：build → ProGuard → seal self check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0",
+      "notesHtml": "<h4>v5.8.0 · SSS 光照引擎架构升级</h4>\n<h5>32 路多色光源</h5>\n<ul>\n<li>屏幕空间聚光灯（SSS）光源槽位 <strong>8 → 32</strong>：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。</li>\n<li>Java 侧数组、着色器 <code>uniform [32]</code>、循环上限 <code>i &lt; 32</code> 三者强制对齐（自测哨兵盯着，改错必红）。</li>\n<li>收集逻辑改为按玩家 <strong>距离升序</strong>，超出 32 个只取最近的 32 个，远处灯自动让位。</li>\n</ul>\n<h5>开放 API：<code>ISpotLightSource</code></h5>\n<ul>\n<li>新增 <code>com.jiezhimod.api.ISpotLightSource</code>：<code>getLightPos / getLightColor / getLightRange / getLightType</code>。</li>\n<li>任何模组的方块实体实现它，就会被自动收进 SSS 光照，<strong>无需改本模组任何代码</strong>。</li>\n<li>扫描逻辑从&quot;只认警示灯&quot;改为遍历 <code>Chunk#getTileEntityMap()</code> 中所有实现者。</li>\n</ul>\n<h5>新增点光源类型 <code>LightType.SIGN</code></h5>\n<ul>\n<li>全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。</li>\n</ul>\n<h5>旋转警示灯模型（5.7.x 定稿）</h5>\n<ul>\n<li>厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。</li>\n<li>灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。</li>\n<li>外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。</li>\n</ul>\n<h5>文档</h5>\n<ul>\n<li><code>docs/SSS光源接入指南.md</code> 新增《如何让你的模组方块接入 SSS 光照系统》。</li>\n</ul>\n<p><strong>验证</strong>：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0</p>",
+      "mirrors": {
+        "gitee": {
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
+          "tag": "v5.8.0"
         }
       }
     }
   },
   "releases": [
+    {
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.0",
+      "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
+      "tag": "v5.8.0",
+      "version": "5.8.0",
+      "channel": "release",
+      "hotfix": false,
+      "major": true,
+      "unstable": false,
+      "name": "v5.8.0 正式版 · 重大更新",
+      "publishedAt": "2026-12-05T14:26:40Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
+      "prerelease": false,
+      "draft": false,
+      "assets": [
+        {
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
+          "kind": "tool",
+          "size": 468434,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
+          "updatedAt": "2026-12-05T14:26:42Z",
+          "mirrors": [
+            {
+              "host": "gitee",
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar"
+            }
+          ]
+        }
+      ],
+      "notes": "## v5.8.0 · SSS 光照引擎架构升级\n\n### 32 路多色光源\n- 屏幕空间聚光灯（SSS）光源槽位 **8 → 32**：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。\n- Java 侧数组、着色器 `uniform [32]`、循环上限 `i < 32` 三者强制对齐（自测哨兵盯着，改错必红）。\n- 收集逻辑改为按玩家 **距离升序**，超出 32 个只取最近的 32 个，远处灯自动让位。\n\n### 开放 API：`ISpotLightSource`\n- 新增 `com.jiezhimod.api.ISpotLightSource`：`getLightPos / getLightColor / getLightRange / getLightType`。\n- 任何模组的方块实体实现它，就会被自动收进 SSS 光照，**无需改本模组任何代码**。\n- 扫描逻辑从\"只认警示灯\"改为遍历 `Chunk#getTileEntityMap()` 中所有实现者。\n\n### 新增点光源类型 `LightType.SIGN`\n- 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。\n\n### 旋转警示灯模型（5.7.x 定稿）\n- 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。\n- 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。\n- 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。\n\n### 文档\n- `docs/SSS光源接入指南.md` 新增《如何让你的模组方块接入 SSS 光照系统》。\n\n**验证**：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0\n",
+      "notesText": "v5.8.0 · SSS 光照引擎架构升级 32 路多色光源 屏幕空间聚光灯（SSS）光源槽位 8 → 32 ：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。 Java 侧数组、着色器 uniform [32] 、循环上限 i < 32 三者强制对齐（自测哨兵盯着，改错必红）。 收集逻辑改为按玩家 距离升序 ，超出 32 个只取最近的 32 个，远处灯自动让位。 开放 API： ISpotLightSource 新增 com.jiezhimod.api.ISpotLightSource ： getLightPos / getLightColor / getLightRange / getLightType 。 任何模组的方块实体实现它，就会被自动收进 SSS 光照， 无需改本模组任何代码 。 扫描逻辑从\"只认警示灯\"改为遍历 Chunk getTileEntityMap() 中所有实现者。 新增点光源类型 LightType.SIGN 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。 旋转警示灯模型（5.7.x 定稿） 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。 文档 docs/SSS光源接入指南.md 新增《如何让你的模组方块接入 SSS 光照系统》。 验证 ：build → ProGuard → seal self check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0",
+      "notesHtml": "<h4>v5.8.0 · SSS 光照引擎架构升级</h4>\n<h5>32 路多色光源</h5>\n<ul>\n<li>屏幕空间聚光灯（SSS）光源槽位 <strong>8 → 32</strong>：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。</li>\n<li>Java 侧数组、着色器 <code>uniform [32]</code>、循环上限 <code>i &lt; 32</code> 三者强制对齐（自测哨兵盯着，改错必红）。</li>\n<li>收集逻辑改为按玩家 <strong>距离升序</strong>，超出 32 个只取最近的 32 个，远处灯自动让位。</li>\n</ul>\n<h5>开放 API：<code>ISpotLightSource</code></h5>\n<ul>\n<li>新增 <code>com.jiezhimod.api.ISpotLightSource</code>：<code>getLightPos / getLightColor / getLightRange / getLightType</code>。</li>\n<li>任何模组的方块实体实现它，就会被自动收进 SSS 光照，<strong>无需改本模组任何代码</strong>。</li>\n<li>扫描逻辑从&quot;只认警示灯&quot;改为遍历 <code>Chunk#getTileEntityMap()</code> 中所有实现者。</li>\n</ul>\n<h5>新增点光源类型 <code>LightType.SIGN</code></h5>\n<ul>\n<li>全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。</li>\n</ul>\n<h5>旋转警示灯模型（5.7.x 定稿）</h5>\n<ul>\n<li>厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。</li>\n<li>灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。</li>\n<li>外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。</li>\n</ul>\n<h5>文档</h5>\n<ul>\n<li><code>docs/SSS光源接入指南.md</code> 新增《如何让你的模组方块接入 SSS 光照系统》。</li>\n</ul>\n<p><strong>验证</strong>：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0</p>",
+      "mirrors": {
+        "gitee": {
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
+          "tag": "v5.8.0"
+        }
+      }
+    },
     {
       "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.6.3-hotfix",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
@@ -207,7 +286,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "kind": "tool",
           "size": 465920,
-          "downloads": 7,
+          "downloads": 8,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6.3-hotfix/jiezhi-1.12.2-dfcmaptools-5.6.3.jar",
           "updatedAt": "2026-11-29T03:59:29Z",
           "mirrors": [
@@ -287,7 +366,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.6.jar",
           "kind": "tool",
           "size": 461545,
-          "downloads": 18,
+          "downloads": 19,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.6-stable/jiezhi-1.12.2-dfcmaptools-5.6.jar",
           "updatedAt": "2026-11-21T03:55:37Z",
           "mirrors": [
