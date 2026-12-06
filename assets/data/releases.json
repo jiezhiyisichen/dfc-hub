@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T14:27:36.209Z",
+  "generatedAt": "2026-12-06T17:00:23.507Z",
   "source": {
     "tool": "jiezhiyisichen/DFC-Map-Creation-Tool",
     "api": "https://api.github.com",
@@ -42,7 +42,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
           "kind": "tool",
           "size": 493688,
-          "downloads": 3,
+          "downloads": 4,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
           "updatedAt": "2026-12-06T14:12:35Z",
           "mirrors": [
@@ -165,7 +165,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
           "kind": "tool",
           "size": 493688,
-          "downloads": 3,
+          "downloads": 4,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
           "updatedAt": "2026-12-06T14:12:35Z",
           "mirrors": [
@@ -207,7 +207,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.8.6.jar",
           "kind": "tool",
           "size": 493434,
-          "downloads": 0,
+          "downloads": 1,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.6/jiezhi-1.12.2-dfcmaptools-5.8.6.jar",
           "updatedAt": "2026-12-06T14:12:46Z",
           "mirrors": [
@@ -247,7 +247,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
           "kind": "tool",
           "size": 493688,
-          "downloads": 3,
+          "downloads": 4,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
           "updatedAt": "2026-12-06T14:12:35Z",
           "mirrors": [
@@ -287,7 +287,7 @@
           "name": "jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
           "kind": "tool",
           "size": 468434,
-          "downloads": 1,
+          "downloads": 2,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
           "updatedAt": "2026-12-05T14:26:42Z",
           "mirrors": [
