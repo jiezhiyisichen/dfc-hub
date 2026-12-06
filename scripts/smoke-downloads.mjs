@@ -18,6 +18,7 @@
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { detectHotfix } from "./release-labels.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -250,8 +251,35 @@ section("附属 mod 的性质字段");
     });
   });
   check("每个附属版本都有 hotfix/major/unstable", missing.length === 0, missing.slice(0, 3).join(","));
-  const anyHot = (MODS.mods || []).some((m) => (m.releases || []).some((r) => r.hotfix));
-  check("附属里至少识别出一个紧急修复版", anyHot);
+
+  /* 数据里只留最新 N 个版本，某个 mod 可能刚好没有紧急修复版，
+     所以「至少有一个 hotfix」不能拿线上数据当断言 —— 真正的契约是判定规则本身。
+     这里直接喂 tag / 标题给分类器，避免哪天数据窗口一变测试就红。 */
+  check("分类器认得 -hotfix 后缀", detectHotfix("14.1-hotfix-beta", "", "") === true);
+  check("分类器认得标题里的紧急修复", detectHotfix("9.9", "9.9 紧急修复版", "") === true);
+  check("普通版本不会被误判成紧急修复", detectHotfix("18.7.1", "18.7.1 常规更新", "") === false);
+  check(
+    "附属数据里出现 hotfix tag 就一定被标记",
+    (MODS.mods || []).every((m) =>
+      (m.releases || []).every((r) => !/(^|[^a-z])hot[-_]?fix([^a-z]|$)/i.test(r.tag) || r.hotfix === true)
+    )
+  );
+
+  /* 每个 mod 的 latest 必须就是发布时间最晚的那一版（防排序回退） */
+  const latestOk = (MODS.mods || []).every((m) => {
+    const rel = (m.releases || []).filter((r) => !r.draft);
+    if (!rel.length || !m.latest) return true;
+    const newest = rel.reduce((a, b) =>
+      new Date(b.publishedAt || 0) > new Date(a.publishedAt || 0) ? b : a
+    );
+    return newest.tag === m.latest.tag;
+  });
+  check("每个 mod 的最新版本都是发布时间最晚的那一版", latestOk);
+
+  /* 回归守卫：Gitee 的 releases 接口默认「最老 → 最新」，
+     不带 direction=desc 就又只拿到最早的 N 个版本（RBMK 曾因此卡在 15.3）。 */
+  const syncSrc = readFileSync(resolve(ROOT, "scripts/sync-mods.mjs"), "utf8");
+  check("Gitee 拉取显式要求最新在前（direction=desc）", syncSrc.includes('direction: "desc"'));
 }
 
 console.log("");

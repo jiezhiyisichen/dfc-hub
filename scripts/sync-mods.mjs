@@ -163,11 +163,26 @@ async function fetchGithub(repo) {
   return fetchJson(url, headers);
 }
 
+/** Gitee 的 releases 接口默认按「最老 → 最新」升序返回（GitHub 恰好相反），
+ *  只取第一页 = 永远只拿到最早的 N 个版本，站点上的「最新」会一直停在一个月前的版本。
+ *  所以这里显式要 direction=desc，并按页累加兜底（万一哪天 direction 失效，
+ *  也能把所有版本收齐，最后统一按发布时间倒序切 LIMIT）。 */
 async function fetchGitee(repo) {
-  const q = new URLSearchParams({ per_page: String(LIMIT) });
-  if (GITEE_TOKEN) q.set("access_token", GITEE_TOKEN);
-  const url = `${API.gitee}/repos/${repo}/releases?${q.toString()}`;
-  return fetchJson(url);
+  const per = 100;
+  const all = [];
+  for (let page = 1; page <= 5; page++) {
+    const q = new URLSearchParams({
+      per_page: String(per),
+      page: String(page),
+      direction: "desc",
+    });
+    if (GITEE_TOKEN) q.set("access_token", GITEE_TOKEN);
+    const chunk = await fetchJson(`${API.gitee}/repos/${repo}/releases?${q.toString()}`);
+    if (!Array.isArray(chunk) || chunk.length === 0) break;
+    all.push(...chunk);
+    if (chunk.length < per || all.length >= LIMIT) break;
+  }
+  return all;
 }
 
 /** 仓库元信息：开源许可、官网、默认分支。
@@ -369,6 +384,8 @@ async function main() {
         .map((r) => normalizeRelease(r, entry, ignoreRes))
         .filter((r) => r.assets.length > 0 || r.notesHtml);
       entry.releases.sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
+      /* 兜底分页可能拿回全部版本，这里按时间倒序只留 LIMIT 个最新的 */
+      entry.releases = entry.releases.slice(0, LIMIT);
       entry.latest = pickLatest(entry.releases);
 
       /* 开源许可：**以仓库为准**，data/mods.json 里写的只当离线兜底。
