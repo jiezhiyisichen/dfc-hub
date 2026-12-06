@@ -16,6 +16,7 @@
  * ---------------------------------------------------------------------------
  */
 import { readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { detectHotfix } from "./release-labels.mjs";
@@ -280,6 +281,35 @@ section("附属 mod 的性质字段");
      不带 direction=desc 就又只拿到最早的 N 个版本（RBMK 曾因此卡在 15.3）。 */
   const syncSrc = readFileSync(resolve(ROOT, "scripts/sync-mods.mjs"), "utf8");
   check("Gitee 拉取显式要求最新在前（direction=desc）", syncSrc.includes('direction: "desc"'));
+}
+
+/* 页面上的「打开即与上游校对」：规则必须来自同一份源码，不能各写一套 */
+section("实时校对的接线");
+{
+  const labelsSrc = readFileSync(resolve(ROOT, "scripts/release-labels.mjs"), "utf8");
+  check("标签模块导出了 detectKind（浏览器端要用）", /export function detectKind/.test(labelsSrc));
+
+  ["index.html", "downloads.html"].forEach((page) => {
+    const html = readFileSync(resolve(ROOT, page), "utf8");
+    const iLabels = html.indexOf("assets/js/release-labels.js");
+    const iLive = html.indexOf("assets/js/live-sync.js");
+    check(`${page} 引了 release-labels.js`, iLabels !== -1);
+    check(`${page} 引了 live-sync.js`, iLive !== -1);
+    check(`${page} 先加载规则再跑校对`, iLabels !== -1 && iLive !== -1 && iLabels < iLive);
+  });
+
+  const buildSrc = readFileSync(resolve(ROOT, "scripts/build.mjs"), "utf8");
+  check("构建时生成浏览器版规则副本", buildSrc.includes("emitBrowserLabels"));
+
+  /* 有 dist 就顺带验一下生成出来的副本确实能用（没构建就跳过） */
+  const genPath = resolve(ROOT, "dist/assets/js/release-labels.js");
+  if (existsSync(genPath)) {
+    const gen = readFileSync(genPath, "utf8");
+    check("生成文件挂了 window.__DFC_LABELS__", gen.includes("window.__DFC_LABELS__"));
+    check("生成文件里没有残留 export", !/^export\s/m.test(gen));
+  } else {
+    console.log("  SKIP  还没构建，跳过生成副本检查");
+  }
 }
 
 console.log("");

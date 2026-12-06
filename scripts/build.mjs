@@ -78,6 +78,40 @@ async function compileDataShims() {
   }
 }
 
+/**
+ * scripts/release-labels.mjs → dist/assets/js/release-labels.js
+ *
+ * 浏览器里的「打开页面就和上游校对一次」也要判定通道 / 紧急修复 / 重大更新 / 不稳定，
+ * 但规则只能有一份 —— 所以构建时把 Node 那份 ESM 模块原样转成经典脚本：
+ * 去掉行首的 export，挂到 window.__DFC_LABELS__。
+ * 这样改了 scripts/release-labels.mjs，页面上的实时校对跟着一起变，不会两边漂移。
+ */
+async function emitBrowserLabels() {
+  const srcPath = resolve(ROOT, "scripts", "release-labels.mjs");
+  if (!existsSync(srcPath)) {
+    console.warn("[build][warn] 缺少 scripts/release-labels.mjs，实时校对将退化为只用快照");
+    return;
+  }
+  const src = await readFile(srcPath, "utf8");
+  const body = src.replace(/^export\s+/gm, "");
+  const out =
+    "/* AUTO-GENERATED from scripts/release-labels.mjs by scripts/build.mjs — 不要手改。 */\n" +
+    body +
+    "\nwindow.__DFC_LABELS__ = {\n" +
+    "  CHANNEL_NAMES: CHANNEL_NAMES,\n" +
+    "  detectChannel: detectChannel,\n" +
+    "  detectHotfix: detectHotfix,\n" +
+    "  detectMajor: detectMajor,\n" +
+    "  detectUnstable: detectUnstable,\n" +
+    "  detectKind: detectKind,\n" +
+    "  classify: classify,\n" +
+    "};\n";
+  const outDir = join(DIST, "assets", "js");
+  await mkdir(outDir, { recursive: true });
+  await writeFile(join(outDir, "release-labels.js"), out, "utf8");
+  console.log("[build] assets/js/release-labels.js 已从 scripts/release-labels.mjs 生成");
+}
+
 async function main() {
   if (!existsSync(resolve(ROOT, "assets/data/releases.js"))) {
     console.warn("[build][warn] 缺少 assets/data/releases.js，请先运行 npm run sync");
@@ -104,6 +138,9 @@ async function main() {
     await cp(resolve(ROOT, "data"), join(DIST, "data"), { recursive: true });
     copied++;
   }
+
+  /* 标签判定规则的浏览器副本（单一来源：scripts/release-labels.mjs） */
+  await emitBrowserLabels();
 
   /* 资源指纹：破掉访客浏览器里的旧缓存 */
   await stampAssets();

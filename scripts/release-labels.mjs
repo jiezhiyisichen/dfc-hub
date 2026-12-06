@@ -122,3 +122,22 @@ export function classify(raw, channelHint) {
     unstable: detectUnstable(tag, name, body),
   };
 }
+
+/**
+ * 附件归类 —— 同步脚本和「页面上的实时校对」共用同一套规则。
+ *   mod / tool  → 能直接丢进 mods/ 的 jar
+ *   pack / map  → 整合包压缩包
+ *   other       → 源码包、javadoc、Gitee 自动挂的 archive，一律不展示
+ */
+export function detectKind(name, url) {
+  const n = String(name || "").toLowerCase();
+  const u = String(url || "").toLowerCase();
+  if (u.includes("/archive/refs/") || u.includes("/repository/archive/")) return "other";
+  if (/-sources\.jar$|-javadoc\.jar$|-dev\.jar$|-sources-\w+\.jar$/.test(n)) return "other";
+  if (n.endsWith(".jar")) return "mod";
+  if (/\.(zip|7z|rar)$/.test(n)) {
+    if (/(^|[-_.])(src|source|sources)([-_.]|$)/.test(n) || n.includes("源码")) return "other";
+    return "pack";
+  }
+  return "other";
+}

@@ -25,7 +25,7 @@
         <p>
           <span>本体最新正式版 <b data-latest-version>—</b></span>
           <span class="sep hide-sm"></span>
-          <span class="hide-sm">数据每小时自动拉一次</span>
+          <span class="hide-sm">打开页面即与上游校对</span>
           <span class="sep hide-sm"></span>
           <a href="#install">安装说明 →</a>
         </p>
@@ -116,7 +116,7 @@
             <div class="vb-cell">
               <div class="vb-label"><span class="dot" style="color: var(--muted)"></span> 数据同步</div>
               <div class="vb-value"><span class="mono" style="font-size: 15px" data-sync-time>—</span></div>
-              <p class="vb-note">Actions 每小时拉一次上游 Release</p>
+              <p class="vb-note">打开页面时和上游校对一次</p>
               <button class="btn btn-quiet vb-refresh" type="button" data-refresh title="立刻重新拉取版本清单，不用等下一次自动同步">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 11a8 8 0 1 0-2.3 5.7" />
@@ -307,5 +307,7 @@
     <script src="assets/js/content.js" defer></script>
     <script src="assets/js/site.js" defer></script>
     <script src="assets/js/downloads.js" defer></script>
+    <script src="assets/js/release-labels.js" defer></script>
+    <script src="assets/js/live-sync.js" defer></script>
   </body>
 </html>

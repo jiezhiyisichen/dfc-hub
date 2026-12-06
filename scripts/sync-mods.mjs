@@ -25,6 +25,7 @@ import {
   detectHotfix,
   detectMajor,
   detectUnstable,
+  detectKind,
 } from "./release-labels.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -59,21 +60,8 @@ function stripV(tag) {
 
 /* detectChannel 等标签判定统一放在 scripts/release-labels.mjs */
 
-/** 附件归类；Gitee 自动生成的源码包要单独排除
- *  另外 -sources / -javadoc / -dev 这类 jar 不是能直接丢进 mods/ 的产物，也不收。 */
-function detectKind(name, url) {
-  const n = String(name || "").toLowerCase();
-  const u = String(url || "").toLowerCase();
-  if (u.includes("/archive/refs/") || u.includes("/repository/archive/")) return "other";
-  if (/-sources\.jar$|-javadoc\.jar$|-dev\.jar$|-sources-\w+\.jar$/.test(n)) return "other";
-  if (n.endsWith(".jar")) return "mod";
-  /* 源码包不是给玩家下的整合包：xxx-src.zip / xxx-src_3b726a77.zip / 修改后源码.zip */
-  if (/\.(zip|7z|rar)$/.test(n)) {
-    if (/(^|[-_.])(src|source|sources)([-_.]|$)/.test(n) || n.includes("源码")) return "other";
-    return "pack";
-  }
-  return "other";
-}
+/* detectKind（附件归类）也统一放在 scripts/release-labels.mjs，
+   浏览器的实时校对脚本用的是同一份规则生成出来的副本。 */
 
 function esc(str) {
   return String(str == null ? "" : str)
@@ -367,6 +355,8 @@ async function main() {
       loader: mod.loader || "Forge 14.23.5.2864",
       license: mod.license || "",
       homepage: mod.homepage || "",
+      /* 附件过滤正则也带给前端：页面上的「实时校对」要用同一套规则 */
+      ignore: Array.isArray(mod.ignore) ? mod.ignore.slice() : [],
       releases: [],
       latest: null,
       downloads: null,

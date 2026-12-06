@@ -531,8 +531,19 @@
             return res.json();
           })
           .then(function (json) {
-            DATA = json;
-            window.__DFC_DATA__ = json;
+            /* 就地覆盖，不换对象：downloads.js / live-sync.js 抓的都是同一个引用，
+               换对象的话它们手上的还是旧快照，点了「刷新」本体卡片也不会变。 */
+            if (DATA && typeof DATA === "object") {
+              Object.keys(DATA).forEach(function (k) {
+                delete DATA[k];
+              });
+              Object.keys(json).forEach(function (k) {
+                DATA[k] = json[k];
+              });
+            } else {
+              DATA = json;
+              window.__DFC_DATA__ = json;
+            }
             applyData();
             /* 附属的版本清单也一起刷，否则点完按钮只有本体更新了 */
             return fetch("assets/data/mods.json?t=" + Date.now(), { cache: "no-store" })
@@ -543,10 +554,26 @@
                 return null;
               })
               .then(function (mods) {
-                if (mods) window.__DFC_MODS__ = mods;
+                /* 就地改，不换对象：downloads.js 加载时抓的是同一个引用 */
+                if (mods && window.__DFC_MODS__) {
+                  window.__DFC_MODS__.mods = mods.mods;
+                  window.__DFC_MODS__.generatedAt = mods.generatedAt;
+                } else if (mods) {
+                  window.__DFC_MODS__ = mods;
+                }
                 if (typeof window.__DFC_RERENDER__ === "function") window.__DFC_RERENDER__();
+
                 var tag = json && json.latest && json.latest.release ? json.latest.release.tag : "—";
-                reset("已是最新 " + tag, 2200);
+                if (window.DFC_LIVE && typeof window.DFC_LIVE.sync === "function") {
+                  /* 快照本身也可能是几小时前的，再问一次上游才算「手动刷新」 */
+                  label.textContent = "和上游校对…";
+                  window.DFC_LIVE.sync({ force: true }).then(function (info) {
+                    if (info && info.added) reset("拉到 " + info.added + " 个新版本", 2600);
+                    else reset("已是最新 " + tag, 2200);
+                  });
+                } else {
+                  reset("已是最新 " + tag, 2200);
+                }
               });
           })
           .catch(function () {
