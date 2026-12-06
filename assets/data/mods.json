@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:14:38.254Z",
+  "generatedAt": "2026-12-06T14:27:44.445Z",
   "count": 2,
   "mods": [
     {
@@ -22,6 +22,36 @@
         "ForgeGradle-example"
       ],
       "releases": [
+        {
+          "id": "rbmk-monitor#18.8.3",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.3",
+          "version": "18.8.3",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.3",
+          "publishedAt": "2026-12-06T21:21:27+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.3",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.3.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.3/RBMK-Monitor-18.8.3.jar",
+              "mirror": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.8.3\n本次修复警报器与报警灯两处 GUI bug（基于 18.8.2）。\n 修复\n- 警报器渲染按钮：原来只有一个切换按钮，节枝 API 不可用时显示成灰色的「Baldih（未装节枝）」，看起来像两个按钮都没了。现在「节枝」「Baldih」两个按钮始终并排显示，当前生效的带绿框；没有节枝 5.8+ API 时只把「节枝」置灰，Baldih 永远可选。\n- 报警灯 R/G/B/转速滑条：自写滑条没有 isMouseDown 闸，进入设置界面后拖动时四根会一起跟着鼠标跑、数值全变成同一个。改用原版 Minecraft GuiSlider 后只有被按住的那根响应，四根完全独立；拖动时值变化立即发包，不必再点「保存」。联动中的灯仍按告警等级锁定。\n 说明\n- 版本由 18.8.2 升至 18.8.3。\n- 附件：RBMK-Monitor-18.8.3.jar（本体）+ RBMK-Monitor-18.8.3-src.zip（源码）。\n- 安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/；升级时先删掉旧版 jar，避免 DuplicateModsFoundException。",
+          "notesHtml": "<h4>v18.8.3</h4><p>本次修复警报器与报警灯两处 GUI bug（基于 18.8.2）。</p><h4>修复</h4><ul><li><strong>警报器渲染按钮</strong>：原来只有一个切换按钮，节枝 API 不可用时显示成灰色的「Baldih（未装节枝）」，看起来像两个按钮都没了。现在「节枝」「Baldih」两个按钮始终并排显示，当前生效的带绿框；没有节枝 5.8+ API 时只把「节枝」置灰，Baldih 永远可选。</li><li><strong>报警灯 R/G/B/转速滑条</strong>：自写滑条没有 isMouseDown 闸，进入设置界面后拖动时四根会一起跟着鼠标跑、数值全变成同一个。改用原版 Minecraft GuiSlider 后只有被按住的那根响应，四根完全独立；拖动时值变化立即发包，不必再点「保存」。联动中的灯仍按告警等级锁定。</li></ul><h4>说明</h4><ul><li>版本由 18.8.2 升至 18.8.3。</li><li>附件：RBMK-Monitor-18.8.3.jar（本体）+ RBMK-Monitor-18.8.3-src.zip（源码）。</li><li>安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/；升级时先删掉旧版 jar，避免 DuplicateModsFoundException。</li></ul>"
+        },
         {
           "id": "rbmk-monitor#18.8.2",
           "modId": "rbmk-monitor",
@@ -939,75 +969,37 @@
           "downloads": null,
           "notesText": "16.0\n 新增\n 旋转报警灯（rbmkalarmlight）\n- 新增灯具方块，右键开关，潜行 + 右键打开颜色设置。\n- 体积光渲染：灯头旋转的同时投射锥形光锥，光锥角度与灯头严格同步。\n- 光不穿墙：光锥由逐射线遮挡计算裁剪，被任何具有碰撞箱的方块阻挡——\n  包括玻璃、半砖、楼梯，以及其他模组添加的全部方块。墙后无光溢出。\n- 颜色可调：支持 0xRRGGBB 全色域，附 8 种预设色（红/橙/黄/绿/青/蓝/紫/白），\n  灯罩与光锥同色，配置随方块保存，重进世界保持。\n- 安装规则：必须放置在实体方块的顶面。下方支撑被破坏时自动掉落并返还物品。\n 修复\n- 修复多媒体显示屏缺少本地化键，方块名显示为原始注册名的问题。\n- 修复跨维度切换后光锥遮挡缓存未失效、导致新维度中出现错误截断的问题。\n 说明\n- 适用版本：Minecraft 1.12.2 / Forge\n- 多灯同屏时自动做距离与视锥剔除，并对遮挡结果做分帧缓存。\n- 开启光影（OptiFine Shader）时，光锥自动降级为贴花发光，避免加法混合被后处理覆盖。\n- 多媒体播放功能仍需单独安装解码库（仅 Windows 64 位），其余功能不受影响。",
           "notesHtml": "<h4>16.0</h4><h4>新增</h4><h4>旋转报警灯（rbmk_alarm_light）</h4><ul><li>新增灯具方块，右键开关，潜行 + 右键打开颜色设置。</li><li><strong>体积光渲染</strong>：灯头旋转的同时投射锥形光锥，光锥角度与灯头严格同步。</li><li><strong>光不穿墙</strong>：光锥由逐射线遮挡计算裁剪，被任何具有碰撞箱的方块阻挡——</li></ul><p>包括玻璃、半砖、楼梯，以及其他模组添加的全部方块。墙后无光溢出。</p><ul><li><strong>颜色可调</strong>：支持 0xRRGGBB 全色域，附 8 种预设色（红/橙/黄/绿/青/蓝/紫/白），</li></ul><p>灯罩与光锥同色，配置随方块保存，重进世界保持。</p><ul><li><strong>安装规则</strong>：必须放置在实体方块的顶面。下方支撑被破坏时自动掉落并返还物品。</li></ul><h4>修复</h4><ul><li>修复多媒体显示屏缺少本地化键，方块名显示为原始注册名的问题。</li><li>修复跨维度切换后光锥遮挡缓存未失效、导致新维度中出现错误截断的问题。</li></ul><h4>说明</h4><ul><li>适用版本：Minecraft 1.12.2 / Forge</li><li>多灯同屏时自动做距离与视锥剔除，并对遮挡结果做分帧缓存。</li><li>开启光影（OptiFine Shader）时，光锥自动降级为贴花发光，避免加法混合被后处理覆盖。</li><li>多媒体播放功能仍需单独安装解码库（仅 Windows 64 位），其余功能不受影响。</li></ul>"
-        },
-        {
-          "id": "rbmk-monitor#15.3",
-          "modId": "rbmk-monitor",
-          "platform": "gitee",
-          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
-          "tag": "15.3",
-          "version": "15.3",
-          "channel": "release",
-          "hotfix": false,
-          "major": false,
-          "unstable": false,
-          "name": "v15.3",
-          "publishedAt": "2026-11-17T07:28:11+08:00",
-          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/15.3",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "name": "RBMK-Monitor-15.3.jar",
-              "kind": "mod",
-              "size": 0,
-              "downloads": null,
-              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/15.3/RBMK-Monitor-15.3.jar",
-              "mirror": null
-            },
-            {
-              "name": "RBMK-Media-Deps-Windows.zip",
-              "kind": "pack",
-              "size": 0,
-              "downloads": null,
-              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/15.3/RBMK-Media-Deps-Windows.zip",
-              "mirror": null
-            }
-          ],
-          "downloads": null,
-          "notesText": "🚀 RBMK-Monitor v15.3 更新日志\n本次更新主要针对多媒体功能的跨平台兼容性进行了严谨的提示与修复，并同步了系统版本号。\n 🛡️ 跨平台兼容性优化\n   明确的系统警告：在多媒体依赖引导弹窗（GuiMediaInstallPrompt）中，新增了极其醒目的黄色警告文字：[警告] 当前多媒体解码库仅支持 Windows 64 位系统。Mac/Linux 玩家请勿下载，否则可能导致游戏崩溃。\n   UI 排版自适应：调整了弹窗高度和文字排版，确保新增的警告文字不会遮挡下方的【立即前往下载】与【暂不安装】按钮。\n   README 同步更新：在文档中明确标注了多媒体功能仅支持 Windows 64 位（x8664）。Mac/Linux 玩家虽然无法播放多媒体，但中控、红石、黑客等其他核心功能完全不受影响。\n 🐛 底层修复与细节优化\n   版本号统一：将 build.gradle、RbmkMonitorMod.java、GuiTerminal.java 中的版本号统一升级至 15.3，确保终端启动横幅与模组版本一致。\n   渲染安全：修复了文字颜色代码的渲染逻辑，确保黄色警告文字在任何分辨率下都能清晰可见。\n 📦 安装与前置要求\n1. 游戏版本：Minecraft 1.12.2\n2. 加载器：Forge 14.23.5.2859+\n3. 前置模组：无强制前置（HBM NTM-CE 为可选前置）。\n4. 多媒体依赖：Windows 玩家请前往 Release 附件下载 RBMK-Media-Deps-Windows.zip，解压后与主模组一起放入 .minecraft/mods/ 文件夹。\n ⚖️ 开源与授权说明\n   本项目遵循 MPL-2.0 开源协议。\n   本项目基于 树上的节枝 (Jiezhi) 的源码进行二创，已保留全部授权声明。",
-          "notesHtml": "<h4>🚀 RBMK-Monitor v15.3 更新日志</h4><p>本次更新主要针对多媒体功能的跨平台兼容性进行了严谨的提示与修复，并同步了系统版本号。</p><h4>🛡️ 跨平台兼容性优化</h4><ul><li><strong>明确的系统警告</strong>：在多媒体依赖引导弹窗（GuiMediaInstallPrompt）中，新增了极其醒目的黄色警告文字：<code>[警告] 当前多媒体解码库仅支持 Windows 64 位系统。Mac/Linux 玩家请勿下载，否则可能导致游戏崩溃。</code></li><li><strong>UI 排版自适应</strong>：调整了弹窗高度和文字排版，确保新增的警告文字不会遮挡下方的【立即前往下载】与【暂不安装】按钮。</li><li><strong>README 同步更新</strong>：在文档中明确标注了多媒体功能仅支持 Windows 64 位（x86_64）。Mac/Linux 玩家虽然无法播放多媒体，但中控、红石、黑客等其他核心功能完全不受影响。</li></ul><h4>🐛 底层修复与细节优化</h4><ul><li><strong>版本号统一</strong>：将 <code>build.gradle</code>、<code>RbmkMonitorMod.java</code>、<code>GuiTerminal.java</code> 中的版本号统一升级至 <code>15.3</code>，确保终端启动横幅与模组版本一致。</li><li><strong>渲染安全</strong>：修复了文字颜色代码的渲染逻辑，确保黄色警告文字在任何分辨率下都能清晰可见。</li></ul><h4>📦 安装与前置要求</h4><p>1. 游戏版本：<strong>Minecraft 1.12.2</strong></p><p>2. 加载器：<strong>Forge 14.23.5.2859+</strong></p><p>3. 前置模组：<strong>无强制前置</strong>（HBM NTM-CE 为可选前置）。</p><p>4. <strong>多媒体依赖</strong>：Windows 玩家请前往 Release 附件下载 <code>RBMK-Media-Deps-Windows.zip</code>，解压后与主模组一起放入 <code>.minecraft/mods/</code> 文件夹。</p><h4>⚖️ 开源与授权说明</h4><ul><li>本项目遵循 <strong>MPL-2.0</strong> 开源协议。</li><li>本项目基于 <strong>树上的节枝 (Jiezhi)</strong> 的源码进行二创，已保留全部授权声明。</li></ul>"
         }
       ],
       "latest": {
-        "id": "rbmk-monitor#18.8.2",
+        "id": "rbmk-monitor#18.8.3",
         "modId": "rbmk-monitor",
         "platform": "gitee",
         "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
-        "tag": "18.8.2",
-        "version": "18.8.2",
+        "tag": "18.8.3",
+        "version": "18.8.3",
         "channel": "release",
         "hotfix": false,
         "major": false,
         "unstable": false,
-        "name": "v18.8.2",
-        "publishedAt": "2026-12-06T20:03:44+08:00",
-        "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.2",
+        "name": "v18.8.3",
+        "publishedAt": "2026-12-06T21:21:27+08:00",
+        "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.3",
         "prerelease": false,
         "draft": false,
         "assets": [
           {
-            "name": "RBMK-Monitor-18.8.2.jar",
+            "name": "RBMK-Monitor-18.8.3.jar",
             "kind": "mod",
             "size": 0,
             "downloads": null,
-            "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.2/RBMK-Monitor-18.8.2.jar",
+            "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.3/RBMK-Monitor-18.8.3.jar",
             "mirror": null
           }
         ],
         "downloads": null,
-        "notesText": "v18.8.2 — AI 咨询安全加固\n- 裸 diagnose 与 diagnose local|ai|auto、PDA 统一到同一调度器；废弃旧线程，不再忽略 local 模式、不再重复计费。\n- 取不到反应堆快照时，不再把 0 当真实温度/通量发给 AI，避免错误地给出「状态正常」。\n- API Key 不再明文存进 .aiconfig：改为混淆存储并收紧文件权限（旧明文配置仍可读取）。混淆不是加密，请勿分享配置文件。\n- API 地址只接受 https（本机 Ollama 等可用 http://localhost / 127.0.0.1），拒绝向明文 http 外发 Bearer Key。\n- 响应缺 content 字段时给出真实错误；中文长句按标点折行；超长明确提示已省略；并发诊断不再输出交错。\n- 关掉终端后到达的 AI 结果会缓存，下次打开终端自动回显。\n安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/。多人需两端同版本、同构建。",
-        "notesHtml": "<p>v18.8.2 — AI 咨询安全加固</p><ul><li>裸 <code>diagnose</code> 与 <code>diagnose local|ai|auto</code>、PDA 统一到同一调度器；废弃旧线程，不再忽略 local 模式、不再重复计费。</li><li>取不到反应堆快照时，不再把 0 当真实温度/通量发给 AI，避免错误地给出「状态正常」。</li><li>API Key 不再明文存进 <code>.ai_config</code>：改为混淆存储并收紧文件权限（旧明文配置仍可读取）。混淆不是加密，请勿分享配置文件。</li><li>API 地址只接受 https（本机 Ollama 等可用 http://localhost / 127.0.0.1），拒绝向明文 http 外发 Bearer Key。</li><li>响应缺 content 字段时给出真实错误；中文长句按标点折行；超长明确提示已省略；并发诊断不再输出交错。</li><li>关掉终端后到达的 AI 结果会缓存，下次打开终端自动回显。</li></ul><p>安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/。多人需两端同版本、同构建。</p>"
+        "notesText": "v18.8.3\n本次修复警报器与报警灯两处 GUI bug（基于 18.8.2）。\n 修复\n- 警报器渲染按钮：原来只有一个切换按钮，节枝 API 不可用时显示成灰色的「Baldih（未装节枝）」，看起来像两个按钮都没了。现在「节枝」「Baldih」两个按钮始终并排显示，当前生效的带绿框；没有节枝 5.8+ API 时只把「节枝」置灰，Baldih 永远可选。\n- 报警灯 R/G/B/转速滑条：自写滑条没有 isMouseDown 闸，进入设置界面后拖动时四根会一起跟着鼠标跑、数值全变成同一个。改用原版 Minecraft GuiSlider 后只有被按住的那根响应，四根完全独立；拖动时值变化立即发包，不必再点「保存」。联动中的灯仍按告警等级锁定。\n 说明\n- 版本由 18.8.2 升至 18.8.3。\n- 附件：RBMK-Monitor-18.8.3.jar（本体）+ RBMK-Monitor-18.8.3-src.zip（源码）。\n- 安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/；升级时先删掉旧版 jar，避免 DuplicateModsFoundException。",
+        "notesHtml": "<h4>v18.8.3</h4><p>本次修复警报器与报警灯两处 GUI bug（基于 18.8.2）。</p><h4>修复</h4><ul><li><strong>警报器渲染按钮</strong>：原来只有一个切换按钮，节枝 API 不可用时显示成灰色的「Baldih（未装节枝）」，看起来像两个按钮都没了。现在「节枝」「Baldih」两个按钮始终并排显示，当前生效的带绿框；没有节枝 5.8+ API 时只把「节枝」置灰，Baldih 永远可选。</li><li><strong>报警灯 R/G/B/转速滑条</strong>：自写滑条没有 isMouseDown 闸，进入设置界面后拖动时四根会一起跟着鼠标跑、数值全变成同一个。改用原版 Minecraft GuiSlider 后只有被按住的那根响应，四根完全独立；拖动时值变化立即发包，不必再点「保存」。联动中的灯仍按告警等级锁定。</li></ul><h4>说明</h4><ul><li>版本由 18.8.2 升至 18.8.3。</li><li>附件：RBMK-Monitor-18.8.3.jar（本体）+ RBMK-Monitor-18.8.3-src.zip（源码）。</li><li>安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/；升级时先删掉旧版 jar，避免 DuplicateModsFoundException。</li></ul>"
       },
       "downloads": null,
       "error": null,
