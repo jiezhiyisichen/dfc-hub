@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:14:26.981Z",
+  "generatedAt": "2026-12-06T14:27:07.489Z",
   "source": {
     "tool": "jiezhiyisichen/DFC-Map-Creation-Tool",
     "api": "https://api.github.com",
@@ -8,14 +8,14 @@
       "api": "https://gitee.com/api/v5",
       "enabled": true,
       "ok": true,
-      "mergedAssets": 19,
+      "mergedAssets": 21,
       "extraReleases": 0,
       "primary": false
     }
   },
   "counts": {
-    "all": 21,
-    "release": 10,
+    "all": 23,
+    "release": 12,
     "beta": 11,
     "preview": 0,
     "hotfix": 4,
@@ -24,42 +24,42 @@
   },
   "latest": {
     "release": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.0",
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.7",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.8.0",
-      "version": "5.8.0",
+      "tag": "v5.8.7",
+      "version": "5.8.7",
       "channel": "release",
       "hotfix": false,
-      "major": true,
+      "major": false,
       "unstable": false,
-      "name": "v5.8.0 正式版 · 重大更新",
-      "publishedAt": "2026-12-05T14:26:40Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
+      "name": "JiezhiMod v5.8.7 — 联动警示灯不再「亮了却不转」",
+      "publishedAt": "2026-12-06T14:12:31Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
       "prerelease": false,
       "draft": false,
       "assets": [
         {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
           "kind": "tool",
-          "size": 468434,
-          "downloads": 1,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
-          "updatedAt": "2026-12-05T14:26:42Z",
+          "size": 493688,
+          "downloads": 3,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
+          "updatedAt": "2026-12-06T14:12:35Z",
           "mirrors": [
             {
               "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar"
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar"
             }
           ]
         }
       ],
-      "notes": "## v5.8.0 · SSS 光照引擎架构升级\n\n### 32 路多色光源\n- 屏幕空间聚光灯（SSS）光源槽位 **8 → 32**：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。\n- Java 侧数组、着色器 `uniform [32]`、循环上限 `i < 32` 三者强制对齐（自测哨兵盯着，改错必红）。\n- 收集逻辑改为按玩家 **距离升序**，超出 32 个只取最近的 32 个，远处灯自动让位。\n\n### 开放 API：`ISpotLightSource`\n- 新增 `com.jiezhimod.api.ISpotLightSource`：`getLightPos / getLightColor / getLightRange / getLightType`。\n- 任何模组的方块实体实现它，就会被自动收进 SSS 光照，**无需改本模组任何代码**。\n- 扫描逻辑从\"只认警示灯\"改为遍历 `Chunk#getTileEntityMap()` 中所有实现者。\n\n### 新增点光源类型 `LightType.SIGN`\n- 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。\n\n### 旋转警示灯模型（5.7.x 定稿）\n- 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。\n- 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。\n- 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。\n\n### 文档\n- `docs/SSS光源接入指南.md` 新增《如何让你的模组方块接入 SSS 光照系统》。\n\n**验证**：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0\n",
-      "notesText": "v5.8.0 · SSS 光照引擎架构升级 32 路多色光源 屏幕空间聚光灯（SSS）光源槽位 8 → 32 ：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。 Java 侧数组、着色器 uniform [32] 、循环上限 i < 32 三者强制对齐（自测哨兵盯着，改错必红）。 收集逻辑改为按玩家 距离升序 ，超出 32 个只取最近的 32 个，远处灯自动让位。 开放 API： ISpotLightSource 新增 com.jiezhimod.api.ISpotLightSource ： getLightPos / getLightColor / getLightRange / getLightType 。 任何模组的方块实体实现它，就会被自动收进 SSS 光照， 无需改本模组任何代码 。 扫描逻辑从\"只认警示灯\"改为遍历 Chunk getTileEntityMap() 中所有实现者。 新增点光源类型 LightType.SIGN 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。 旋转警示灯模型（5.7.x 定稿） 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。 文档 docs/SSS光源接入指南.md 新增《如何让你的模组方块接入 SSS 光照系统》。 验证 ：build → ProGuard → seal self check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0",
-      "notesHtml": "<h4>v5.8.0 · SSS 光照引擎架构升级</h4>\n<h5>32 路多色光源</h5>\n<ul>\n<li>屏幕空间聚光灯（SSS）光源槽位 <strong>8 → 32</strong>：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。</li>\n<li>Java 侧数组、着色器 <code>uniform [32]</code>、循环上限 <code>i &lt; 32</code> 三者强制对齐（自测哨兵盯着，改错必红）。</li>\n<li>收集逻辑改为按玩家 <strong>距离升序</strong>，超出 32 个只取最近的 32 个，远处灯自动让位。</li>\n</ul>\n<h5>开放 API：<code>ISpotLightSource</code></h5>\n<ul>\n<li>新增 <code>com.jiezhimod.api.ISpotLightSource</code>：<code>getLightPos / getLightColor / getLightRange / getLightType</code>。</li>\n<li>任何模组的方块实体实现它，就会被自动收进 SSS 光照，<strong>无需改本模组任何代码</strong>。</li>\n<li>扫描逻辑从&quot;只认警示灯&quot;改为遍历 <code>Chunk#getTileEntityMap()</code> 中所有实现者。</li>\n</ul>\n<h5>新增点光源类型 <code>LightType.SIGN</code></h5>\n<ul>\n<li>全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。</li>\n</ul>\n<h5>旋转警示灯模型（5.7.x 定稿）</h5>\n<ul>\n<li>厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。</li>\n<li>灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。</li>\n<li>外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。</li>\n</ul>\n<h5>文档</h5>\n<ul>\n<li><code>docs/SSS光源接入指南.md</code> 新增《如何让你的模组方块接入 SSS 光照系统》。</li>\n</ul>\n<p><strong>验证</strong>：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0</p>",
+      "notes": "## 修复\n\n**「与显示器联动的警示灯亮了，却一点都不转」**\n\n显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：\n`[Alarm] ... level=1 on=true rpm=0` —— 灯是亮的，转速是 0。\n\n两层原因：\n\n1. **NBT 缺键被读成 0**：`AlarmConfig.readFromNBT` 用 `getInteger(\"ARpm\")` 读转速，\n   键不存在时返回 `0`，于是「从来没存过转速」的灯读出来就是 0 rpm。\n   （颜色同理：缺 `AColor` 会读成纯黑 —— 灯亮着但看不见光。）\n2. **历史遗留的 0**：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 `rpmFor(OK) = 0`。\n   于是**每盏被联动过的灯存档里都躺着一个 0**；v5.8.6 改成「联动不动转速」之后，\n   这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。\n\n## 修法\n\n- `readFromNBT` 全部改成 `hasKey` 兜底：缺转速 → 默认档 30，缺颜色保留现值\n- 新增 `rpmExplicit`（落盘 `ARpmCtrl`），用来区分两种 0：\n  **玩家在开关控制器里故意选的 0（只亮不转）必须尊重**，**旧版本写进去的 0 必须纠正**\n- `applyAlert` 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档\n- **读档自愈**：没有 `ARpmCtrl` 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放\n- 报警日志补上 `on=` / `rpm=` / `(ctrl)`，以后现场一眼分清「没点亮」还是「0 转速」\n\n## 兼容性\n\n老的已放置警示灯**不需要重新绑定、也不需要拆掉重放**：读档时会自动把历史遗留的 0 转速改回默认档。\n\n## 验证\n\n`build` → ProGuard → `seal_inject` → `check_stackmap` OK → `TestMain` = `SEAL OK`\n→ `selftest` **920 项 ALL GREEN**（新增哨兵：`hasKey(\"ARpm\")` / `rpmExplicit` / 点亮时的 0 转速兜底）\n→ `canvastest` `PARTIAL REPAINT diff=0` / `OFFLINE RESIDUE diff=0` / `WRAP OK`\n",
+      "notesText": "修复 「与显示器联动的警示灯亮了，却一点都不转」 显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据： [Alarm] ... level=1 on=true rpm=0 —— 灯是亮的，转速是 0。 两层原因： 1. NBT 缺键被读成 0 ： AlarmConfig.readFromNBT 用 getInteger(\"ARpm\") 读转速， 键不存在时返回 0 ，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 AColor 会读成纯黑 —— 灯亮着但看不见光。） 2. 历史遗留的 0 ：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 rpmFor(OK) = 0 。 于是 每盏被联动过的灯存档里都躺着一个 0 ；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。 修法 readFromNBT 全部改成 hasKey 兜底：缺转速 → 默认档 30，缺颜色保留现值 新增 rpmExplicit （落盘 ARpmCtrl ），用来区分两种 0： 玩家在开关控制器里故意选的 0（只亮不转）必须尊重 ， 旧版本写进去的 0 必须纠正 applyAlert 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档 读档自愈 ：没有 ARpmCtrl 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放 报警日志补上 on= / rpm= / (ctrl) ，以后现场一眼分清「没点亮」还是「0 转速」 兼容性 老的已放置警示灯 不需要重新绑定、也不需要拆掉重放 ：读档时会自动把历史遗留的 0 转速改回默认档。 验证 build → ProGuard → seal_inject → check_stackmap OK → TestMain = SEAL OK → selftest 920 项 ALL GREEN （新增哨兵： hasKey(\"ARpm\") / rpmExplicit / 点亮时的 0 转速兜底） → canvastest PARTIAL REPAINT diff=0 / OFFLINE RESIDUE diff=0 / WRAP OK",
+      "notesHtml": "<h4>修复</h4>\n<p><strong>「与显示器联动的警示灯亮了，却一点都不转」</strong></p>\n<p>显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：</p>\n<p><code>[Alarm] ... level=1 on=true rpm=0</code> —— 灯是亮的，转速是 0。</p>\n<p>两层原因：</p>\n<ul>\n<li><strong>NBT 缺键被读成 0</strong>：<code>AlarmConfig.readFromNBT</code> 用 <code>getInteger(&quot;ARpm&quot;)</code> 读转速， 键不存在时返回 <code>0</code>，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 <code>AColor</code> 会读成纯黑 —— 灯亮着但看不见光。）</li>\n<li><strong>历史遗留的 0</strong>：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 <code>rpmFor(OK) = 0</code>。 于是<strong>每盏被联动过的灯存档里都躺着一个 0</strong>；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。</li>\n</ul>\n<h4>修法</h4>\n<ul>\n<li><code>readFromNBT</code> 全部改成 <code>hasKey</code> 兜底：缺转速 → 默认档 30，缺颜色保留现值</li>\n<li>新增 <code>rpmExplicit</code>（落盘 <code>ARpmCtrl</code>），用来区分两种 0： <strong>玩家在开关控制器里故意选的 0（只亮不转）必须尊重</strong>，<strong>旧版本写进去的 0 必须纠正</strong></li>\n<li><code>applyAlert</code> 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档</li>\n<li><strong>读档自愈</strong>：没有 <code>ARpmCtrl</code> 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放</li>\n<li>报警日志补上 <code>on=</code> / <code>rpm=</code> / <code>(ctrl)</code>，以后现场一眼分清「没点亮」还是「0 转速」</li>\n</ul>\n<h4>兼容性</h4>\n<p>老的已放置警示灯<strong>不需要重新绑定、也不需要拆掉重放</strong>：读档时会自动把历史遗留的 0 转速改回默认档。</p>\n<h4>验证</h4>\n<p><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK → <code>TestMain</code> = <code>SEAL OK</code></p>\n<p>→ <code>selftest</code> <strong>920 项 ALL GREEN</strong>（新增哨兵：<code>hasKey(&quot;ARpm&quot;)</code> / <code>rpmExplicit</code> / 点亮时的 0 转速兜底）</p>\n<p>→ <code>canvastest</code> <code>PARTIAL REPAINT diff=0</code> / <code>OFFLINE RESIDUE diff=0</code> / <code>WRAP OK</code></p>",
       "mirrors": {
         "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
-          "tag": "v5.8.0"
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
+          "tag": "v5.8.7"
         }
       }
     },
@@ -144,89 +144,130 @@
         }
       }
     },
-    "major": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.0",
-      "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.8.0",
-      "version": "5.8.0",
-      "channel": "release",
-      "hotfix": false,
-      "major": true,
-      "unstable": false,
-      "name": "v5.8.0 正式版 · 重大更新",
-      "publishedAt": "2026-12-05T14:26:40Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
-      "prerelease": false,
-      "draft": false,
-      "assets": [
-        {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
-          "kind": "tool",
-          "size": 468434,
-          "downloads": 1,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
-          "updatedAt": "2026-12-05T14:26:42Z",
-          "mirrors": [
-            {
-              "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar"
-            }
-          ]
-        }
-      ],
-      "notes": "## v5.8.0 · SSS 光照引擎架构升级\n\n### 32 路多色光源\n- 屏幕空间聚光灯（SSS）光源槽位 **8 → 32**：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。\n- Java 侧数组、着色器 `uniform [32]`、循环上限 `i < 32` 三者强制对齐（自测哨兵盯着，改错必红）。\n- 收集逻辑改为按玩家 **距离升序**，超出 32 个只取最近的 32 个，远处灯自动让位。\n\n### 开放 API：`ISpotLightSource`\n- 新增 `com.jiezhimod.api.ISpotLightSource`：`getLightPos / getLightColor / getLightRange / getLightType`。\n- 任何模组的方块实体实现它，就会被自动收进 SSS 光照，**无需改本模组任何代码**。\n- 扫描逻辑从\"只认警示灯\"改为遍历 `Chunk#getTileEntityMap()` 中所有实现者。\n\n### 新增点光源类型 `LightType.SIGN`\n- 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。\n\n### 旋转警示灯模型（5.7.x 定稿）\n- 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。\n- 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。\n- 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。\n\n### 文档\n- `docs/SSS光源接入指南.md` 新增《如何让你的模组方块接入 SSS 光照系统》。\n\n**验证**：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0\n",
-      "notesText": "v5.8.0 · SSS 光照引擎架构升级 32 路多色光源 屏幕空间聚光灯（SSS）光源槽位 8 → 32 ：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。 Java 侧数组、着色器 uniform [32] 、循环上限 i < 32 三者强制对齐（自测哨兵盯着，改错必红）。 收集逻辑改为按玩家 距离升序 ，超出 32 个只取最近的 32 个，远处灯自动让位。 开放 API： ISpotLightSource 新增 com.jiezhimod.api.ISpotLightSource ： getLightPos / getLightColor / getLightRange / getLightType 。 任何模组的方块实体实现它，就会被自动收进 SSS 光照， 无需改本模组任何代码 。 扫描逻辑从\"只认警示灯\"改为遍历 Chunk getTileEntityMap() 中所有实现者。 新增点光源类型 LightType.SIGN 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。 旋转警示灯模型（5.7.x 定稿） 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。 文档 docs/SSS光源接入指南.md 新增《如何让你的模组方块接入 SSS 光照系统》。 验证 ：build → ProGuard → seal self check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0",
-      "notesHtml": "<h4>v5.8.0 · SSS 光照引擎架构升级</h4>\n<h5>32 路多色光源</h5>\n<ul>\n<li>屏幕空间聚光灯（SSS）光源槽位 <strong>8 → 32</strong>：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。</li>\n<li>Java 侧数组、着色器 <code>uniform [32]</code>、循环上限 <code>i &lt; 32</code> 三者强制对齐（自测哨兵盯着，改错必红）。</li>\n<li>收集逻辑改为按玩家 <strong>距离升序</strong>，超出 32 个只取最近的 32 个，远处灯自动让位。</li>\n</ul>\n<h5>开放 API：<code>ISpotLightSource</code></h5>\n<ul>\n<li>新增 <code>com.jiezhimod.api.ISpotLightSource</code>：<code>getLightPos / getLightColor / getLightRange / getLightType</code>。</li>\n<li>任何模组的方块实体实现它，就会被自动收进 SSS 光照，<strong>无需改本模组任何代码</strong>。</li>\n<li>扫描逻辑从&quot;只认警示灯&quot;改为遍历 <code>Chunk#getTileEntityMap()</code> 中所有实现者。</li>\n</ul>\n<h5>新增点光源类型 <code>LightType.SIGN</code></h5>\n<ul>\n<li>全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。</li>\n</ul>\n<h5>旋转警示灯模型（5.7.x 定稿）</h5>\n<ul>\n<li>厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。</li>\n<li>灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。</li>\n<li>外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。</li>\n</ul>\n<h5>文档</h5>\n<ul>\n<li><code>docs/SSS光源接入指南.md</code> 新增《如何让你的模组方块接入 SSS 光照系统》。</li>\n</ul>\n<p><strong>验证</strong>：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0</p>",
-      "mirrors": {
-        "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
-          "tag": "v5.8.0"
-        }
-      }
-    },
+    "major": null,
     "unstable": null,
     "tool": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.0",
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.7",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.8.0",
-      "version": "5.8.0",
+      "tag": "v5.8.7",
+      "version": "5.8.7",
       "channel": "release",
       "hotfix": false,
-      "major": true,
+      "major": false,
       "unstable": false,
-      "name": "v5.8.0 正式版 · 重大更新",
-      "publishedAt": "2026-12-05T14:26:40Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
+      "name": "JiezhiMod v5.8.7 — 联动警示灯不再「亮了却不转」",
+      "publishedAt": "2026-12-06T14:12:31Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
       "prerelease": false,
       "draft": false,
       "assets": [
         {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
           "kind": "tool",
-          "size": 468434,
-          "downloads": 1,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar",
-          "updatedAt": "2026-12-05T14:26:42Z",
+          "size": 493688,
+          "downloads": 3,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
+          "updatedAt": "2026-12-06T14:12:35Z",
           "mirrors": [
             {
               "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.0/jiezhi-1.12.2-dfcmaptools-5.8.0.jar"
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar"
             }
           ]
         }
       ],
-      "notes": "## v5.8.0 · SSS 光照引擎架构升级\n\n### 32 路多色光源\n- 屏幕空间聚光灯（SSS）光源槽位 **8 → 32**：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。\n- Java 侧数组、着色器 `uniform [32]`、循环上限 `i < 32` 三者强制对齐（自测哨兵盯着，改错必红）。\n- 收集逻辑改为按玩家 **距离升序**，超出 32 个只取最近的 32 个，远处灯自动让位。\n\n### 开放 API：`ISpotLightSource`\n- 新增 `com.jiezhimod.api.ISpotLightSource`：`getLightPos / getLightColor / getLightRange / getLightType`。\n- 任何模组的方块实体实现它，就会被自动收进 SSS 光照，**无需改本模组任何代码**。\n- 扫描逻辑从\"只认警示灯\"改为遍历 `Chunk#getTileEntityMap()` 中所有实现者。\n\n### 新增点光源类型 `LightType.SIGN`\n- 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。\n\n### 旋转警示灯模型（5.7.x 定稿）\n- 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。\n- 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。\n- 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。\n\n### 文档\n- `docs/SSS光源接入指南.md` 新增《如何让你的模组方块接入 SSS 光照系统》。\n\n**验证**：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0\n",
-      "notesText": "v5.8.0 · SSS 光照引擎架构升级 32 路多色光源 屏幕空间聚光灯（SSS）光源槽位 8 → 32 ：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。 Java 侧数组、着色器 uniform [32] 、循环上限 i < 32 三者强制对齐（自测哨兵盯着，改错必红）。 收集逻辑改为按玩家 距离升序 ，超出 32 个只取最近的 32 个，远处灯自动让位。 开放 API： ISpotLightSource 新增 com.jiezhimod.api.ISpotLightSource ： getLightPos / getLightColor / getLightRange / getLightType 。 任何模组的方块实体实现它，就会被自动收进 SSS 光照， 无需改本模组任何代码 。 扫描逻辑从\"只认警示灯\"改为遍历 Chunk getTileEntityMap() 中所有实现者。 新增点光源类型 LightType.SIGN 全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。 旋转警示灯模型（5.7.x 定稿） 厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。 灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。 外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。 文档 docs/SSS光源接入指南.md 新增《如何让你的模组方块接入 SSS 光照系统》。 验证 ：build → ProGuard → seal self check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0",
-      "notesHtml": "<h4>v5.8.0 · SSS 光照引擎架构升级</h4>\n<h5>32 路多色光源</h5>\n<ul>\n<li>屏幕空间聚光灯（SSS）光源槽位 <strong>8 → 32</strong>：可同时点亮最多 16 盏挂壁灯 / 32 盏立杆灯。</li>\n<li>Java 侧数组、着色器 <code>uniform [32]</code>、循环上限 <code>i &lt; 32</code> 三者强制对齐（自测哨兵盯着，改错必红）。</li>\n<li>收集逻辑改为按玩家 <strong>距离升序</strong>，超出 32 个只取最近的 32 个，远处灯自动让位。</li>\n</ul>\n<h5>开放 API：<code>ISpotLightSource</code></h5>\n<ul>\n<li>新增 <code>com.jiezhimod.api.ISpotLightSource</code>：<code>getLightPos / getLightColor / getLightRange / getLightType</code>。</li>\n<li>任何模组的方块实体实现它，就会被自动收进 SSS 光照，<strong>无需改本模组任何代码</strong>。</li>\n<li>扫描逻辑从&quot;只认警示灯&quot;改为遍历 <code>Chunk#getTileEntityMap()</code> 中所有实现者。</li>\n</ul>\n<h5>新增点光源类型 <code>LightType.SIGN</code></h5>\n<ul>\n<li>全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。</li>\n</ul>\n<h5>旋转警示灯模型（5.7.x 定稿）</h5>\n<ul>\n<li>厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片旋转灯片，关灯时也是完整实体。</li>\n<li>灯片关于轴心对称（不再视觉偏移）、扁面朝外、灭灯停转。</li>\n<li>外罩缩小并降到 alpha 0.10，不再是一层糊满颜色的玻璃桶。</li>\n</ul>\n<h5>文档</h5>\n<ul>\n<li><code>docs/SSS光源接入指南.md</code> 新增《如何让你的模组方块接入 SSS 光照系统》。</li>\n</ul>\n<p><strong>验证</strong>：build → ProGuard → seal self-check OK → stackmap OK → SEAL OK → 自测 PASS=913 FAIL=0</p>",
+      "notes": "## 修复\n\n**「与显示器联动的警示灯亮了，却一点都不转」**\n\n显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：\n`[Alarm] ... level=1 on=true rpm=0` —— 灯是亮的，转速是 0。\n\n两层原因：\n\n1. **NBT 缺键被读成 0**：`AlarmConfig.readFromNBT` 用 `getInteger(\"ARpm\")` 读转速，\n   键不存在时返回 `0`，于是「从来没存过转速」的灯读出来就是 0 rpm。\n   （颜色同理：缺 `AColor` 会读成纯黑 —— 灯亮着但看不见光。）\n2. **历史遗留的 0**：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 `rpmFor(OK) = 0`。\n   于是**每盏被联动过的灯存档里都躺着一个 0**；v5.8.6 改成「联动不动转速」之后，\n   这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。\n\n## 修法\n\n- `readFromNBT` 全部改成 `hasKey` 兜底：缺转速 → 默认档 30，缺颜色保留现值\n- 新增 `rpmExplicit`（落盘 `ARpmCtrl`），用来区分两种 0：\n  **玩家在开关控制器里故意选的 0（只亮不转）必须尊重**，**旧版本写进去的 0 必须纠正**\n- `applyAlert` 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档\n- **读档自愈**：没有 `ARpmCtrl` 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放\n- 报警日志补上 `on=` / `rpm=` / `(ctrl)`，以后现场一眼分清「没点亮」还是「0 转速」\n\n## 兼容性\n\n老的已放置警示灯**不需要重新绑定、也不需要拆掉重放**：读档时会自动把历史遗留的 0 转速改回默认档。\n\n## 验证\n\n`build` → ProGuard → `seal_inject` → `check_stackmap` OK → `TestMain` = `SEAL OK`\n→ `selftest` **920 项 ALL GREEN**（新增哨兵：`hasKey(\"ARpm\")` / `rpmExplicit` / 点亮时的 0 转速兜底）\n→ `canvastest` `PARTIAL REPAINT diff=0` / `OFFLINE RESIDUE diff=0` / `WRAP OK`\n",
+      "notesText": "修复 「与显示器联动的警示灯亮了，却一点都不转」 显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据： [Alarm] ... level=1 on=true rpm=0 —— 灯是亮的，转速是 0。 两层原因： 1. NBT 缺键被读成 0 ： AlarmConfig.readFromNBT 用 getInteger(\"ARpm\") 读转速， 键不存在时返回 0 ，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 AColor 会读成纯黑 —— 灯亮着但看不见光。） 2. 历史遗留的 0 ：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 rpmFor(OK) = 0 。 于是 每盏被联动过的灯存档里都躺着一个 0 ；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。 修法 readFromNBT 全部改成 hasKey 兜底：缺转速 → 默认档 30，缺颜色保留现值 新增 rpmExplicit （落盘 ARpmCtrl ），用来区分两种 0： 玩家在开关控制器里故意选的 0（只亮不转）必须尊重 ， 旧版本写进去的 0 必须纠正 applyAlert 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档 读档自愈 ：没有 ARpmCtrl 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放 报警日志补上 on= / rpm= / (ctrl) ，以后现场一眼分清「没点亮」还是「0 转速」 兼容性 老的已放置警示灯 不需要重新绑定、也不需要拆掉重放 ：读档时会自动把历史遗留的 0 转速改回默认档。 验证 build → ProGuard → seal_inject → check_stackmap OK → TestMain = SEAL OK → selftest 920 项 ALL GREEN （新增哨兵： hasKey(\"ARpm\") / rpmExplicit / 点亮时的 0 转速兜底） → canvastest PARTIAL REPAINT diff=0 / OFFLINE RESIDUE diff=0 / WRAP OK",
+      "notesHtml": "<h4>修复</h4>\n<p><strong>「与显示器联动的警示灯亮了，却一点都不转」</strong></p>\n<p>显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：</p>\n<p><code>[Alarm] ... level=1 on=true rpm=0</code> —— 灯是亮的，转速是 0。</p>\n<p>两层原因：</p>\n<ul>\n<li><strong>NBT 缺键被读成 0</strong>：<code>AlarmConfig.readFromNBT</code> 用 <code>getInteger(&quot;ARpm&quot;)</code> 读转速， 键不存在时返回 <code>0</code>，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 <code>AColor</code> 会读成纯黑 —— 灯亮着但看不见光。）</li>\n<li><strong>历史遗留的 0</strong>：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 <code>rpmFor(OK) = 0</code>。 于是<strong>每盏被联动过的灯存档里都躺着一个 0</strong>；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。</li>\n</ul>\n<h4>修法</h4>\n<ul>\n<li><code>readFromNBT</code> 全部改成 <code>hasKey</code> 兜底：缺转速 → 默认档 30，缺颜色保留现值</li>\n<li>新增 <code>rpmExplicit</code>（落盘 <code>ARpmCtrl</code>），用来区分两种 0： <strong>玩家在开关控制器里故意选的 0（只亮不转）必须尊重</strong>，<strong>旧版本写进去的 0 必须纠正</strong></li>\n<li><code>applyAlert</code> 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档</li>\n<li><strong>读档自愈</strong>：没有 <code>ARpmCtrl</code> 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放</li>\n<li>报警日志补上 <code>on=</code> / <code>rpm=</code> / <code>(ctrl)</code>，以后现场一眼分清「没点亮」还是「0 转速」</li>\n</ul>\n<h4>兼容性</h4>\n<p>老的已放置警示灯<strong>不需要重新绑定、也不需要拆掉重放</strong>：读档时会自动把历史遗留的 0 转速改回默认档。</p>\n<h4>验证</h4>\n<p><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK → <code>TestMain</code> = <code>SEAL OK</code></p>\n<p>→ <code>selftest</code> <strong>920 项 ALL GREEN</strong>（新增哨兵：<code>hasKey(&quot;ARpm&quot;)</code> / <code>rpmExplicit</code> / 点亮时的 0 转速兜底）</p>\n<p>→ <code>canvastest</code> <code>PARTIAL REPAINT diff=0</code> / <code>OFFLINE RESIDUE diff=0</code> / <code>WRAP OK</code></p>",
       "mirrors": {
         "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.0",
-          "tag": "v5.8.0"
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
+          "tag": "v5.8.7"
         }
       }
     }
   },
   "releases": [
+    {
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.6",
+      "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
+      "tag": "v5.8.6",
+      "version": "5.8.6",
+      "channel": "release",
+      "hotfix": false,
+      "major": false,
+      "unstable": false,
+      "name": "JiezhiMod v5.8.6 — 警示灯不转修复 + 自定义转速",
+      "publishedAt": "2026-12-06T14:12:44Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.6",
+      "prerelease": false,
+      "draft": false,
+      "assets": [
+        {
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.6.jar",
+          "kind": "tool",
+          "size": 493434,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.6/jiezhi-1.12.2-dfcmaptools-5.8.6.jar",
+          "updatedAt": "2026-12-06T14:12:46Z",
+          "mirrors": [
+            {
+              "host": "gitee",
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.6/jiezhi-1.12.2-dfcmaptools-5.8.6.jar"
+            }
+          ]
+        }
+      ],
+      "notes": "## 修复\n\n**「红石通着、转速设好了，警示灯却不转」** —— 两个独立原因，都已修掉：\n\n1. **读档后没人去点亮它**：开关 / 颜色控制器的 `update()` 在「加载后的第一次读数」里只在\n   `now != powered` 时才把状态推给成员灯。存档里控制器是通电态、而灯自己的 NBT 还停在 off 时，\n   读档后两者「看起来一致」，于是永远不会有那次推送。现在首次读数**无条件推一遍**（幂等，最多 64 盏）。\n2. **报警把别人的灯关了**：反应堆降到 100°C 以下 → 显示器转离线 → 报警等级回落到 0 →\n   以前会顺手把开关控制器点亮的灯也关掉。新增 `litByAlert`：**谁点亮谁负责关**。\n\n## 新增\n\n- **开关控制器支持自定义转速**：界面除 6 档预设（0/10/30/60/90/120）外多了一个输入框，\n  可直接填 0~120 的任意值（比如 40）。只收数字，留空不发送。\n- **控制器被红石激活时外观变亮**：开关控制器亮起暖白指示灯、颜色控制器色环发光，\n  并自带 8 级光照，暗处也看得出哪台在通电。\n- **调试棒可自定义温度报警阈值**：蹲下右键显示器 → 填「黄」「红」两个摄氏度\n  （留空 = 熔点 85% / 100%），屏幕与警示灯走同一个判定。\n- **警示灯链接器可一次记多盏**：可连挑，重复会提醒，右键控制器一次全部绑定。\n\n## 其它修复\n\n- 显示器离线页不再被「分区重画」盖出在线内容（`OFFLINE RESIDUE` 回归测试，旧代码差 40213 像素）\n- 报警联动只改颜色与亮灭，**不改转速**（转速归开关控制器，默认 30 rpm）\n- 联动映射定稿：黄阈值 → 黄灯、红阈值 → 橙灯、核心开始崩溃 → 红灯\n- 文案统一用「报警」（不再用「告警」）\n\n## 验证\n\n`build` → ProGuard → `seal_inject` → `check_stackmap` OK → `TestMain` = `SEAL OK`\n→ `selftest` 920 项 ALL GREEN → `canvastest` diff=0 / WRAP OK\n",
+      "notesText": "修复 「红石通着、转速设好了，警示灯却不转」 —— 两个独立原因，都已修掉： 1. 读档后没人去点亮它 ：开关 / 颜色控制器的 update() 在「加载后的第一次读数」里只在 now != powered 时才把状态推给成员灯。存档里控制器是通电态、而灯自己的 NBT 还停在 off 时， 读档后两者「看起来一致」，于是永远不会有那次推送。现在首次读数 无条件推一遍 （幂等，最多 64 盏）。 2. 报警把别人的灯关了 ：反应堆降到 100°C 以下 → 显示器转离线 → 报警等级回落到 0 → 以前会顺手把开关控制器点亮的灯也关掉。新增 litByAlert ： 谁点亮谁负责关 。 新增 开关控制器支持自定义转速 ：界面除 6 档预设（0/10/30/60/90/120）外多了一个输入框， 可直接填 0 120 的任意值（比如 40）。只收数字，留空不发送。 控制器被红石激活时外观变亮 ：开关控制器亮起暖白指示灯、颜色控制器色环发光， 并自带 8 级光照，暗处也看得出哪台在通电。 调试棒可自定义温度报警阈值 ：蹲下右键显示器 → 填「黄」「红」两个摄氏度 （留空 = 熔点 85% / 100%），屏幕与警示灯走同一个判定。 警示灯链接器可一次记多盏 ：可连挑，重复会提醒，右键控制器一次全部绑定。 其它修复 显示器离线页不再被「分区重画」盖出在线内容（ OFFLINE RESIDUE 回归测试，旧代码差 40213 像素） 报警联动只改颜色与亮灭， 不改转速 （转速归开关控制器，默认 30 rpm） 联动映射定稿：黄阈值 → 黄灯、红阈值 → 橙灯、核心开始崩溃 → 红灯 文案统一用「报警」（不再用「告警」） 验证 build → ProGuard → seal_inject → check_stackmap OK → TestMain = SEAL OK → selftest 920 项 ALL GREEN → canvastest diff=0 / WRAP OK",
+      "notesHtml": "<h4>修复</h4>\n<p><strong>「红石通着、转速设好了，警示灯却不转」</strong> —— 两个独立原因，都已修掉：</p>\n<ul>\n<li><strong>读档后没人去点亮它</strong>：开关 / 颜色控制器的 <code>update()</code> 在「加载后的第一次读数」里只在 <code>now != powered</code> 时才把状态推给成员灯。存档里控制器是通电态、而灯自己的 NBT 还停在 off 时， 读档后两者「看起来一致」，于是永远不会有那次推送。现在首次读数<strong>无条件推一遍</strong>（幂等，最多 64 盏）。</li>\n<li><strong>报警把别人的灯关了</strong>：反应堆降到 100°C 以下 → 显示器转离线 → 报警等级回落到 0 → 以前会顺手把开关控制器点亮的灯也关掉。新增 <code>litByAlert</code>：<strong>谁点亮谁负责关</strong>。</li>\n</ul>\n<h4>新增</h4>\n<ul>\n<li><strong>开关控制器支持自定义转速</strong>：界面除 6 档预设（0/10/30/60/90/120）外多了一个输入框， 可直接填 0~120 的任意值（比如 40）。只收数字，留空不发送。</li>\n<li><strong>控制器被红石激活时外观变亮</strong>：开关控制器亮起暖白指示灯、颜色控制器色环发光， 并自带 8 级光照，暗处也看得出哪台在通电。</li>\n<li><strong>调试棒可自定义温度报警阈值</strong>：蹲下右键显示器 → 填「黄」「红」两个摄氏度 （留空 = 熔点 85% / 100%），屏幕与警示灯走同一个判定。</li>\n<li><strong>警示灯链接器可一次记多盏</strong>：可连挑，重复会提醒，右键控制器一次全部绑定。</li>\n</ul>\n<h4>其它修复</h4>\n<ul>\n<li>显示器离线页不再被「分区重画」盖出在线内容（<code>OFFLINE RESIDUE</code> 回归测试，旧代码差 40213 像素）</li>\n<li>报警联动只改颜色与亮灭，<strong>不改转速</strong>（转速归开关控制器，默认 30 rpm）</li>\n<li>联动映射定稿：黄阈值 → 黄灯、红阈值 → 橙灯、核心开始崩溃 → 红灯</li>\n<li>文案统一用「报警」（不再用「告警」）</li>\n</ul>\n<h4>验证</h4>\n<p><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK → <code>TestMain</code> = <code>SEAL OK</code></p>\n<p>→ <code>selftest</code> 920 项 ALL GREEN → <code>canvastest</code> diff=0 / WRAP OK</p>",
+      "mirrors": {
+        "gitee": {
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.6",
+          "tag": "v5.8.6"
+        }
+      }
+    },
+    {
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.7",
+      "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
+      "tag": "v5.8.7",
+      "version": "5.8.7",
+      "channel": "release",
+      "hotfix": false,
+      "major": false,
+      "unstable": false,
+      "name": "JiezhiMod v5.8.7 — 联动警示灯不再「亮了却不转」",
+      "publishedAt": "2026-12-06T14:12:31Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
+      "prerelease": false,
+      "draft": false,
+      "assets": [
+        {
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
+          "kind": "tool",
+          "size": 493688,
+          "downloads": 3,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
+          "updatedAt": "2026-12-06T14:12:35Z",
+          "mirrors": [
+            {
+              "host": "gitee",
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar"
+            }
+          ]
+        }
+      ],
+      "notes": "## 修复\n\n**「与显示器联动的警示灯亮了，却一点都不转」**\n\n显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：\n`[Alarm] ... level=1 on=true rpm=0` —— 灯是亮的，转速是 0。\n\n两层原因：\n\n1. **NBT 缺键被读成 0**：`AlarmConfig.readFromNBT` 用 `getInteger(\"ARpm\")` 读转速，\n   键不存在时返回 `0`，于是「从来没存过转速」的灯读出来就是 0 rpm。\n   （颜色同理：缺 `AColor` 会读成纯黑 —— 灯亮着但看不见光。）\n2. **历史遗留的 0**：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 `rpmFor(OK) = 0`。\n   于是**每盏被联动过的灯存档里都躺着一个 0**；v5.8.6 改成「联动不动转速」之后，\n   这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。\n\n## 修法\n\n- `readFromNBT` 全部改成 `hasKey` 兜底：缺转速 → 默认档 30，缺颜色保留现值\n- 新增 `rpmExplicit`（落盘 `ARpmCtrl`），用来区分两种 0：\n  **玩家在开关控制器里故意选的 0（只亮不转）必须尊重**，**旧版本写进去的 0 必须纠正**\n- `applyAlert` 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档\n- **读档自愈**：没有 `ARpmCtrl` 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放\n- 报警日志补上 `on=` / `rpm=` / `(ctrl)`，以后现场一眼分清「没点亮」还是「0 转速」\n\n## 兼容性\n\n老的已放置警示灯**不需要重新绑定、也不需要拆掉重放**：读档时会自动把历史遗留的 0 转速改回默认档。\n\n## 验证\n\n`build` → ProGuard → `seal_inject` → `check_stackmap` OK → `TestMain` = `SEAL OK`\n→ `selftest` **920 项 ALL GREEN**（新增哨兵：`hasKey(\"ARpm\")` / `rpmExplicit` / 点亮时的 0 转速兜底）\n→ `canvastest` `PARTIAL REPAINT diff=0` / `OFFLINE RESIDUE diff=0` / `WRAP OK`\n",
+      "notesText": "修复 「与显示器联动的警示灯亮了，却一点都不转」 显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据： [Alarm] ... level=1 on=true rpm=0 —— 灯是亮的，转速是 0。 两层原因： 1. NBT 缺键被读成 0 ： AlarmConfig.readFromNBT 用 getInteger(\"ARpm\") 读转速， 键不存在时返回 0 ，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 AColor 会读成纯黑 —— 灯亮着但看不见光。） 2. 历史遗留的 0 ：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 rpmFor(OK) = 0 。 于是 每盏被联动过的灯存档里都躺着一个 0 ；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。 修法 readFromNBT 全部改成 hasKey 兜底：缺转速 → 默认档 30，缺颜色保留现值 新增 rpmExplicit （落盘 ARpmCtrl ），用来区分两种 0： 玩家在开关控制器里故意选的 0（只亮不转）必须尊重 ， 旧版本写进去的 0 必须纠正 applyAlert 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档 读档自愈 ：没有 ARpmCtrl 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放 报警日志补上 on= / rpm= / (ctrl) ，以后现场一眼分清「没点亮」还是「0 转速」 兼容性 老的已放置警示灯 不需要重新绑定、也不需要拆掉重放 ：读档时会自动把历史遗留的 0 转速改回默认档。 验证 build → ProGuard → seal_inject → check_stackmap OK → TestMain = SEAL OK → selftest 920 项 ALL GREEN （新增哨兵： hasKey(\"ARpm\") / rpmExplicit / 点亮时的 0 转速兜底） → canvastest PARTIAL REPAINT diff=0 / OFFLINE RESIDUE diff=0 / WRAP OK",
+      "notesHtml": "<h4>修复</h4>\n<p><strong>「与显示器联动的警示灯亮了，却一点都不转」</strong></p>\n<p>显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：</p>\n<p><code>[Alarm] ... level=1 on=true rpm=0</code> —— 灯是亮的，转速是 0。</p>\n<p>两层原因：</p>\n<ul>\n<li><strong>NBT 缺键被读成 0</strong>：<code>AlarmConfig.readFromNBT</code> 用 <code>getInteger(&quot;ARpm&quot;)</code> 读转速， 键不存在时返回 <code>0</code>，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 <code>AColor</code> 会读成纯黑 —— 灯亮着但看不见光。）</li>\n<li><strong>历史遗留的 0</strong>：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 <code>rpmFor(OK) = 0</code>。 于是<strong>每盏被联动过的灯存档里都躺着一个 0</strong>；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。</li>\n</ul>\n<h4>修法</h4>\n<ul>\n<li><code>readFromNBT</code> 全部改成 <code>hasKey</code> 兜底：缺转速 → 默认档 30，缺颜色保留现值</li>\n<li>新增 <code>rpmExplicit</code>（落盘 <code>ARpmCtrl</code>），用来区分两种 0： <strong>玩家在开关控制器里故意选的 0（只亮不转）必须尊重</strong>，<strong>旧版本写进去的 0 必须纠正</strong></li>\n<li><code>applyAlert</code> 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档</li>\n<li><strong>读档自愈</strong>：没有 <code>ARpmCtrl</code> 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放</li>\n<li>报警日志补上 <code>on=</code> / <code>rpm=</code> / <code>(ctrl)</code>，以后现场一眼分清「没点亮」还是「0 转速」</li>\n</ul>\n<h4>兼容性</h4>\n<p>老的已放置警示灯<strong>不需要重新绑定、也不需要拆掉重放</strong>：读档时会自动把历史遗留的 0 转速改回默认档。</p>\n<h4>验证</h4>\n<p><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK → <code>TestMain</code> = <code>SEAL OK</code></p>\n<p>→ <code>selftest</code> <strong>920 项 ALL GREEN</strong>（新增哨兵：<code>hasKey(&quot;ARpm&quot;)</code> / <code>rpmExplicit</code> / 点亮时的 0 转速兜底）</p>\n<p>→ <code>canvastest</code> <code>PARTIAL REPAINT diff=0</code> / <code>OFFLINE RESIDUE diff=0</code> / <code>WRAP OK</code></p>",
+      "mirrors": {
+        "gitee": {
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
+          "tag": "v5.8.7"
+        }
+      }
+    },
     {
       "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.0",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
