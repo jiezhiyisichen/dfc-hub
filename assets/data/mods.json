@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T23:16:38.828Z",
+  "generatedAt": "2026-12-07T07:54:00.793Z",
   "count": 2,
   "mods": [
     {
@@ -22,6 +22,36 @@
         "ForgeGradle-example"
       ],
       "releases": [
+        {
+          "id": "rbmk-monitor#18.8.4",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.4",
+          "version": "18.8.4",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.4",
+          "publishedAt": "2026-12-07T12:25:36+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.4",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.4.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.4/RBMK-Monitor-18.8.4.jar",
+              "mirror": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.8.4\n修复合成表整体失效，并带入 18.8.3 发布后本地补齐的几项修复。\n 本次修复\n- 全部合成配方：36 个配方 JSON 把 ingredients 写成裸字符串（如 \"minecraft:sugar\"），Forge 1.12 要求对象格式，导致这些配方全部解析失败、合成表基本不可用。已统一改为 {\"item\": \"...\"}（163 处），并加哨兵测试防回退。\n- 方块紫黑格子且无法交互：25 个 blockstate 的 176 处模型引用写成 jiezhirbmkmod:block/xxx，Forge 补成双重 models/block/block/xxx.json，模型加载失败。已改为 Forge 标准写法，并附兜底副本。\n- 警报器渲染按钮：拆成「节枝 / Baldih」两个独立按钮，当前生效的带绿框；节枝 API 不可用时只置灰节枝按钮。\n- 报警灯 R/G/B/转速滑条：改用原版 Minecraft GuiSlider，四根完全独立；拖动即时生效。\n- 签发器名称：补齐缺失的 tile.rbmkissuer.name 翻译键，物品栏不再显示原始键。\n 说明\n- 版本由 18.8.3 升至 18.8.4。\n- 附件：RBMK-Monitor-18.8.4.jar（本体）+ RBMK-Monitor-18.8.4-src.zip（源码）。\n- 安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里的旧版 jar，避免 DuplicateModsFoundException。",
+          "notesHtml": "<h4>v18.8.4</h4><p>修复合成表整体失效，并带入 18.8.3 发布后本地补齐的几项修复。</p><h4>本次修复</h4><ul><li><strong>全部合成配方</strong>：36 个配方 JSON 把 ingredients 写成裸字符串（如 &quot;minecraft:sugar&quot;），Forge 1.12 要求对象格式，导致这些配方全部解析失败、合成表基本不可用。已统一改为 {&quot;item&quot;: &quot;...&quot;}（163 处），并加哨兵测试防回退。</li><li><strong>方块紫黑格子且无法交互</strong>：25 个 blockstate 的 176 处模型引用写成 jiezhirbmkmod:block/xxx，Forge 补成双重 models/block/block/xxx.json，模型加载失败。已改为 Forge 标准写法，并附兜底副本。</li><li><strong>警报器渲染按钮</strong>：拆成「节枝 / Baldih」两个独立按钮，当前生效的带绿框；节枝 API 不可用时只置灰节枝按钮。</li><li><strong>报警灯 R/G/B/转速滑条</strong>：改用原版 Minecraft GuiSlider，四根完全独立；拖动即时生效。</li><li><strong>签发器名称</strong>：补齐缺失的 tile.rbmk_issuer.name 翻译键，物品栏不再显示原始键。</li></ul><h4>说明</h4><ul><li>版本由 18.8.3 升至 18.8.4。</li><li>附件：RBMK-Monitor-18.8.4.jar（本体）+ RBMK-Monitor-18.8.4-src.zip（源码）。</li><li>安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里的旧版 jar，避免 DuplicateModsFoundException。</li></ul>"
+        },
         {
           "id": "rbmk-monitor#18.8.3",
           "modId": "rbmk-monitor",
@@ -939,67 +969,37 @@
           "downloads": null,
           "notesText": "16.1 — 旋转报警灯重做\n本次集中在 rbmkalarmlight 一个方块：模型、贴图、材质表现全部重做，\n并修掉了 16.0 遗留的灯罩染色失效问题。\n 改进\n灯头造型：方盒改为圆柱\n原版灯头是三个叠起来的方盒，旋转时四个直角扫过，观感是\"转动的方块\"。\n现在改为 16 段圆柱直筒 + 4 环半球穹顶，罩体半径 2.5/16 格，\n转起来是连续的圆弧轮廓。\n底座贴图：改为工业机器面板风格\n按 HBM 的机器方块贴图语言重画：军绿灰色调、整圈倒角描边（上左双亮阶、\n下右双暗阶）、四角 2×2 螺栓、中央横向散热槽。\n护圈从一整块实心板改成四根 1×1 角柱，中间空出让玻璃罩穿出。\n玻璃罩：半透明，能看见内部反光片\n罩体改为 alpha 0.32 的单面半透明，颜色跟随灯的设定色。\n罩内新增两片交叉的白色反光片，随灯头一起旋转——透过玻璃能看到它在扫。\n 修复\n- 灯罩染色失效（16.0 起存在）：罩体使用逐顶点颜色绘制，\n  而 GlStateManager.color() 在启用顶点颜色数组后不参与最终片元，\n  导致罩体始终是灰色，调色只影响光锥。现已把颜色与透明度写入顶点色。\n- 物品栏图标缺失：报警灯是 10 个方块里唯一没有绑定物品模型的，\n  物品栏里显示为紫黑块。\n- 多灯时最近的灯不亮：每帧射线预算耗尽后，被跳过的灯按区块遍历顺序决定，\n  与玩家距离无关。现已按相机距离升序排序，近的优先。\n- 灯口白斑：光锥所有面片共享顶点，加法混合下同一像素叠加数十次，\n  灯口过曝成白团。顶点 alpha 归零，亮度改由远端衰减承担。\n 说明\n- 模型贴图从一张 32×32 拆为两张 16×16（底板 / 金属）。\n  1.12.2 的模型 UV 空间固定为 0–16 对应整张贴图，单图无法寻址子区域。\n- 罩体为单面绘制，从玻璃内部看不会渲染罩壁。\n- 开启光影时，光锥仍降级为贴花发光，罩体表现不受影响。\n- 多媒体播放功能仍需单独安装解码库（仅 Windows 64 位），其余功能不受影响。",
           "notesHtml": "<h4>16.1 — 旋转报警灯重做</h4><p>本次集中在 <code>rbmk_alarm_light</code> 一个方块：模型、贴图、材质表现全部重做，</p><p>并修掉了 16.0 遗留的灯罩染色失效问题。</p><h4>改进</h4><p><strong>灯头造型：方盒改为圆柱</strong></p><p>原版灯头是三个叠起来的方盒，旋转时四个直角扫过，观感是&quot;转动的方块&quot;。</p><p>现在改为 16 段圆柱直筒 + 4 环半球穹顶，罩体半径 2.5/16 格，</p><p>转起来是连续的圆弧轮廓。</p><p><strong>底座贴图：改为工业机器面板风格</strong></p><p>按 HBM 的机器方块贴图语言重画：军绿灰色调、整圈倒角描边（上左双亮阶、</p><p>下右双暗阶）、四角 2×2 螺栓、中央横向散热槽。</p><p>护圈从一整块实心板改成四根 1×1 角柱，中间空出让玻璃罩穿出。</p><p><strong>玻璃罩：半透明，能看见内部反光片</strong></p><p>罩体改为 alpha 0.32 的单面半透明，颜色跟随灯的设定色。</p><p>罩内新增两片交叉的白色反光片，随灯头一起旋转——透过玻璃能看到它在扫。</p><h4>修复</h4><ul><li><strong>灯罩染色失效</strong>（16.0 起存在）：罩体使用逐顶点颜色绘制，</li></ul><p>而 <code>GlStateManager.color()</code> 在启用顶点颜色数组后不参与最终片元，</p><p>导致罩体始终是灰色，调色只影响光锥。现已把颜色与透明度写入顶点色。</p><ul><li><strong>物品栏图标缺失</strong>：报警灯是 10 个方块里唯一没有绑定物品模型的，</li></ul><p>物品栏里显示为紫黑块。</p><ul><li><strong>多灯时最近的灯不亮</strong>：每帧射线预算耗尽后，被跳过的灯按区块遍历顺序决定，</li></ul><p>与玩家距离无关。现已按相机距离升序排序，近的优先。</p><ul><li><strong>灯口白斑</strong>：光锥所有面片共享顶点，加法混合下同一像素叠加数十次，</li></ul><p>灯口过曝成白团。顶点 alpha 归零，亮度改由远端衰减承担。</p><h4>说明</h4><ul><li>模型贴图从一张 32×32 拆为两张 16×16（底板 / 金属）。</li></ul><p>1.12.2 的模型 UV 空间固定为 0–16 对应整张贴图，单图无法寻址子区域。</p><ul><li>罩体为单面绘制，从玻璃内部看不会渲染罩壁。</li><li>开启光影时，光锥仍降级为贴花发光，罩体表现不受影响。</li><li>多媒体播放功能仍需单独安装解码库（仅 Windows 64 位），其余功能不受影响。</li></ul>"
-        },
-        {
-          "id": "rbmk-monitor#16.0",
-          "modId": "rbmk-monitor",
-          "platform": "gitee",
-          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
-          "tag": "16.0",
-          "version": "16.0",
-          "channel": "release",
-          "hotfix": false,
-          "major": false,
-          "unstable": false,
-          "name": "v16.0",
-          "publishedAt": "2026-11-17T18:38:07+08:00",
-          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/16.0",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "name": "RBMK-Monitor-16.0.jar",
-              "kind": "mod",
-              "size": 0,
-              "downloads": null,
-              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/16.0/RBMK-Monitor-16.0.jar",
-              "mirror": null
-            }
-          ],
-          "downloads": null,
-          "notesText": "16.0\n 新增\n 旋转报警灯（rbmkalarmlight）\n- 新增灯具方块，右键开关，潜行 + 右键打开颜色设置。\n- 体积光渲染：灯头旋转的同时投射锥形光锥，光锥角度与灯头严格同步。\n- 光不穿墙：光锥由逐射线遮挡计算裁剪，被任何具有碰撞箱的方块阻挡——\n  包括玻璃、半砖、楼梯，以及其他模组添加的全部方块。墙后无光溢出。\n- 颜色可调：支持 0xRRGGBB 全色域，附 8 种预设色（红/橙/黄/绿/青/蓝/紫/白），\n  灯罩与光锥同色，配置随方块保存，重进世界保持。\n- 安装规则：必须放置在实体方块的顶面。下方支撑被破坏时自动掉落并返还物品。\n 修复\n- 修复多媒体显示屏缺少本地化键，方块名显示为原始注册名的问题。\n- 修复跨维度切换后光锥遮挡缓存未失效、导致新维度中出现错误截断的问题。\n 说明\n- 适用版本：Minecraft 1.12.2 / Forge\n- 多灯同屏时自动做距离与视锥剔除，并对遮挡结果做分帧缓存。\n- 开启光影（OptiFine Shader）时，光锥自动降级为贴花发光，避免加法混合被后处理覆盖。\n- 多媒体播放功能仍需单独安装解码库（仅 Windows 64 位），其余功能不受影响。",
-          "notesHtml": "<h4>16.0</h4><h4>新增</h4><h4>旋转报警灯（rbmk_alarm_light）</h4><ul><li>新增灯具方块，右键开关，潜行 + 右键打开颜色设置。</li><li><strong>体积光渲染</strong>：灯头旋转的同时投射锥形光锥，光锥角度与灯头严格同步。</li><li><strong>光不穿墙</strong>：光锥由逐射线遮挡计算裁剪，被任何具有碰撞箱的方块阻挡——</li></ul><p>包括玻璃、半砖、楼梯，以及其他模组添加的全部方块。墙后无光溢出。</p><ul><li><strong>颜色可调</strong>：支持 0xRRGGBB 全色域，附 8 种预设色（红/橙/黄/绿/青/蓝/紫/白），</li></ul><p>灯罩与光锥同色，配置随方块保存，重进世界保持。</p><ul><li><strong>安装规则</strong>：必须放置在实体方块的顶面。下方支撑被破坏时自动掉落并返还物品。</li></ul><h4>修复</h4><ul><li>修复多媒体显示屏缺少本地化键，方块名显示为原始注册名的问题。</li><li>修复跨维度切换后光锥遮挡缓存未失效、导致新维度中出现错误截断的问题。</li></ul><h4>说明</h4><ul><li>适用版本：Minecraft 1.12.2 / Forge</li><li>多灯同屏时自动做距离与视锥剔除，并对遮挡结果做分帧缓存。</li><li>开启光影（OptiFine Shader）时，光锥自动降级为贴花发光，避免加法混合被后处理覆盖。</li><li>多媒体播放功能仍需单独安装解码库（仅 Windows 64 位），其余功能不受影响。</li></ul>"
         }
       ],
       "latest": {
-        "id": "rbmk-monitor#18.8.3",
+        "id": "rbmk-monitor#18.8.4",
         "modId": "rbmk-monitor",
         "platform": "gitee",
         "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
-        "tag": "18.8.3",
-        "version": "18.8.3",
+        "tag": "18.8.4",
+        "version": "18.8.4",
         "channel": "release",
         "hotfix": false,
         "major": false,
         "unstable": false,
-        "name": "v18.8.3",
-        "publishedAt": "2026-12-06T21:21:27+08:00",
-        "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.3",
+        "name": "v18.8.4",
+        "publishedAt": "2026-12-07T12:25:36+08:00",
+        "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.4",
         "prerelease": false,
         "draft": false,
         "assets": [
           {
-            "name": "RBMK-Monitor-18.8.3.jar",
+            "name": "RBMK-Monitor-18.8.4.jar",
             "kind": "mod",
             "size": 0,
             "downloads": null,
-            "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.3/RBMK-Monitor-18.8.3.jar",
+            "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.4/RBMK-Monitor-18.8.4.jar",
             "mirror": null
           }
         ],
         "downloads": null,
-        "notesText": "v18.8.3\n本次修复警报器与报警灯两处 GUI bug（基于 18.8.2）。\n 修复\n- 警报器渲染按钮：原来只有一个切换按钮，节枝 API 不可用时显示成灰色的「Baldih（未装节枝）」，看起来像两个按钮都没了。现在「节枝」「Baldih」两个按钮始终并排显示，当前生效的带绿框；没有节枝 5.8+ API 时只把「节枝」置灰，Baldih 永远可选。\n- 报警灯 R/G/B/转速滑条：自写滑条没有 isMouseDown 闸，进入设置界面后拖动时四根会一起跟着鼠标跑、数值全变成同一个。改用原版 Minecraft GuiSlider 后只有被按住的那根响应，四根完全独立；拖动时值变化立即发包，不必再点「保存」。联动中的灯仍按告警等级锁定。\n 说明\n- 版本由 18.8.2 升至 18.8.3。\n- 附件：RBMK-Monitor-18.8.3.jar（本体）+ RBMK-Monitor-18.8.3-src.zip（源码）。\n- 安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/；升级时先删掉旧版 jar，避免 DuplicateModsFoundException。",
-        "notesHtml": "<h4>v18.8.3</h4><p>本次修复警报器与报警灯两处 GUI bug（基于 18.8.2）。</p><h4>修复</h4><ul><li><strong>警报器渲染按钮</strong>：原来只有一个切换按钮，节枝 API 不可用时显示成灰色的「Baldih（未装节枝）」，看起来像两个按钮都没了。现在「节枝」「Baldih」两个按钮始终并排显示，当前生效的带绿框；没有节枝 5.8+ API 时只把「节枝」置灰，Baldih 永远可选。</li><li><strong>报警灯 R/G/B/转速滑条</strong>：自写滑条没有 isMouseDown 闸，进入设置界面后拖动时四根会一起跟着鼠标跑、数值全变成同一个。改用原版 Minecraft GuiSlider 后只有被按住的那根响应，四根完全独立；拖动时值变化立即发包，不必再点「保存」。联动中的灯仍按告警等级锁定。</li></ul><h4>说明</h4><ul><li>版本由 18.8.2 升至 18.8.3。</li><li>附件：RBMK-Monitor-18.8.3.jar（本体）+ RBMK-Monitor-18.8.3-src.zip（源码）。</li><li>安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/；升级时先删掉旧版 jar，避免 DuplicateModsFoundException。</li></ul>"
+        "notesText": "v18.8.4\n修复合成表整体失效，并带入 18.8.3 发布后本地补齐的几项修复。\n 本次修复\n- 全部合成配方：36 个配方 JSON 把 ingredients 写成裸字符串（如 \"minecraft:sugar\"），Forge 1.12 要求对象格式，导致这些配方全部解析失败、合成表基本不可用。已统一改为 {\"item\": \"...\"}（163 处），并加哨兵测试防回退。\n- 方块紫黑格子且无法交互：25 个 blockstate 的 176 处模型引用写成 jiezhirbmkmod:block/xxx，Forge 补成双重 models/block/block/xxx.json，模型加载失败。已改为 Forge 标准写法，并附兜底副本。\n- 警报器渲染按钮：拆成「节枝 / Baldih」两个独立按钮，当前生效的带绿框；节枝 API 不可用时只置灰节枝按钮。\n- 报警灯 R/G/B/转速滑条：改用原版 Minecraft GuiSlider，四根完全独立；拖动即时生效。\n- 签发器名称：补齐缺失的 tile.rbmkissuer.name 翻译键，物品栏不再显示原始键。\n 说明\n- 版本由 18.8.3 升至 18.8.4。\n- 附件：RBMK-Monitor-18.8.4.jar（本体）+ RBMK-Monitor-18.8.4-src.zip（源码）。\n- 安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里的旧版 jar，避免 DuplicateModsFoundException。",
+        "notesHtml": "<h4>v18.8.4</h4><p>修复合成表整体失效，并带入 18.8.3 发布后本地补齐的几项修复。</p><h4>本次修复</h4><ul><li><strong>全部合成配方</strong>：36 个配方 JSON 把 ingredients 写成裸字符串（如 &quot;minecraft:sugar&quot;），Forge 1.12 要求对象格式，导致这些配方全部解析失败、合成表基本不可用。已统一改为 {&quot;item&quot;: &quot;...&quot;}（163 处），并加哨兵测试防回退。</li><li><strong>方块紫黑格子且无法交互</strong>：25 个 blockstate 的 176 处模型引用写成 jiezhirbmkmod:block/xxx，Forge 补成双重 models/block/block/xxx.json，模型加载失败。已改为 Forge 标准写法，并附兜底副本。</li><li><strong>警报器渲染按钮</strong>：拆成「节枝 / Baldih」两个独立按钮，当前生效的带绿框；节枝 API 不可用时只置灰节枝按钮。</li><li><strong>报警灯 R/G/B/转速滑条</strong>：改用原版 Minecraft GuiSlider，四根完全独立；拖动即时生效。</li><li><strong>签发器名称</strong>：补齐缺失的 tile.rbmk_issuer.name 翻译键，物品栏不再显示原始键。</li></ul><h4>说明</h4><ul><li>版本由 18.8.3 升至 18.8.4。</li><li>附件：RBMK-Monitor-18.8.4.jar（本体）+ RBMK-Monitor-18.8.4-src.zip（源码）。</li><li>安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里的旧版 jar，避免 DuplicateModsFoundException。</li></ul>"
       },
       "downloads": null,
       "error": null,
@@ -1044,12 +1044,12 @@
               "name": "hbmzz-4.0.0.jar",
               "kind": "mod",
               "size": 23998195,
-              "downloads": 7,
+              "downloads": 8,
               "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v4.0.0/hbmzz-4.0.0.jar",
               "mirror": null
             }
           ],
-          "downloads": 7,
+          "downloads": 8,
           "notesText": "HBMZZ 4.0.0 — 五块拼一台堆，和一面会呼吸的全息屏\n HBMZZ 4.0.0 正式发布，面向 Minecraft 1.12.2 / Forge 14.23.5.2847。\n 这一版把 DFC 监控屏从零重写为「神盾」（Aegis）遥测终端：一面有深空网格、扫描光带、温度辉光和危险脉冲的全息屏，\n 三页信息、全中文右键配置菜单。反应堆本体也重做为五个方块拼一台堆。\n 首次在真实工具链上完成全量编译验证（JDK 8 + Gradle 4.10.3）。\n| 内容 | 说明 |\n|---|---|\n| 神盾 Aegis 遥测终端 | DFC 监控屏从零重写，17 个新类，不复用旧屏一行代码，界面与配色全新设计 |\n| 全息视觉 | 深空渐变 + 漂移网格 + CRT 扫描光带，温度大字辉光、填充面积曲线、开机旋转动画 |\n| 三页信息 | 概览（温度/稳定/能量/趋势）、组件（部件/燃料罐）、诊断（催化剂/功率/信号） |\n| 全中文右键菜单 | 绑定核心、解绑、翻页、电源开关，带操作回执、快捷键和温度可视化条 |\n| 多区块反应堆 | 五个方块拼一台 DFC 堆，配套监控屏 |\n| 3D 发光边框 | 屏幕外圈按状态变色：常态青、高温琥珀、坍缩/篡改红 |\n---\n 一、神盾遥测终端（从零重写）\n旧的 dfcmonitor 一行代码都没留。整个 com.hbmzz.aegis 包是重新设计的：独立的遥测数据结构、反射探针、配置和渲染管线。\n- 一面会动的屏：深空渐变背景上叠着缓慢漂移的网格和一条上下扫过的光带；标题「神盾」带辉光，右上角状态灯随连接/加载/篡改呼吸。\n- 三页内容：\n  - 概览页——堆芯温度大字带径向光晕（按熔点比例由青转红）、稳定度、能量、温度趋势面积图；\n  - 组件页——各部件计数块 + 冷却剂/慢化剂罐进度条；\n  - 诊断页——催化剂磨损、功率计、信号完整性、预测信息。\n- 危险状态很显眼：坍缩、爆炸倒计时或链路被篡改时，整框红色脉冲、四角角标转红，底部弹出「堆芯坍缩 / 立即撤离」横幅。\n- 数据安全：采样在服务端做，无人观看时不跑反射；网络消息独立编号，客户端走反射桥，专用服务端不会因加载客户端类而崩。\n 二、全中文右键配置菜单\n普通右键打开配置界面，潜行右键快速翻页。\n- 一屏显示连接状态、绑定坐标 / 自动扫描、堆芯温度（分段渐变 + 熔点刻度）、稳定度、能量、当前页面、电源开关。\n- 五个按钮：绑定最近核心 / 解除绑定 / 切换页面 / 电源开关 / 完成，点完底部给一条中文回执。\n- 快捷键：14 对应四个动作，Q / E 翻页，P 电源，Esc 关闭。\n- 打开瞬间主动拉一帧权威状态，停留期间定时补拉，不会停在「等待数据」。\n 三、怎么连到你的 DFC 反应堆\n1. 把神盾终端放在核心附近——默认会在 16 ",
           "notesHtml": "<h4>HBMZZ 4.0.0 — 五块拼一台堆，和一面会呼吸的全息屏</h4><p>&gt; HBMZZ 4.0.0 正式发布，面向 Minecraft 1.12.2 / Forge 14.23.5.2847。</p><p>&gt; 这一版把 DFC 监控屏<strong>从零重写</strong>为「神盾」（Aegis）遥测终端：一面有深空网格、扫描光带、温度辉光和危险脉冲的全息屏，</p><p>&gt; 三页信息、全中文右键配置菜单。反应堆本体也重做为<strong>五个方块拼一台堆</strong>。</p><p>&gt; 首次在真实工具链上完成全量编译验证（JDK 8 + Gradle 4.10.3）。</p><p>| 内容 | 说明 |</p><p>|---|---|</p><p>| 神盾 Aegis 遥测终端 | DFC 监控屏从零重写，17 个新类，不复用旧屏一行代码，界面与配色全新设计 |</p><p>| 全息视觉 | 深空渐变 + 漂移网格 + CRT 扫描光带，温度大字辉光、填充面积曲线、开机旋转动画 |</p><p>| 三页信息 | 概览（温度/稳定/能量/趋势）、组件（部件/燃料罐）、诊断（催化剂/功率/信号） |</p><p>| 全中文右键菜单 | 绑定核心、解绑、翻页、电源开关，带操作回执、快捷键和温度可视化条 |</p><p>| 多区块反应堆 | 五个方块拼一台 DFC 堆，配套监控屏 |</p><p>| 3D 发光边框 | 屏幕外圈按状态变色：常态青、高温琥珀、坍缩/篡改红 |</p><p>---</p><h4>一、神盾遥测终端（从零重写）</h4><p>旧的 <code>dfc_monitor</code> 一行代码都没留。整个 <code>com.hbmzz.aegis</code> 包是重新设计的：独立的遥测数据结构、反射探针、配置和渲染管线。</p><ul><li><strong>一面会动的屏</strong>：深空渐变背景上叠着缓慢漂移的网格和一条上下扫过的光带；标题「神盾」带辉光，右上角状态灯随连接/加载/篡改呼吸。</li><li><strong>三页内容</strong>：</li><li>概览页——堆芯温度大字带径向光晕（按熔点比例由青转红）、稳定度、能量、温度趋势面积图；</li><li>组件页——各部件计数块 + 冷却剂/慢化剂罐进度条；</li><li>诊断页——催化剂磨损、功率计、信号完整性、预测信息。</li><li><strong>危险状态很显眼</strong>：坍缩、爆炸倒计时或链路被篡改时，整框红色脉冲、四角角标转红，底部弹出「堆芯坍缩 / 立即撤离」横幅。</li><li><strong>数据安全</strong>：采样在服务端做，无人观看时不跑反射；网络消息独立编号，客户端走反射桥，专用服务端不会因加载客户端类而崩。</li></ul><h4>二、全中文右键配置菜单</h4><p>普通右键打开配置界面，潜行右键快速翻页。</p><ul><li>一屏显示连接状态、绑定坐标 / 自动扫描、堆芯温度（分段渐变 + 熔点刻度）、稳定度、能量、当前页面、电源开关。</li><li>五个按钮：绑定最近核心 / 解除绑定 / 切换页面 / 电源开关 / 完成，点完底部给一条中文回执。</li><li>快捷键：<code>1~4</code> 对应四个动作，<code>Q</code> / <code>E</code> 翻页，<code>P</code> 电源，<code>Esc</code> 关闭。</li><li>打开瞬间主动拉一帧权威状态，停留期间定时补拉，不会停在「等待数据」。</li></ul><h4>三、怎么连到你的 DFC 反应堆</h4><p>1. 把神盾终端放在核心附近——默认会在 16 格内自动扫描并绑定 <code>TileEntityCore</code>。</p><p>2. 没自动连上就右键终端 →「绑定最近核心」手动指定；连错了用「解除绑定」重来。</p><p>3. 温度按摄氏度显示，熔点是判断高低的基准（默认 2250°C），比例越高字越红、光晕越强。</p><p>4. 读数来自核心的 DFC 接口；核心刚放下还没点火时温度可能显示为 0，属正常，装料运行后即有读数。</p><h4>四、安装</h4><p>| 步骤 | 操作 |</p><p>|---|---|</p><p>| 1 | 删掉 <code>mods/</code> 里的旧 hbmzz jar，放进 <code>hbmzz-4.0.0.jar</code> |</p><p>| 2 | 依赖 Forge 14.23.5.2847；DFC 监控需 NTM:CE（<code>[HBM的核科技社区版]</code>）≥ 2.5.0.5 + Cursed Addon |</p><p>| 3 | 独立配置在 <code>config/hbmzz-aegis.cfg</code>（扫描半径、轮询间隔、视图距离等） |</p><p>| 4 | 换 jar 后重启即可，本版改动不涉及存档格式和网络协议，无需清档 |</p><h4>五、验证</h4><p>| 项 | 结果 |</p><p>|---|---|</p><p>| <code>gradle build</code>（JDK 8u512 / Gradle 4.10.3） | BUILD SUCCESSFUL |</p><p>| 离屏渲染六张预览逐张目视核对 | 总览 / 组件 / 诊断 / 待机 / 无信号 / 报警，中文与全部特效正常、无元素越界 |</p><p>| 序列化往返测试 | 温度 / 熔点 / 标签 / 状态等字段编解码一致，剩余字节 0 |</p><p>| 反射读取（反编译真实核心核对） | NTM:CE 2.5.0.5 + Cursed Addon 注入的 <code>getDFC*</code> 方法与字段协议已逐项对齐 |</p><p>| regcheck | PASS |</p><p>| jar 部署 | 已装入游戏 <code>mods</code>，MD5 与构建产物一致 |</p><h4>六、本轮修掉的问题</h4><ul><li><strong>永久黑屏</strong>：纹理上传时间戳用了 <code>Long.MIN_VALUE</code>，<code>now - Long.MIN_VALUE</code> 溢出成负数，节流判断恒为「太快」，纹理一帧都没上传过。改为初始 0 + 首帧标记。</li><li><strong>画面每 4 秒才动一次</strong>：离屏画布每帧重绘但 GL 上传被 4 秒节流卡住，动画只有 1/4 帧。改为 16ms 上传上限。</li><li><strong>自动扫描时篡改状态不显示</strong>：查询键传成「手动绑定坐标」，自动扫描时为 null。改为按实际读到的核心坐标取键。</li><li><strong>换存档泄漏 GL 纹理</strong>：世界卸载时补上 Aegis 渲染器缓存清理。</li><li><strong>报警横幅 / 流体罐被页码栏盖住</strong>：调整布局后完整可见；「稳定」的方块符号改用「≈ 稳定」。</li><li><strong>温度读取兜底</strong>：核心温度字段尚未填充时回退到原版 <code>heat</code>，坍缩/倒计时补上 <code>meltdownTick</code>/<code>field</code> 兜底。</li></ul><h4>七、已知问题</h4><p>| 问题 | 说明 |</p><p>|---|---|</p><p>| 核心未点火时温度显示为 0 | 温度低于阈值时核心尚未产生有效读数，装料运行后正常 |</p><p>| 报警横幅轻微盖住「稳定度」标签下半截 | 紧急状态下半透明红底仍可透出下方内容，不影响可读性 |</p><p>| 编译告警为历史遗留 | 老 mapping / ForgeGradle 告警，不影响构建与运行 |</p><h4>八、反馈</h4><p>| 问题类型 | 需要提供 |</p><p>|---|---|</p><p>| 崩溃 / 起不来 | <code>crash-reports/</code> 最新文件 + <code>logs/latest.log</code> |</p><p>| 温度显示不对 / 连不上核心 | 核心类型与版本 + 一张监控屏截图 + <code>logs/latest.log</code> 里 <code>Aegis sample</code> 那几行 |</p><p>| 画面花屏 / 特效异常 | 显卡与驱动 + 一张截图 |</p><p>---</p><p>本版更新由 @wzh3203 完成</p>"
         },
@@ -1871,16 +1871,16 @@
             "name": "hbmzz-4.0.0.jar",
             "kind": "mod",
             "size": 23998195,
-            "downloads": 7,
+            "downloads": 8,
             "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v4.0.0/hbmzz-4.0.0.jar",
             "mirror": null
           }
         ],
-        "downloads": 7,
+        "downloads": 8,
         "notesText": "HBMZZ 4.0.0 — 五块拼一台堆，和一面会呼吸的全息屏\n HBMZZ 4.0.0 正式发布，面向 Minecraft 1.12.2 / Forge 14.23.5.2847。\n 这一版把 DFC 监控屏从零重写为「神盾」（Aegis）遥测终端：一面有深空网格、扫描光带、温度辉光和危险脉冲的全息屏，\n 三页信息、全中文右键配置菜单。反应堆本体也重做为五个方块拼一台堆。\n 首次在真实工具链上完成全量编译验证（JDK 8 + Gradle 4.10.3）。\n| 内容 | 说明 |\n|---|---|\n| 神盾 Aegis 遥测终端 | DFC 监控屏从零重写，17 个新类，不复用旧屏一行代码，界面与配色全新设计 |\n| 全息视觉 | 深空渐变 + 漂移网格 + CRT 扫描光带，温度大字辉光、填充面积曲线、开机旋转动画 |\n| 三页信息 | 概览（温度/稳定/能量/趋势）、组件（部件/燃料罐）、诊断（催化剂/功率/信号） |\n| 全中文右键菜单 | 绑定核心、解绑、翻页、电源开关，带操作回执、快捷键和温度可视化条 |\n| 多区块反应堆 | 五个方块拼一台 DFC 堆，配套监控屏 |\n| 3D 发光边框 | 屏幕外圈按状态变色：常态青、高温琥珀、坍缩/篡改红 |\n---\n 一、神盾遥测终端（从零重写）\n旧的 dfcmonitor 一行代码都没留。整个 com.hbmzz.aegis 包是重新设计的：独立的遥测数据结构、反射探针、配置和渲染管线。\n- 一面会动的屏：深空渐变背景上叠着缓慢漂移的网格和一条上下扫过的光带；标题「神盾」带辉光，右上角状态灯随连接/加载/篡改呼吸。\n- 三页内容：\n  - 概览页——堆芯温度大字带径向光晕（按熔点比例由青转红）、稳定度、能量、温度趋势面积图；\n  - 组件页——各部件计数块 + 冷却剂/慢化剂罐进度条；\n  - 诊断页——催化剂磨损、功率计、信号完整性、预测信息。\n- 危险状态很显眼：坍缩、爆炸倒计时或链路被篡改时，整框红色脉冲、四角角标转红，底部弹出「堆芯坍缩 / 立即撤离」横幅。\n- 数据安全：采样在服务端做，无人观看时不跑反射；网络消息独立编号，客户端走反射桥，专用服务端不会因加载客户端类而崩。\n 二、全中文右键配置菜单\n普通右键打开配置界面，潜行右键快速翻页。\n- 一屏显示连接状态、绑定坐标 / 自动扫描、堆芯温度（分段渐变 + 熔点刻度）、稳定度、能量、当前页面、电源开关。\n- 五个按钮：绑定最近核心 / 解除绑定 / 切换页面 / 电源开关 / 完成，点完底部给一条中文回执。\n- 快捷键：14 对应四个动作，Q / E 翻页，P 电源，Esc 关闭。\n- 打开瞬间主动拉一帧权威状态，停留期间定时补拉，不会停在「等待数据」。\n 三、怎么连到你的 DFC 反应堆\n1. 把神盾终端放在核心附近——默认会在 16 ",
         "notesHtml": "<h4>HBMZZ 4.0.0 — 五块拼一台堆，和一面会呼吸的全息屏</h4><p>&gt; HBMZZ 4.0.0 正式发布，面向 Minecraft 1.12.2 / Forge 14.23.5.2847。</p><p>&gt; 这一版把 DFC 监控屏<strong>从零重写</strong>为「神盾」（Aegis）遥测终端：一面有深空网格、扫描光带、温度辉光和危险脉冲的全息屏，</p><p>&gt; 三页信息、全中文右键配置菜单。反应堆本体也重做为<strong>五个方块拼一台堆</strong>。</p><p>&gt; 首次在真实工具链上完成全量编译验证（JDK 8 + Gradle 4.10.3）。</p><p>| 内容 | 说明 |</p><p>|---|---|</p><p>| 神盾 Aegis 遥测终端 | DFC 监控屏从零重写，17 个新类，不复用旧屏一行代码，界面与配色全新设计 |</p><p>| 全息视觉 | 深空渐变 + 漂移网格 + CRT 扫描光带，温度大字辉光、填充面积曲线、开机旋转动画 |</p><p>| 三页信息 | 概览（温度/稳定/能量/趋势）、组件（部件/燃料罐）、诊断（催化剂/功率/信号） |</p><p>| 全中文右键菜单 | 绑定核心、解绑、翻页、电源开关，带操作回执、快捷键和温度可视化条 |</p><p>| 多区块反应堆 | 五个方块拼一台 DFC 堆，配套监控屏 |</p><p>| 3D 发光边框 | 屏幕外圈按状态变色：常态青、高温琥珀、坍缩/篡改红 |</p><p>---</p><h4>一、神盾遥测终端（从零重写）</h4><p>旧的 <code>dfc_monitor</code> 一行代码都没留。整个 <code>com.hbmzz.aegis</code> 包是重新设计的：独立的遥测数据结构、反射探针、配置和渲染管线。</p><ul><li><strong>一面会动的屏</strong>：深空渐变背景上叠着缓慢漂移的网格和一条上下扫过的光带；标题「神盾」带辉光，右上角状态灯随连接/加载/篡改呼吸。</li><li><strong>三页内容</strong>：</li><li>概览页——堆芯温度大字带径向光晕（按熔点比例由青转红）、稳定度、能量、温度趋势面积图；</li><li>组件页——各部件计数块 + 冷却剂/慢化剂罐进度条；</li><li>诊断页——催化剂磨损、功率计、信号完整性、预测信息。</li><li><strong>危险状态很显眼</strong>：坍缩、爆炸倒计时或链路被篡改时，整框红色脉冲、四角角标转红，底部弹出「堆芯坍缩 / 立即撤离」横幅。</li><li><strong>数据安全</strong>：采样在服务端做，无人观看时不跑反射；网络消息独立编号，客户端走反射桥，专用服务端不会因加载客户端类而崩。</li></ul><h4>二、全中文右键配置菜单</h4><p>普通右键打开配置界面，潜行右键快速翻页。</p><ul><li>一屏显示连接状态、绑定坐标 / 自动扫描、堆芯温度（分段渐变 + 熔点刻度）、稳定度、能量、当前页面、电源开关。</li><li>五个按钮：绑定最近核心 / 解除绑定 / 切换页面 / 电源开关 / 完成，点完底部给一条中文回执。</li><li>快捷键：<code>1~4</code> 对应四个动作，<code>Q</code> / <code>E</code> 翻页，<code>P</code> 电源，<code>Esc</code> 关闭。</li><li>打开瞬间主动拉一帧权威状态，停留期间定时补拉，不会停在「等待数据」。</li></ul><h4>三、怎么连到你的 DFC 反应堆</h4><p>1. 把神盾终端放在核心附近——默认会在 16 格内自动扫描并绑定 <code>TileEntityCore</code>。</p><p>2. 没自动连上就右键终端 →「绑定最近核心」手动指定；连错了用「解除绑定」重来。</p><p>3. 温度按摄氏度显示，熔点是判断高低的基准（默认 2250°C），比例越高字越红、光晕越强。</p><p>4. 读数来自核心的 DFC 接口；核心刚放下还没点火时温度可能显示为 0，属正常，装料运行后即有读数。</p><h4>四、安装</h4><p>| 步骤 | 操作 |</p><p>|---|---|</p><p>| 1 | 删掉 <code>mods/</code> 里的旧 hbmzz jar，放进 <code>hbmzz-4.0.0.jar</code> |</p><p>| 2 | 依赖 Forge 14.23.5.2847；DFC 监控需 NTM:CE（<code>[HBM的核科技社区版]</code>）≥ 2.5.0.5 + Cursed Addon |</p><p>| 3 | 独立配置在 <code>config/hbmzz-aegis.cfg</code>（扫描半径、轮询间隔、视图距离等） |</p><p>| 4 | 换 jar 后重启即可，本版改动不涉及存档格式和网络协议，无需清档 |</p><h4>五、验证</h4><p>| 项 | 结果 |</p><p>|---|---|</p><p>| <code>gradle build</code>（JDK 8u512 / Gradle 4.10.3） | BUILD SUCCESSFUL |</p><p>| 离屏渲染六张预览逐张目视核对 | 总览 / 组件 / 诊断 / 待机 / 无信号 / 报警，中文与全部特效正常、无元素越界 |</p><p>| 序列化往返测试 | 温度 / 熔点 / 标签 / 状态等字段编解码一致，剩余字节 0 |</p><p>| 反射读取（反编译真实核心核对） | NTM:CE 2.5.0.5 + Cursed Addon 注入的 <code>getDFC*</code> 方法与字段协议已逐项对齐 |</p><p>| regcheck | PASS |</p><p>| jar 部署 | 已装入游戏 <code>mods</code>，MD5 与构建产物一致 |</p><h4>六、本轮修掉的问题</h4><ul><li><strong>永久黑屏</strong>：纹理上传时间戳用了 <code>Long.MIN_VALUE</code>，<code>now - Long.MIN_VALUE</code> 溢出成负数，节流判断恒为「太快」，纹理一帧都没上传过。改为初始 0 + 首帧标记。</li><li><strong>画面每 4 秒才动一次</strong>：离屏画布每帧重绘但 GL 上传被 4 秒节流卡住，动画只有 1/4 帧。改为 16ms 上传上限。</li><li><strong>自动扫描时篡改状态不显示</strong>：查询键传成「手动绑定坐标」，自动扫描时为 null。改为按实际读到的核心坐标取键。</li><li><strong>换存档泄漏 GL 纹理</strong>：世界卸载时补上 Aegis 渲染器缓存清理。</li><li><strong>报警横幅 / 流体罐被页码栏盖住</strong>：调整布局后完整可见；「稳定」的方块符号改用「≈ 稳定」。</li><li><strong>温度读取兜底</strong>：核心温度字段尚未填充时回退到原版 <code>heat</code>，坍缩/倒计时补上 <code>meltdownTick</code>/<code>field</code> 兜底。</li></ul><h4>七、已知问题</h4><p>| 问题 | 说明 |</p><p>|---|---|</p><p>| 核心未点火时温度显示为 0 | 温度低于阈值时核心尚未产生有效读数，装料运行后正常 |</p><p>| 报警横幅轻微盖住「稳定度」标签下半截 | 紧急状态下半透明红底仍可透出下方内容，不影响可读性 |</p><p>| 编译告警为历史遗留 | 老 mapping / ForgeGradle 告警，不影响构建与运行 |</p><h4>八、反馈</h4><p>| 问题类型 | 需要提供 |</p><p>|---|---|</p><p>| 崩溃 / 起不来 | <code>crash-reports/</code> 最新文件 + <code>logs/latest.log</code> |</p><p>| 温度显示不对 / 连不上核心 | 核心类型与版本 + 一张监控屏截图 + <code>logs/latest.log</code> 里 <code>Aegis sample</code> 那几行 |</p><p>| 画面花屏 / 特效异常 | 显卡与驱动 + 一张截图 |</p><p>---</p><p>本版更新由 @wzh3203 完成</p>"
       },
-      "downloads": 282,
+      "downloads": 283,
       "error": null,
       "licenseSource": "repo"
     }
