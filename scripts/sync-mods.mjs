@@ -26,6 +26,8 @@ import {
   detectMajor,
   detectUnstable,
   detectKind,
+  stripV,
+  compareVersion,
 } from "./release-labels.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -53,10 +55,6 @@ function warn(msg) {
 }
 
 /* ------------------------------------------------------------------ utils */
-
-function stripV(tag) {
-  return String(tag || "").replace(/^v/i, "").trim();
-}
 
 /* detectChannel 等标签判定统一放在 scripts/release-labels.mjs */
 
@@ -149,6 +147,34 @@ async function fetchGithub(repo) {
   const headers = GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {};
   const url = `${API.github}/repos/${repo}/releases?per_page=${LIMIT}`;
   return fetchJson(url, headers);
+}
+
+/** 仓库里最新的 tag（不一定有对应的 Release）。
+ *  有的作者会先打 tag、过几天才发 Release，中间这段时间 Releases 接口里查不到，
+ *  站点就会一直显示上一版 —— 所以单独看一眼 tag，好在页面上说清楚。 */
+async function fetchNewestTag(platform, repo) {
+  try {
+    if (platform === "gitee") {
+      const q = new URLSearchParams({ per_page: "30" });
+      if (GITEE_TOKEN) q.set("access_token", GITEE_TOKEN);
+      const list = await fetchJson(`${API.gitee}/repos/${repo}/tags?${q.toString()}`);
+      if (!Array.isArray(list) || !list.length) return null;
+      return list
+        .map((t) => t.name)
+        .filter(Boolean)
+        .sort((a, b) => compareVersion(b, a))[0] || null;
+    }
+    const headers = GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {};
+    const list = await fetchJson(`${API.github}/repos/${repo}/tags?per_page=30`, headers);
+    if (!Array.isArray(list) || !list.length) return null;
+    return list
+      .map((t) => t.name)
+      .filter(Boolean)
+      .sort((a, b) => compareVersion(b, a))[0] || null;
+  } catch (err) {
+    warn(`tag 列表读取失败（不影响版本列表）：${err.message || err}`);
+    return null;
+  }
 }
 
 /** Gitee 的 releases 接口默认按「最老 → 最新」升序返回（GitHub 恰好相反），
@@ -360,6 +386,8 @@ async function main() {
       releases: [],
       latest: null,
       downloads: null,
+      /* 仓库里已经有 tag、但还没发布 Release 时填这里 */
+      pendingTag: null,
       error: null,
     };
 
@@ -377,6 +405,20 @@ async function main() {
       /* 兜底分页可能拿回全部版本，这里按时间倒序只留 LIMIT 个最新的 */
       entry.releases = entry.releases.slice(0, LIMIT);
       entry.latest = pickLatest(entry.releases);
+
+      /* tag 比最新的 Release 还新 = 作者打了 tag 但还没点 Publish，
+         这时候 Releases 接口里根本没有那一版，页面上给条说明比默默停在旧版好。 */
+      const newestTag = await fetchNewestTag(entry.platform, entry.repo);
+      if (newestTag && entry.latest && compareVersion(newestTag, entry.latest.tag) > 0) {
+        entry.pendingTag = {
+          tag: newestTag,
+          url:
+            entry.platform === "gitee"
+              ? `https://gitee.com/${entry.repo}/tags`
+              : `https://github.com/${entry.repo}/releases/tag/${encodeURIComponent(newestTag)}`,
+        };
+        log(`  ${entry.name}: 仓库已有 ${newestTag} tag，但还没有对应的 Release`);
+      }
 
       /* 开源许可：**以仓库为准**，data/mods.json 里写的只当离线兜底。
          上游会换协议（比如 RBMK 从 GPL-3.0 换成 MPL-2.0），手写值必然过期。

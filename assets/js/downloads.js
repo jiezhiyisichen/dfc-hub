@@ -20,6 +20,7 @@
   var tabsEl = document.getElementById("modTabs");
   var boardEl = document.getElementById("versionBoard");
   var infoEl = document.getElementById("modInfo");
+  var pendingEl = document.getElementById("modPending");
 
   if (!listEl) return;
 
@@ -403,6 +404,25 @@
       var total = modelDownloads(model);
       totalEl.textContent =
         total == null ? "平台未统计下载次数" : "累计下载 " + fmtNum(total) + " 次";
+    }
+
+    /* 上游只打了 tag、还没发布 Release —— 版本列表里不会出现这一版，
+       与其让人以为站点没同步，不如直接说明 + 给个去仓库的入口。 */
+    if (pendingEl) {
+      var pt = model.params && model.params.pendingTag;
+      if (pt && pt.tag) {
+        pendingEl.hidden = false;
+        pendingEl.innerHTML =
+          '<span class="mp-tag">上游已打 ' +
+          esc(pt.tag) +
+          " tag</span><span>作者还没发布 Release，所以这里还拿不到这一版的 jar —— " +
+          '<a href="' +
+          esc(pt.url) +
+          '" target="_blank" rel="noopener noreferrer">去仓库看看</a></span>';
+      } else {
+        pendingEl.hidden = true;
+        pendingEl.innerHTML = "";
+      }
     }
   }
 

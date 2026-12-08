@@ -1856,6 +1856,42 @@ ul {
   animation: pulse 2.6s infinite;
 }
 
+/* 上游打了 tag 但没发 Release：单独一条提示，别让人以为站点没同步 */
+.mod-pending {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(224, 163, 85, 0.45);
+  background: rgba(224, 163, 85, 0.07);
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.mod-pending[hidden] {
+  display: none;
+}
+
+.mod-pending .mp-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(224, 163, 85, 0.5);
+  color: var(--amber);
+  font-family: var(--mono);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.mod-pending a {
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .release-list {
   display: grid;
   gap: 14px;
@@ -3091,6 +3127,17 @@ ul {
 .cat-ver .badge {
   font-size: 10.5px;
   padding: 1px 7px;
+}
+
+/* 上游打了 tag 但还没发 Release：首页收录行里标一下，别让人以为站点没同步 */
+.cat-ver .cat-pending {
+  font-style: normal;
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px dashed rgba(224, 163, 85, 0.5);
+  color: var(--amber);
+  cursor: help;
 }
 
 .cat-dl {

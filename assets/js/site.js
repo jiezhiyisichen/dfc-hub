@@ -358,6 +358,11 @@
       '<span class="cat-ver"><b class="mono">' +
       esc(o.version) +
       "</b>" +
+      (o.pending
+        ? '<em class="cat-pending" title="上游已经打了 tag，但作者还没发布 Release">待发布 ' +
+          esc(o.pending) +
+          "</em>"
+        : "") +
       miniBadges(o.release) +
       "</span>" +
       '<span class="cat-dl">' +
@@ -403,6 +408,7 @@
             release: m.latest,
             downloads: sumDownloads(m.releases),
             error: !!m.error,
+            pending: m.pendingTag && m.pendingTag.tag ? m.pendingTag.tag : "",
           })
         );
       });

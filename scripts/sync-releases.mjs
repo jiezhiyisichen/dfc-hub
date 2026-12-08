@@ -36,6 +36,8 @@ import {
   detectHotfix,
   detectMajor,
   detectUnstable,
+  stripV,
+  compareVersion,
 } from "./release-labels.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -91,10 +93,6 @@ async function fetchAllReleases(repo) {
     if (batch.length < 100) break;
   }
   return out;
-}
-
-function stripV(tag) {
-  return String(tag || "").replace(/^v/i, "").trim();
 }
 
 /** 通道中文名，日志用 */
@@ -230,29 +228,6 @@ function detectKind(name) {
  * 所以先把「数字核心」和「预发布标签」拆开：核心逐段按数字比，核心相同再比有没有标签
  * （有标签的更低，这是 semver 的规矩：3.9.1 > 3.9.1-beta）。
  */
-function compareVersion(a, b) {
-  const va = splitVersion(a.tag);
-  const vb = splitVersion(b.tag);
-  for (let i = 0; i < Math.max(va.core.length, vb.core.length); i++) {
-    const x = va.core[i] === undefined ? 0 : va.core[i];
-    const y = vb.core[i] === undefined ? 0 : vb.core[i];
-    if (x !== y) return x - y;
-  }
-  if (va.pre === vb.pre) return 0;
-  if (!va.pre) return 1;
-  if (!vb.pre) return -1;
-  return va.pre > vb.pre ? 1 : -1;
-}
-
-/** "v3.9.1-beta.2" -> { core: [3,9,1], pre: "beta.2" } */
-function splitVersion(tag) {
-  const raw = stripV(tag);
-  const dash = raw.indexOf("-");
-  const coreStr = dash >= 0 ? raw.slice(0, dash) : raw;
-  const pre = dash >= 0 ? raw.slice(dash + 1).toLowerCase() : "";
-  const core = coreStr.split(".").map((x) => (/^\d+$/.test(x) ? Number(x) : 0));
-  return { core, pre };
-}
 
 /* --------------------------------------------------- markdown → html (lite)
  * 只支持 Release 说明里实际会出现的语法：标题、列表、粗体、行内代码、

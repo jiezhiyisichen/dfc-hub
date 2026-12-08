@@ -141,3 +141,39 @@ export function detectKind(name, url) {
   }
   return "other";
 }
+
+/* ------------------------------------------------------------------ 版本号 */
+
+export function stripV(tag) {
+  return String(tag || "").replace(/^v/i, "").trim();
+}
+
+/** "v3.9.1-beta.2" -> { core: [3,9,1], pre: "beta.2" } */
+export function splitVersion(tag) {
+  const raw = stripV(tag);
+  const dash = raw.indexOf("-");
+  const coreStr = dash >= 0 ? raw.slice(0, dash) : raw;
+  const pre = dash >= 0 ? raw.slice(dash + 1).toLowerCase() : "";
+  const core = coreStr.split(".").map((x) => (/^\d+$/.test(x) ? Number(x) : 0));
+  return { core, pre };
+}
+
+/**
+ * 版本比较（数字核心逐段比，核心相同再比预发布后缀，semver 的规矩）。
+ * 传 { tag } 或直接传字符串都行。
+ */
+export function compareVersion(a, b) {
+  const ta = typeof a === "string" ? a : a && a.tag;
+  const tb = typeof b === "string" ? b : b && b.tag;
+  const va = splitVersion(ta);
+  const vb = splitVersion(tb);
+  for (let i = 0; i < Math.max(va.core.length, vb.core.length); i++) {
+    const x = va.core[i] === undefined ? 0 : va.core[i];
+    const y = vb.core[i] === undefined ? 0 : vb.core[i];
+    if (x !== y) return x - y;
+  }
+  if (va.pre === vb.pre) return 0;
+  if (!va.pre) return 1;
+  if (!vb.pre) return -1;
+  return va.pre > vb.pre ? 1 : -1;
+}

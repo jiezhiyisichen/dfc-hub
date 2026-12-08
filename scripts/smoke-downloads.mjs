@@ -19,7 +19,7 @@ import { readFileSync } from "node:fs";
 import { existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { detectHotfix } from "./release-labels.mjs";
+import { detectHotfix, compareVersion } from "./release-labels.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -79,6 +79,7 @@ function buildEnv(search) {
 
 const DATA_JS = readFileSync(resolve(ROOT, "assets/data/releases.js"), "utf8");
 const LOCAL_JS = readFileSync(resolve(ROOT, "data/releases.js"), "utf8");
+const MODS_JS = readFileSync(resolve(ROOT, "assets/data/mods.js"), "utf8");
 const PAGE_JS = readFileSync(resolve(ROOT, "assets/js/downloads.js"), "utf8");
 
 function boot(win, document) {
@@ -276,6 +277,22 @@ section("附属 mod 的性质字段");
   });
   check("每个 mod 的最新版本都是发布时间最晚的那一版", latestOk);
 
+  /* 「有 tag 没 Release」的提示只该在 tag 比最新 Release 更新时出现 */
+  const pendingBad = (MODS.mods || []).filter((m) => {
+    if (!m.pendingTag || !m.pendingTag.tag) return false;
+    if (!m.latest || !m.latest.tag) return true;
+    return compareVersion(m.pendingTag.tag, m.latest.tag) <= 0;
+  });
+  check(
+    "pendingTag 一定比最新 Release 新",
+    pendingBad.length === 0,
+    pendingBad.map((m) => m.id + ":" + m.pendingTag.tag + " vs " + m.latest.tag).join(",")
+  );
+  check(
+    "pendingTag 带仓库链接",
+    (MODS.mods || []).every((m) => !m.pendingTag || /^https:\/\//.test(m.pendingTag.url || ""))
+  );
+
   /* 回归守卫：Gitee 的 releases 接口默认「最老 → 最新」，
      不带 direction=desc 就又只拿到最早的 N 个版本（RBMK 曾因此卡在 15.3）。 */
   const syncSrc = readFileSync(resolve(ROOT, "scripts/sync-mods.mjs"), "utf8");
@@ -308,6 +325,50 @@ section("实时校对的接线");
     check("生成文件里没有残留 export", !/^export\s/m.test(gen));
   } else {
     console.log("  SKIP  还没构建，跳过生成副本检查");
+  }
+}
+
+/* 上游只打 tag、没发 Release 时，页面上要明说，而不是让人觉得站点没同步 */
+section("「有 tag 没 Release」的提示");
+{
+  const { win, document, els } = buildEnv("?mod=hbmzz");
+  new Function("window", DATA_JS + ";" + LOCAL_JS + ";" + MODS_JS)(win);
+  new Function("window", "document", "URLSearchParams", "setTimeout", "clearTimeout", PAGE_JS)(
+    win,
+    document,
+    URLSearchParams,
+    setTimeout,
+    clearTimeout
+  );
+
+  const mod = ((win.__DFC_MODS__ && win.__DFC_MODS__.mods) || []).find((m) => m.id === "hbmzz");
+  const pend = els.get("modPending");
+  const html = (pend && pend.innerHTML) || "";
+
+  if (mod && mod.pendingTag && mod.pendingTag.tag) {
+    check("有 pendingTag 时提示条可见", pend.hidden === false);
+    check("提示文案点名 tag", html.indexOf("上游已打") !== -1 && html.indexOf(mod.pendingTag.tag) !== -1);
+    check("提示里有仓库链接", html.indexOf(mod.pendingTag.url) !== -1);
+  } else {
+    console.log("  SKIP  当前数据里没有 pendingTag");
+  }
+
+  /* 没有 pendingTag 的 mod 不应该冒出提示条 */
+  const other = buildEnv("?mod=rbmk-monitor");
+  new Function("window", DATA_JS + ";" + LOCAL_JS + ";" + MODS_JS)(other.win);
+  new Function("window", "document", "URLSearchParams", "setTimeout", "clearTimeout", PAGE_JS)(
+    other.win,
+    other.document,
+    URLSearchParams,
+    setTimeout,
+    clearTimeout
+  );
+  const pend2 = other.els.get("modPending");
+  const mod2 = ((other.win.__DFC_MODS__ && other.win.__DFC_MODS__.mods) || []).find(
+    (m) => m.id === "rbmk-monitor"
+  );
+  if (!mod2 || !mod2.pendingTag) {
+    check("没有 pendingTag 时提示条隐藏", !pend2 || pend2.hidden !== false);
   }
 }
 
