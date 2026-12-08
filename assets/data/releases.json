@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T05:00:32.158Z",
+  "generatedAt": "2026-12-08T05:08:27.270Z",
   "source": {
     "tool": "jiezhiyisichen/DFC-Map-Creation-Tool",
     "api": "https://api.github.com",
@@ -8,14 +8,14 @@
       "api": "https://gitee.com/api/v5",
       "enabled": true,
       "ok": true,
-      "mergedAssets": 21,
+      "mergedAssets": 22,
       "extraReleases": 0,
       "primary": false
     }
   },
   "counts": {
-    "all": 23,
-    "release": 12,
+    "all": 24,
+    "release": 13,
     "beta": 11,
     "preview": 0,
     "hotfix": 4,
@@ -24,42 +24,42 @@
   },
   "latest": {
     "release": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.7",
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.8",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.8.7",
-      "version": "5.8.7",
+      "tag": "v5.8.8",
+      "version": "5.8.8",
       "channel": "release",
       "hotfix": false,
       "major": false,
       "unstable": false,
-      "name": "JiezhiMod v5.8.7 — 联动警示灯不再「亮了却不转」",
-      "publishedAt": "2026-12-06T14:12:31Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
+      "name": "JiezhiMod v5.8.8 — 自定义温度阈值全屏生效",
+      "publishedAt": "2026-12-08T05:07:50Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.8",
       "prerelease": false,
       "draft": false,
       "assets": [
         {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.8.jar",
           "kind": "tool",
-          "size": 493688,
-          "downloads": 6,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
-          "updatedAt": "2026-12-06T14:12:35Z",
+          "size": 493612,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.8/jiezhi-1.12.2-dfcmaptools-5.8.8.jar",
+          "updatedAt": "2026-12-08T05:07:52Z",
           "mirrors": [
             {
               "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar"
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.8/jiezhi-1.12.2-dfcmaptools-5.8.8.jar"
             }
           ]
         }
       ],
-      "notes": "## 修复\n\n**「与显示器联动的警示灯亮了，却一点都不转」**\n\n显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：\n`[Alarm] ... level=1 on=true rpm=0` —— 灯是亮的，转速是 0。\n\n两层原因：\n\n1. **NBT 缺键被读成 0**：`AlarmConfig.readFromNBT` 用 `getInteger(\"ARpm\")` 读转速，\n   键不存在时返回 `0`，于是「从来没存过转速」的灯读出来就是 0 rpm。\n   （颜色同理：缺 `AColor` 会读成纯黑 —— 灯亮着但看不见光。）\n2. **历史遗留的 0**：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 `rpmFor(OK) = 0`。\n   于是**每盏被联动过的灯存档里都躺着一个 0**；v5.8.6 改成「联动不动转速」之后，\n   这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。\n\n## 修法\n\n- `readFromNBT` 全部改成 `hasKey` 兜底：缺转速 → 默认档 30，缺颜色保留现值\n- 新增 `rpmExplicit`（落盘 `ARpmCtrl`），用来区分两种 0：\n  **玩家在开关控制器里故意选的 0（只亮不转）必须尊重**，**旧版本写进去的 0 必须纠正**\n- `applyAlert` 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档\n- **读档自愈**：没有 `ARpmCtrl` 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放\n- 报警日志补上 `on=` / `rpm=` / `(ctrl)`，以后现场一眼分清「没点亮」还是「0 转速」\n\n## 兼容性\n\n老的已放置警示灯**不需要重新绑定、也不需要拆掉重放**：读档时会自动把历史遗留的 0 转速改回默认档。\n\n## 验证\n\n`build` → ProGuard → `seal_inject` → `check_stackmap` OK → `TestMain` = `SEAL OK`\n→ `selftest` **920 项 ALL GREEN**（新增哨兵：`hasKey(\"ARpm\")` / `rpmExplicit` / 点亮时的 0 转速兜底）\n→ `canvastest` `PARTIAL REPAINT diff=0` / `OFFLINE RESIDUE diff=0` / `WRAP OK`\n",
-      "notesText": "修复 「与显示器联动的警示灯亮了，却一点都不转」 显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据： [Alarm] ... level=1 on=true rpm=0 —— 灯是亮的，转速是 0。 两层原因： 1. NBT 缺键被读成 0 ： AlarmConfig.readFromNBT 用 getInteger(\"ARpm\") 读转速， 键不存在时返回 0 ，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 AColor 会读成纯黑 —— 灯亮着但看不见光。） 2. 历史遗留的 0 ：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 rpmFor(OK) = 0 。 于是 每盏被联动过的灯存档里都躺着一个 0 ；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。 修法 readFromNBT 全部改成 hasKey 兜底：缺转速 → 默认档 30，缺颜色保留现值 新增 rpmExplicit （落盘 ARpmCtrl ），用来区分两种 0： 玩家在开关控制器里故意选的 0（只亮不转）必须尊重 ， 旧版本写进去的 0 必须纠正 applyAlert 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档 读档自愈 ：没有 ARpmCtrl 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放 报警日志补上 on= / rpm= / (ctrl) ，以后现场一眼分清「没点亮」还是「0 转速」 兼容性 老的已放置警示灯 不需要重新绑定、也不需要拆掉重放 ：读档时会自动把历史遗留的 0 转速改回默认档。 验证 build → ProGuard → seal_inject → check_stackmap OK → TestMain = SEAL OK → selftest 920 项 ALL GREEN （新增哨兵： hasKey(\"ARpm\") / rpmExplicit / 点亮时的 0 转速兜底） → canvastest PARTIAL REPAINT diff=0 / OFFLINE RESIDUE diff=0 / WRAP OK",
-      "notesHtml": "<h4>修复</h4>\n<p><strong>「与显示器联动的警示灯亮了，却一点都不转」</strong></p>\n<p>显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：</p>\n<p><code>[Alarm] ... level=1 on=true rpm=0</code> —— 灯是亮的，转速是 0。</p>\n<p>两层原因：</p>\n<ul>\n<li><strong>NBT 缺键被读成 0</strong>：<code>AlarmConfig.readFromNBT</code> 用 <code>getInteger(&quot;ARpm&quot;)</code> 读转速， 键不存在时返回 <code>0</code>，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 <code>AColor</code> 会读成纯黑 —— 灯亮着但看不见光。）</li>\n<li><strong>历史遗留的 0</strong>：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 <code>rpmFor(OK) = 0</code>。 于是<strong>每盏被联动过的灯存档里都躺着一个 0</strong>；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。</li>\n</ul>\n<h4>修法</h4>\n<ul>\n<li><code>readFromNBT</code> 全部改成 <code>hasKey</code> 兜底：缺转速 → 默认档 30，缺颜色保留现值</li>\n<li>新增 <code>rpmExplicit</code>（落盘 <code>ARpmCtrl</code>），用来区分两种 0： <strong>玩家在开关控制器里故意选的 0（只亮不转）必须尊重</strong>，<strong>旧版本写进去的 0 必须纠正</strong></li>\n<li><code>applyAlert</code> 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档</li>\n<li><strong>读档自愈</strong>：没有 <code>ARpmCtrl</code> 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放</li>\n<li>报警日志补上 <code>on=</code> / <code>rpm=</code> / <code>(ctrl)</code>，以后现场一眼分清「没点亮」还是「0 转速」</li>\n</ul>\n<h4>兼容性</h4>\n<p>老的已放置警示灯<strong>不需要重新绑定、也不需要拆掉重放</strong>：读档时会自动把历史遗留的 0 转速改回默认档。</p>\n<h4>验证</h4>\n<p><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK → <code>TestMain</code> = <code>SEAL OK</code></p>\n<p>→ <code>selftest</code> <strong>920 项 ALL GREEN</strong>（新增哨兵：<code>hasKey(&quot;ARpm&quot;)</code> / <code>rpmExplicit</code> / 点亮时的 0 转速兜底）</p>\n<p>→ <code>canvastest</code> <code>PARTIAL REPAINT diff=0</code> / <code>OFFLINE RESIDUE diff=0</code> / <code>WRAP OK</code></p>",
+      "notes": "## 修复\n\n**「调试棒调了阈值，警示灯黄了，屏幕上的温度还是绿的」**\n\n温度等级在代码里曾有两个并存口径：\n\n- `heatLevel(温度, 熔点)` —— 只按「熔点 85% / 100%」，**看不到自定义阈值**；\n- `heatLevel(快照)` —— 先看自定义绝对温度，没设才回退熔点比例。\n\n报警联动和核心页的温度卡片用的是后者，而**曲线页的温度实时值、标注屏的等级、\n事件栏的「温度升高 / 回落」判定**还在用前者。于是同一份数据，两处颜色不一样。\n\n## 修法\n\n- 曲线页 / 标注屏 / 事件栏全部改为吃快照（`heatLevel(d)`），与核心页、警示灯彻底同源\n- **删掉「只按熔点比例」的那个重载** —— 以后误用是编译错误，不再靠注释提醒\n- 温度报警加 `ScreenLayout.online(d)` 门槛：自定义黄阈值允许低于 100°C，\n  但那时屏幕还停在离线页、不画温度读数，灯也不该亮\n- 自检新增 4 条断言（自定义阈值优先于熔点比例 / 离线态不报警 / 在线后立即生效 /\n  屏幕配色与灯同源）+ 一条源码哨兵（禁止再出现 `heatLevel(x.temperature, …)`）\n\n## 现在的语义\n\n| 状态 | 灯 |\n|---|---|\n| 温度 < 「黄」阈值（默认熔点 85%） | 灭，不转 |\n| 温度 ≥ 「黄」阈值 | **黄**，转 |\n| 温度 ≥ 「红」阈值（默认熔点 100%） | **橙**，转 |\n| 核心开始崩溃（坍缩度 > 0）/ 引爆 / 堆芯熔毁 | **红**，转 |\n\n阈值全部走调试棒在显示器上设的绝对值；没设的那一档才回退熔点比例。\n\n## 验证\n\n`build` → ProGuard → `seal_inject` → `check_stackmap` OK → `TestMain` = `SEAL OK`\n→ `selftest` **924 项 ALL GREEN** → `canvastest` `PARTIAL REPAINT diff=0` / `OFFLINE RESIDUE diff=0` / `WRAP OK`\n",
+      "notesText": "修复 「调试棒调了阈值，警示灯黄了，屏幕上的温度还是绿的」 温度等级在代码里曾有两个并存口径： heatLevel(温度, 熔点) —— 只按「熔点 85% / 100%」， 看不到自定义阈值 ； heatLevel(快照) —— 先看自定义绝对温度，没设才回退熔点比例。 报警联动和核心页的温度卡片用的是后者，而 曲线页的温度实时值、标注屏的等级、 事件栏的「温度升高 / 回落」判定 还在用前者。于是同一份数据，两处颜色不一样。 修法 曲线页 / 标注屏 / 事件栏全部改为吃快照（ heatLevel(d) ），与核心页、警示灯彻底同源 删掉「只按熔点比例」的那个重载 —— 以后误用是编译错误，不再靠注释提醒 温度报警加 ScreenLayout.online(d) 门槛：自定义黄阈值允许低于 100°C， 但那时屏幕还停在离线页、不画温度读数，灯也不该亮 自检新增 4 条断言（自定义阈值优先于熔点比例 / 离线态不报警 / 在线后立即生效 / 屏幕配色与灯同源）+ 一条源码哨兵（禁止再出现 heatLevel(x.temperature, …) ） 现在的语义 状态 灯 温度 < 「黄」阈值（默认熔点 85%） 灭，不转 温度 ≥ 「黄」阈值 黄 ，转 温度 ≥ 「红」阈值（默认熔点 100%） 橙 ，转 核心开始崩溃（坍缩度 0）/ 引爆 / 堆芯熔毁 红 ，转 阈值全部走调试棒在显示器上设的绝对值；没设的那一档才回退熔点比例。 验证 build → ProGuard → seal_inject → check_stackmap OK → TestMain = SEAL OK → selftest 924 项 ALL GREEN → canvastest PARTIAL REPAINT diff=0 / OFFLINE RESIDUE diff=0 / WRAP OK",
+      "notesHtml": "<h4>修复</h4>\n<p><strong>「调试棒调了阈值，警示灯黄了，屏幕上的温度还是绿的」</strong></p>\n<p>温度等级在代码里曾有两个并存口径：</p>\n<ul>\n<li><code>heatLevel(温度, 熔点)</code> —— 只按「熔点 85% / 100%」，<strong>看不到自定义阈值</strong>；</li>\n<li><code>heatLevel(快照)</code> —— 先看自定义绝对温度，没设才回退熔点比例。</li>\n</ul>\n<p>报警联动和核心页的温度卡片用的是后者，而**曲线页的温度实时值、标注屏的等级、</p>\n<p>事件栏的「温度升高 / 回落」判定**还在用前者。于是同一份数据，两处颜色不一样。</p>\n<h4>修法</h4>\n<ul>\n<li>曲线页 / 标注屏 / 事件栏全部改为吃快照（<code>heatLevel(d)</code>），与核心页、警示灯彻底同源</li>\n<li><strong>删掉「只按熔点比例」的那个重载</strong> —— 以后误用是编译错误，不再靠注释提醒</li>\n<li>温度报警加 <code>ScreenLayout.online(d)</code> 门槛：自定义黄阈值允许低于 100°C， 但那时屏幕还停在离线页、不画温度读数，灯也不该亮</li>\n<li>自检新增 4 条断言（自定义阈值优先于熔点比例 / 离线态不报警 / 在线后立即生效 / 屏幕配色与灯同源）+ 一条源码哨兵（禁止再出现 <code>heatLevel(x.temperature, …)</code>）</li>\n</ul>\n<h4>现在的语义</h4>\n<table><thead><tr><th>状态</th><th>灯</th></tr></thead><tbody><tr><td>温度 &lt; 「黄」阈值（默认熔点 85%）</td><td>灭，不转</td></tr><tr><td>温度 ≥ 「黄」阈值</td><td><strong>黄</strong>，转</td></tr><tr><td>温度 ≥ 「红」阈值（默认熔点 100%）</td><td><strong>橙</strong>，转</td></tr><tr><td>核心开始崩溃（坍缩度 &gt; 0）/ 引爆 / 堆芯熔毁</td><td><strong>红</strong>，转</td></tr></tbody></table>\n<p>阈值全部走调试棒在显示器上设的绝对值；没设的那一档才回退熔点比例。</p>\n<h4>验证</h4>\n<p><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK → <code>TestMain</code> = <code>SEAL OK</code></p>\n<p>→ <code>selftest</code> <strong>924 项 ALL GREEN</strong> → <code>canvastest</code> <code>PARTIAL REPAINT diff=0</code> / <code>OFFLINE RESIDUE diff=0</code> / <code>WRAP OK</code></p>",
       "mirrors": {
         "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
-          "tag": "v5.8.7"
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.8",
+          "tag": "v5.8.8"
         }
       }
     },
@@ -147,47 +147,87 @@
     "major": null,
     "unstable": null,
     "tool": {
-      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.7",
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.8",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
-      "tag": "v5.8.7",
-      "version": "5.8.7",
+      "tag": "v5.8.8",
+      "version": "5.8.8",
       "channel": "release",
       "hotfix": false,
       "major": false,
       "unstable": false,
-      "name": "JiezhiMod v5.8.7 — 联动警示灯不再「亮了却不转」",
-      "publishedAt": "2026-12-06T14:12:31Z",
-      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
+      "name": "JiezhiMod v5.8.8 — 自定义温度阈值全屏生效",
+      "publishedAt": "2026-12-08T05:07:50Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.8",
       "prerelease": false,
       "draft": false,
       "assets": [
         {
-          "name": "jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.8.jar",
           "kind": "tool",
-          "size": 493688,
-          "downloads": 6,
-          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar",
-          "updatedAt": "2026-12-06T14:12:35Z",
+          "size": 493612,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.8/jiezhi-1.12.2-dfcmaptools-5.8.8.jar",
+          "updatedAt": "2026-12-08T05:07:52Z",
           "mirrors": [
             {
               "host": "gitee",
-              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.7/jiezhi-1.12.2-dfcmaptools-5.8.7.jar"
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.8/jiezhi-1.12.2-dfcmaptools-5.8.8.jar"
             }
           ]
         }
       ],
-      "notes": "## 修复\n\n**「与显示器联动的警示灯亮了，却一点都不转」**\n\n显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：\n`[Alarm] ... level=1 on=true rpm=0` —— 灯是亮的，转速是 0。\n\n两层原因：\n\n1. **NBT 缺键被读成 0**：`AlarmConfig.readFromNBT` 用 `getInteger(\"ARpm\")` 读转速，\n   键不存在时返回 `0`，于是「从来没存过转速」的灯读出来就是 0 rpm。\n   （颜色同理：缺 `AColor` 会读成纯黑 —— 灯亮着但看不见光。）\n2. **历史遗留的 0**：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 `rpmFor(OK) = 0`。\n   于是**每盏被联动过的灯存档里都躺着一个 0**；v5.8.6 改成「联动不动转速」之后，\n   这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。\n\n## 修法\n\n- `readFromNBT` 全部改成 `hasKey` 兜底：缺转速 → 默认档 30，缺颜色保留现值\n- 新增 `rpmExplicit`（落盘 `ARpmCtrl`），用来区分两种 0：\n  **玩家在开关控制器里故意选的 0（只亮不转）必须尊重**，**旧版本写进去的 0 必须纠正**\n- `applyAlert` 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档\n- **读档自愈**：没有 `ARpmCtrl` 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放\n- 报警日志补上 `on=` / `rpm=` / `(ctrl)`，以后现场一眼分清「没点亮」还是「0 转速」\n\n## 兼容性\n\n老的已放置警示灯**不需要重新绑定、也不需要拆掉重放**：读档时会自动把历史遗留的 0 转速改回默认档。\n\n## 验证\n\n`build` → ProGuard → `seal_inject` → `check_stackmap` OK → `TestMain` = `SEAL OK`\n→ `selftest` **920 项 ALL GREEN**（新增哨兵：`hasKey(\"ARpm\")` / `rpmExplicit` / 点亮时的 0 转速兜底）\n→ `canvastest` `PARTIAL REPAINT diff=0` / `OFFLINE RESIDUE diff=0` / `WRAP OK`\n",
-      "notesText": "修复 「与显示器联动的警示灯亮了，却一点都不转」 显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据： [Alarm] ... level=1 on=true rpm=0 —— 灯是亮的，转速是 0。 两层原因： 1. NBT 缺键被读成 0 ： AlarmConfig.readFromNBT 用 getInteger(\"ARpm\") 读转速， 键不存在时返回 0 ，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 AColor 会读成纯黑 —— 灯亮着但看不见光。） 2. 历史遗留的 0 ：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 rpmFor(OK) = 0 。 于是 每盏被联动过的灯存档里都躺着一个 0 ；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。 修法 readFromNBT 全部改成 hasKey 兜底：缺转速 → 默认档 30，缺颜色保留现值 新增 rpmExplicit （落盘 ARpmCtrl ），用来区分两种 0： 玩家在开关控制器里故意选的 0（只亮不转）必须尊重 ， 旧版本写进去的 0 必须纠正 applyAlert 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档 读档自愈 ：没有 ARpmCtrl 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放 报警日志补上 on= / rpm= / (ctrl) ，以后现场一眼分清「没点亮」还是「0 转速」 兼容性 老的已放置警示灯 不需要重新绑定、也不需要拆掉重放 ：读档时会自动把历史遗留的 0 转速改回默认档。 验证 build → ProGuard → seal_inject → check_stackmap OK → TestMain = SEAL OK → selftest 920 项 ALL GREEN （新增哨兵： hasKey(\"ARpm\") / rpmExplicit / 点亮时的 0 转速兜底） → canvastest PARTIAL REPAINT diff=0 / OFFLINE RESIDUE diff=0 / WRAP OK",
-      "notesHtml": "<h4>修复</h4>\n<p><strong>「与显示器联动的警示灯亮了，却一点都不转」</strong></p>\n<p>显示器到阈值后灯确实点亮、颜色也对了，但转子一动不动。日志里能看到直接证据：</p>\n<p><code>[Alarm] ... level=1 on=true rpm=0</code> —— 灯是亮的，转速是 0。</p>\n<p>两层原因：</p>\n<ul>\n<li><strong>NBT 缺键被读成 0</strong>：<code>AlarmConfig.readFromNBT</code> 用 <code>getInteger(&quot;ARpm&quot;)</code> 读转速， 键不存在时返回 <code>0</code>，于是「从来没存过转速」的灯读出来就是 0 rpm。 （颜色同理：缺 <code>AColor</code> 会读成纯黑 —— 灯亮着但看不见光。）</li>\n<li><strong>历史遗留的 0</strong>：v5.8.5 及更早的报警联动是「越严重转得越快」，等级 0 写的是 <code>rpmFor(OK) = 0</code>。 于是<strong>每盏被联动过的灯存档里都躺着一个 0</strong>；v5.8.6 改成「联动不动转速」之后， 这个 0 再也没人去改回来 ⇒ 灯永久亮着不转。</li>\n</ul>\n<h4>修法</h4>\n<ul>\n<li><code>readFromNBT</code> 全部改成 <code>hasKey</code> 兜底：缺转速 → 默认档 30，缺颜色保留现值</li>\n<li>新增 <code>rpmExplicit</code>（落盘 <code>ARpmCtrl</code>），用来区分两种 0： <strong>玩家在开关控制器里故意选的 0（只亮不转）必须尊重</strong>，<strong>旧版本写进去的 0 必须纠正</strong></li>\n<li><code>applyAlert</code> 在「要亮 + 转速是历史 0 + 没人显式设过」时救回默认档</li>\n<li><strong>读档自愈</strong>：没有 <code>ARpmCtrl</code> 标记却存着 0 rpm ⇒ 直接改回默认档，不用拆了重放</li>\n<li>报警日志补上 <code>on=</code> / <code>rpm=</code> / <code>(ctrl)</code>，以后现场一眼分清「没点亮」还是「0 转速」</li>\n</ul>\n<h4>兼容性</h4>\n<p>老的已放置警示灯<strong>不需要重新绑定、也不需要拆掉重放</strong>：读档时会自动把历史遗留的 0 转速改回默认档。</p>\n<h4>验证</h4>\n<p><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK → <code>TestMain</code> = <code>SEAL OK</code></p>\n<p>→ <code>selftest</code> <strong>920 项 ALL GREEN</strong>（新增哨兵：<code>hasKey(&quot;ARpm&quot;)</code> / <code>rpmExplicit</code> / 点亮时的 0 转速兜底）</p>\n<p>→ <code>canvastest</code> <code>PARTIAL REPAINT diff=0</code> / <code>OFFLINE RESIDUE diff=0</code> / <code>WRAP OK</code></p>",
+      "notes": "## 修复\n\n**「调试棒调了阈值，警示灯黄了，屏幕上的温度还是绿的」**\n\n温度等级在代码里曾有两个并存口径：\n\n- `heatLevel(温度, 熔点)` —— 只按「熔点 85% / 100%」，**看不到自定义阈值**；\n- `heatLevel(快照)` —— 先看自定义绝对温度，没设才回退熔点比例。\n\n报警联动和核心页的温度卡片用的是后者，而**曲线页的温度实时值、标注屏的等级、\n事件栏的「温度升高 / 回落」判定**还在用前者。于是同一份数据，两处颜色不一样。\n\n## 修法\n\n- 曲线页 / 标注屏 / 事件栏全部改为吃快照（`heatLevel(d)`），与核心页、警示灯彻底同源\n- **删掉「只按熔点比例」的那个重载** —— 以后误用是编译错误，不再靠注释提醒\n- 温度报警加 `ScreenLayout.online(d)` 门槛：自定义黄阈值允许低于 100°C，\n  但那时屏幕还停在离线页、不画温度读数，灯也不该亮\n- 自检新增 4 条断言（自定义阈值优先于熔点比例 / 离线态不报警 / 在线后立即生效 /\n  屏幕配色与灯同源）+ 一条源码哨兵（禁止再出现 `heatLevel(x.temperature, …)`）\n\n## 现在的语义\n\n| 状态 | 灯 |\n|---|---|\n| 温度 < 「黄」阈值（默认熔点 85%） | 灭，不转 |\n| 温度 ≥ 「黄」阈值 | **黄**，转 |\n| 温度 ≥ 「红」阈值（默认熔点 100%） | **橙**，转 |\n| 核心开始崩溃（坍缩度 > 0）/ 引爆 / 堆芯熔毁 | **红**，转 |\n\n阈值全部走调试棒在显示器上设的绝对值；没设的那一档才回退熔点比例。\n\n## 验证\n\n`build` → ProGuard → `seal_inject` → `check_stackmap` OK → `TestMain` = `SEAL OK`\n→ `selftest` **924 项 ALL GREEN** → `canvastest` `PARTIAL REPAINT diff=0` / `OFFLINE RESIDUE diff=0` / `WRAP OK`\n",
+      "notesText": "修复 「调试棒调了阈值，警示灯黄了，屏幕上的温度还是绿的」 温度等级在代码里曾有两个并存口径： heatLevel(温度, 熔点) —— 只按「熔点 85% / 100%」， 看不到自定义阈值 ； heatLevel(快照) —— 先看自定义绝对温度，没设才回退熔点比例。 报警联动和核心页的温度卡片用的是后者，而 曲线页的温度实时值、标注屏的等级、 事件栏的「温度升高 / 回落」判定 还在用前者。于是同一份数据，两处颜色不一样。 修法 曲线页 / 标注屏 / 事件栏全部改为吃快照（ heatLevel(d) ），与核心页、警示灯彻底同源 删掉「只按熔点比例」的那个重载 —— 以后误用是编译错误，不再靠注释提醒 温度报警加 ScreenLayout.online(d) 门槛：自定义黄阈值允许低于 100°C， 但那时屏幕还停在离线页、不画温度读数，灯也不该亮 自检新增 4 条断言（自定义阈值优先于熔点比例 / 离线态不报警 / 在线后立即生效 / 屏幕配色与灯同源）+ 一条源码哨兵（禁止再出现 heatLevel(x.temperature, …) ） 现在的语义 状态 灯 温度 < 「黄」阈值（默认熔点 85%） 灭，不转 温度 ≥ 「黄」阈值 黄 ，转 温度 ≥ 「红」阈值（默认熔点 100%） 橙 ，转 核心开始崩溃（坍缩度 0）/ 引爆 / 堆芯熔毁 红 ，转 阈值全部走调试棒在显示器上设的绝对值；没设的那一档才回退熔点比例。 验证 build → ProGuard → seal_inject → check_stackmap OK → TestMain = SEAL OK → selftest 924 项 ALL GREEN → canvastest PARTIAL REPAINT diff=0 / OFFLINE RESIDUE diff=0 / WRAP OK",
+      "notesHtml": "<h4>修复</h4>\n<p><strong>「调试棒调了阈值，警示灯黄了，屏幕上的温度还是绿的」</strong></p>\n<p>温度等级在代码里曾有两个并存口径：</p>\n<ul>\n<li><code>heatLevel(温度, 熔点)</code> —— 只按「熔点 85% / 100%」，<strong>看不到自定义阈值</strong>；</li>\n<li><code>heatLevel(快照)</code> —— 先看自定义绝对温度，没设才回退熔点比例。</li>\n</ul>\n<p>报警联动和核心页的温度卡片用的是后者，而**曲线页的温度实时值、标注屏的等级、</p>\n<p>事件栏的「温度升高 / 回落」判定**还在用前者。于是同一份数据，两处颜色不一样。</p>\n<h4>修法</h4>\n<ul>\n<li>曲线页 / 标注屏 / 事件栏全部改为吃快照（<code>heatLevel(d)</code>），与核心页、警示灯彻底同源</li>\n<li><strong>删掉「只按熔点比例」的那个重载</strong> —— 以后误用是编译错误，不再靠注释提醒</li>\n<li>温度报警加 <code>ScreenLayout.online(d)</code> 门槛：自定义黄阈值允许低于 100°C， 但那时屏幕还停在离线页、不画温度读数，灯也不该亮</li>\n<li>自检新增 4 条断言（自定义阈值优先于熔点比例 / 离线态不报警 / 在线后立即生效 / 屏幕配色与灯同源）+ 一条源码哨兵（禁止再出现 <code>heatLevel(x.temperature, …)</code>）</li>\n</ul>\n<h4>现在的语义</h4>\n<table><thead><tr><th>状态</th><th>灯</th></tr></thead><tbody><tr><td>温度 &lt; 「黄」阈值（默认熔点 85%）</td><td>灭，不转</td></tr><tr><td>温度 ≥ 「黄」阈值</td><td><strong>黄</strong>，转</td></tr><tr><td>温度 ≥ 「红」阈值（默认熔点 100%）</td><td><strong>橙</strong>，转</td></tr><tr><td>核心开始崩溃（坍缩度 &gt; 0）/ 引爆 / 堆芯熔毁</td><td><strong>红</strong>，转</td></tr></tbody></table>\n<p>阈值全部走调试棒在显示器上设的绝对值；没设的那一档才回退熔点比例。</p>\n<h4>验证</h4>\n<p><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK → <code>TestMain</code> = <code>SEAL OK</code></p>\n<p>→ <code>selftest</code> <strong>924 项 ALL GREEN</strong> → <code>canvastest</code> <code>PARTIAL REPAINT diff=0</code> / <code>OFFLINE RESIDUE diff=0</code> / <code>WRAP OK</code></p>",
       "mirrors": {
         "gitee": {
-          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.7",
-          "tag": "v5.8.7"
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.8",
+          "tag": "v5.8.8"
         }
       }
     }
   },
   "releases": [
+    {
+      "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.8",
+      "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
+      "tag": "v5.8.8",
+      "version": "5.8.8",
+      "channel": "release",
+      "hotfix": false,
+      "major": false,
+      "unstable": false,
+      "name": "JiezhiMod v5.8.8 — 自定义温度阈值全屏生效",
+      "publishedAt": "2026-12-08T05:07:50Z",
+      "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/tag/v5.8.8",
+      "prerelease": false,
+      "draft": false,
+      "assets": [
+        {
+          "name": "jiezhi-1.12.2-dfcmaptools-5.8.8.jar",
+          "kind": "tool",
+          "size": 493612,
+          "downloads": 0,
+          "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.8.8/jiezhi-1.12.2-dfcmaptools-5.8.8.jar",
+          "updatedAt": "2026-12-08T05:07:52Z",
+          "mirrors": [
+            {
+              "host": "gitee",
+              "url": "https://gitee.com/jiezhi-bililbli/DFC-Map-Creation-Tool/releases/download/v5.8.8/jiezhi-1.12.2-dfcmaptools-5.8.8.jar"
+            }
+          ]
+        }
+      ],
+      "notes": "## 修复\n\n**「调试棒调了阈值，警示灯黄了，屏幕上的温度还是绿的」**\n\n温度等级在代码里曾有两个并存口径：\n\n- `heatLevel(温度, 熔点)` —— 只按「熔点 85% / 100%」，**看不到自定义阈值**；\n- `heatLevel(快照)` —— 先看自定义绝对温度，没设才回退熔点比例。\n\n报警联动和核心页的温度卡片用的是后者，而**曲线页的温度实时值、标注屏的等级、\n事件栏的「温度升高 / 回落」判定**还在用前者。于是同一份数据，两处颜色不一样。\n\n## 修法\n\n- 曲线页 / 标注屏 / 事件栏全部改为吃快照（`heatLevel(d)`），与核心页、警示灯彻底同源\n- **删掉「只按熔点比例」的那个重载** —— 以后误用是编译错误，不再靠注释提醒\n- 温度报警加 `ScreenLayout.online(d)` 门槛：自定义黄阈值允许低于 100°C，\n  但那时屏幕还停在离线页、不画温度读数，灯也不该亮\n- 自检新增 4 条断言（自定义阈值优先于熔点比例 / 离线态不报警 / 在线后立即生效 /\n  屏幕配色与灯同源）+ 一条源码哨兵（禁止再出现 `heatLevel(x.temperature, …)`）\n\n## 现在的语义\n\n| 状态 | 灯 |\n|---|---|\n| 温度 < 「黄」阈值（默认熔点 85%） | 灭，不转 |\n| 温度 ≥ 「黄」阈值 | **黄**，转 |\n| 温度 ≥ 「红」阈值（默认熔点 100%） | **橙**，转 |\n| 核心开始崩溃（坍缩度 > 0）/ 引爆 / 堆芯熔毁 | **红**，转 |\n\n阈值全部走调试棒在显示器上设的绝对值；没设的那一档才回退熔点比例。\n\n## 验证\n\n`build` → ProGuard → `seal_inject` → `check_stackmap` OK → `TestMain` = `SEAL OK`\n→ `selftest` **924 项 ALL GREEN** → `canvastest` `PARTIAL REPAINT diff=0` / `OFFLINE RESIDUE diff=0` / `WRAP OK`\n",
+      "notesText": "修复 「调试棒调了阈值，警示灯黄了，屏幕上的温度还是绿的」 温度等级在代码里曾有两个并存口径： heatLevel(温度, 熔点) —— 只按「熔点 85% / 100%」， 看不到自定义阈值 ； heatLevel(快照) —— 先看自定义绝对温度，没设才回退熔点比例。 报警联动和核心页的温度卡片用的是后者，而 曲线页的温度实时值、标注屏的等级、 事件栏的「温度升高 / 回落」判定 还在用前者。于是同一份数据，两处颜色不一样。 修法 曲线页 / 标注屏 / 事件栏全部改为吃快照（ heatLevel(d) ），与核心页、警示灯彻底同源 删掉「只按熔点比例」的那个重载 —— 以后误用是编译错误，不再靠注释提醒 温度报警加 ScreenLayout.online(d) 门槛：自定义黄阈值允许低于 100°C， 但那时屏幕还停在离线页、不画温度读数，灯也不该亮 自检新增 4 条断言（自定义阈值优先于熔点比例 / 离线态不报警 / 在线后立即生效 / 屏幕配色与灯同源）+ 一条源码哨兵（禁止再出现 heatLevel(x.temperature, …) ） 现在的语义 状态 灯 温度 < 「黄」阈值（默认熔点 85%） 灭，不转 温度 ≥ 「黄」阈值 黄 ，转 温度 ≥ 「红」阈值（默认熔点 100%） 橙 ，转 核心开始崩溃（坍缩度 0）/ 引爆 / 堆芯熔毁 红 ，转 阈值全部走调试棒在显示器上设的绝对值；没设的那一档才回退熔点比例。 验证 build → ProGuard → seal_inject → check_stackmap OK → TestMain = SEAL OK → selftest 924 项 ALL GREEN → canvastest PARTIAL REPAINT diff=0 / OFFLINE RESIDUE diff=0 / WRAP OK",
+      "notesHtml": "<h4>修复</h4>\n<p><strong>「调试棒调了阈值，警示灯黄了，屏幕上的温度还是绿的」</strong></p>\n<p>温度等级在代码里曾有两个并存口径：</p>\n<ul>\n<li><code>heatLevel(温度, 熔点)</code> —— 只按「熔点 85% / 100%」，<strong>看不到自定义阈值</strong>；</li>\n<li><code>heatLevel(快照)</code> —— 先看自定义绝对温度，没设才回退熔点比例。</li>\n</ul>\n<p>报警联动和核心页的温度卡片用的是后者，而**曲线页的温度实时值、标注屏的等级、</p>\n<p>事件栏的「温度升高 / 回落」判定**还在用前者。于是同一份数据，两处颜色不一样。</p>\n<h4>修法</h4>\n<ul>\n<li>曲线页 / 标注屏 / 事件栏全部改为吃快照（<code>heatLevel(d)</code>），与核心页、警示灯彻底同源</li>\n<li><strong>删掉「只按熔点比例」的那个重载</strong> —— 以后误用是编译错误，不再靠注释提醒</li>\n<li>温度报警加 <code>ScreenLayout.online(d)</code> 门槛：自定义黄阈值允许低于 100°C， 但那时屏幕还停在离线页、不画温度读数，灯也不该亮</li>\n<li>自检新增 4 条断言（自定义阈值优先于熔点比例 / 离线态不报警 / 在线后立即生效 / 屏幕配色与灯同源）+ 一条源码哨兵（禁止再出现 <code>heatLevel(x.temperature, …)</code>）</li>\n</ul>\n<h4>现在的语义</h4>\n<table><thead><tr><th>状态</th><th>灯</th></tr></thead><tbody><tr><td>温度 &lt; 「黄」阈值（默认熔点 85%）</td><td>灭，不转</td></tr><tr><td>温度 ≥ 「黄」阈值</td><td><strong>黄</strong>，转</td></tr><tr><td>温度 ≥ 「红」阈值（默认熔点 100%）</td><td><strong>橙</strong>，转</td></tr><tr><td>核心开始崩溃（坍缩度 &gt; 0）/ 引爆 / 堆芯熔毁</td><td><strong>红</strong>，转</td></tr></tbody></table>\n<p>阈值全部走调试棒在显示器上设的绝对值；没设的那一档才回退熔点比例。</p>\n<h4>验证</h4>\n<p><code>build</code> → ProGuard → <code>seal_inject</code> → <code>check_stackmap</code> OK → <code>TestMain</code> = <code>SEAL OK</code></p>\n<p>→ <code>selftest</code> <strong>924 项 ALL GREEN</strong> → <code>canvastest</code> <code>PARTIAL REPAINT diff=0</code> / <code>OFFLINE RESIDUE diff=0</code> / <code>WRAP OK</code></p>",
+      "mirrors": {
+        "gitee": {
+          "url": "https://gitee.com/yi-sichen-jiezhi/DFC-Map-Creation-Tool/releases/tag/v5.8.8",
+          "tag": "v5.8.8"
+        }
+      }
+    },
     {
       "id": "jiezhiyisichen/DFC-Map-Creation-Tool#v5.8.6",
       "repo": "jiezhiyisichen/DFC-Map-Creation-Tool",
