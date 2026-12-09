@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T20:18:46.440Z",
+  "generatedAt": "2026-12-09T05:37:34.112Z",
   "count": 2,
   "mods": [
     {
@@ -1029,12 +1029,12 @@
               "name": "hbmzz-6.1.2.jar",
               "kind": "mod",
               "size": 38551112,
-              "downloads": 1,
+              "downloads": 2,
               "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.2/hbmzz-6.1.2.jar",
               "mirror": null
             }
           ],
-          "downloads": 1,
+          "downloads": 2,
           "notesText": "HBMZZ 6.1.2 — 列车不再瞬移（真凶：tick 追赶）\n 面向 Minecraft 1.12.2 / Forge 14.23.5.2847。\n 6.1.1 修的是\"读档/建图后 node 序号指向别的轨道格\"，那确实是一个真 bug，但不是这次瞬移的原因。\n 这次抓到了日志实证，根因在别处。\n| 修复 | 说明 |\n|---|---|\n| tick 追赶瞬移 | 内核按真实时间节流，一帧补几十 tick 也只推进一次 |\n| 日志降噪 | 音频库同步从每 0.5 秒一次降到 2 秒，且只在规模变化时打日志 |\n---\n 一、日志里的实证\n \n两条日志同一秒，位置差 28.8 格。28.8 ÷ 0.72 = 40 tick —— 正好是服务端落后时一次追回的 tick 数。\n 二、机制\nMinecraftServer 的 tick 循环在落后时会连着跑几十个 tick 把时间追回来（它把 lastTime 截断到 2 秒，最多补 40 tick）。列车内核是每 tick 前进 speed 格的离散模型：\n- 正常：50ms 一格，0.72 格/格，看起来是连续移动\n- 追赶：40 个 tick 在几毫秒内跑完 → 一帧走 28.8 格 → 瞬移\n\"没人的时候一格一格走\"是同一个原因的另一面：低 TPS 时 tick 稀疏，每 tick 跳 0.72 格，视觉上就是一格一格。\n 三、修法\nEntityTrain.onUpdate() 里加真实时间闸门：\n \n20 TPS 下每次间隔正好 50ms，行为不变。卡顿恢复时几十次 onUpdate 挤在几毫秒里，只有第一次真正推进内核 —— 车不会跳。\n代价说清楚：低 TPS 时列车会比现实时间慢（10 TPS 就慢一半）。这是有意的取舍 —— 列车慢玩家能接受，瞬移不能。\n 四、顺手降噪\n[rsaudio-formats] library size after sync 原来每 10 tick（0.5 秒）打一行，整段日志被它刷满，也是无谓的主线程 IO。现在：\n- 同步间隔 10 tick → 40 tick（2 秒）\n- 只有库规模（总数/我们的条目/支持的文件数）真的变了才打一行\n---\n 安装\n| 文件 | 说明 |\n|---|---|\n| hbmzz-6.1.2.jar | 丢进 mods/ |\n| hbmzz-6.1.2-sources.jar | 源码，供参考/排查 |\n需要 Forge 1.12.2-14.23.5.2847。",
           "notesHtml": "<h4>HBMZZ 6.1.2 — 列车不再瞬移（真凶：tick 追赶）</h4><p>&gt; 面向 Minecraft 1.12.2 / Forge 14.23.5.2847。</p><p>&gt; 6.1.1 修的是&quot;读档/建图后 node 序号指向别的轨道格&quot;，那确实是一个真 bug，但不是这次瞬移的原因。</p><p>&gt; 这次抓到了日志实证，根因在别处。</p><p>| 修复 | 说明 |</p><p>|---|---|</p><p>| tick 追赶瞬移 | 内核按真实时间节流，一帧补几十 tick 也只推进一次 |</p><p>| 日志降噪 | 音频库同步从每 0.5 秒一次降到 2 秒，且只在规模变化时打日志 |</p><p>---</p><h4>一、日志里的实证</h4><p>```</p><p>[21:39:12] Can&#39;t keep up! Did the system time change, or is the server overloaded?</p><p>Running 15640ms behind, skipping 312 tick(s)</p><p>[21:39:04] [列车运行] 速度 0.720 格/刻（14.4 格/秒）pos -413.50,8.90,306.37 ... 乘客 1</p><p>[21:39:04] [列车运行] 速度 0.720 格/刻（14.4 格/秒）pos -413.50,8.90,335.17 ... 乘客 0</p><p>```</p><p>两条日志<strong>同一秒</strong>，位置差 <strong>28.8 格</strong>。28.8 ÷ 0.72 = <strong>40 tick</strong> —— 正好是服务端落后时一次追回的 tick 数。</p><h4>二、机制</h4><p>MinecraftServer 的 tick 循环在落后时会连着跑几十个 tick 把时间追回来（它把 <code>lastTime</code> 截断到 2 秒，最多补 40 tick）。列车内核是<strong>每 tick 前进 speed 格</strong>的离散模型：</p><ul><li>正常：50ms 一格，0.72 格/格，看起来是连续移动</li><li>追赶：40 个 tick 在几毫秒内跑完 → 一帧走 28.8 格 → <strong>瞬移</strong></li></ul><p>&quot;没人的时候一格一格走&quot;是同一个原因的另一面：低 TPS 时 tick 稀疏，每 tick 跳 0.72 格，视觉上就是一格一格。</p><h4>三、修法</h4><p><code>EntityTrain.onUpdate()</code> 里加真实时间闸门：</p><p>```java</p><p>long nowNs = System.nanoTime();</p><p>boolean advance = lastCoreTickNs == 0L || (nowNs - lastCoreTickNs) &gt;= 50_000_000L;</p><p>if (advance) {</p><p>lastCoreTickNs = nowNs;</p><p>core.tick();</p><p>applyCorePosition();</p><p>}</p><p>```</p><p>20 TPS 下每次间隔正好 50ms，行为不变。卡顿恢复时几十次 <code>onUpdate</code> 挤在几毫秒里，只有第一次真正推进内核 —— 车不会跳。</p><p><strong>代价说清楚</strong>：低 TPS 时列车会比现实时间慢（10 TPS 就慢一半）。这是有意的取舍 —— 列车慢玩家能接受，瞬移不能。</p><h4>四、顺手降噪</h4><p><code>[rsaudio-formats] library size after sync</code> 原来每 10 tick（0.5 秒）打一行，整段日志被它刷满，也是无谓的主线程 IO。现在：</p><ul><li>同步间隔 10 tick → 40 tick（2 秒）</li><li>只有库规模（总数/我们的条目/支持的文件数）真的变了才打一行</li></ul><p>---</p><h4>安装</h4><p>| 文件 | 说明 |</p><p>|---|---|</p><p>| <code>hbmzz-6.1.2.jar</code> | 丢进 <code>mods/</code> |</p><p>| <code>hbmzz-6.1.2-sources.jar</code> | 源码，供参考/排查 |</p><p>需要 Forge 1.12.2-14.23.5.2847。</p>"
         },
@@ -1946,16 +1946,16 @@
             "name": "hbmzz-6.1.2.jar",
             "kind": "mod",
             "size": 38551112,
-            "downloads": 1,
+            "downloads": 2,
             "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.2/hbmzz-6.1.2.jar",
             "mirror": null
           }
         ],
-        "downloads": 1,
+        "downloads": 2,
         "notesText": "HBMZZ 6.1.2 — 列车不再瞬移（真凶：tick 追赶）\n 面向 Minecraft 1.12.2 / Forge 14.23.5.2847。\n 6.1.1 修的是\"读档/建图后 node 序号指向别的轨道格\"，那确实是一个真 bug，但不是这次瞬移的原因。\n 这次抓到了日志实证，根因在别处。\n| 修复 | 说明 |\n|---|---|\n| tick 追赶瞬移 | 内核按真实时间节流，一帧补几十 tick 也只推进一次 |\n| 日志降噪 | 音频库同步从每 0.5 秒一次降到 2 秒，且只在规模变化时打日志 |\n---\n 一、日志里的实证\n \n两条日志同一秒，位置差 28.8 格。28.8 ÷ 0.72 = 40 tick —— 正好是服务端落后时一次追回的 tick 数。\n 二、机制\nMinecraftServer 的 tick 循环在落后时会连着跑几十个 tick 把时间追回来（它把 lastTime 截断到 2 秒，最多补 40 tick）。列车内核是每 tick 前进 speed 格的离散模型：\n- 正常：50ms 一格，0.72 格/格，看起来是连续移动\n- 追赶：40 个 tick 在几毫秒内跑完 → 一帧走 28.8 格 → 瞬移\n\"没人的时候一格一格走\"是同一个原因的另一面：低 TPS 时 tick 稀疏，每 tick 跳 0.72 格，视觉上就是一格一格。\n 三、修法\nEntityTrain.onUpdate() 里加真实时间闸门：\n \n20 TPS 下每次间隔正好 50ms，行为不变。卡顿恢复时几十次 onUpdate 挤在几毫秒里，只有第一次真正推进内核 —— 车不会跳。\n代价说清楚：低 TPS 时列车会比现实时间慢（10 TPS 就慢一半）。这是有意的取舍 —— 列车慢玩家能接受，瞬移不能。\n 四、顺手降噪\n[rsaudio-formats] library size after sync 原来每 10 tick（0.5 秒）打一行，整段日志被它刷满，也是无谓的主线程 IO。现在：\n- 同步间隔 10 tick → 40 tick（2 秒）\n- 只有库规模（总数/我们的条目/支持的文件数）真的变了才打一行\n---\n 安装\n| 文件 | 说明 |\n|---|---|\n| hbmzz-6.1.2.jar | 丢进 mods/ |\n| hbmzz-6.1.2-sources.jar | 源码，供参考/排查 |\n需要 Forge 1.12.2-14.23.5.2847。",
         "notesHtml": "<h4>HBMZZ 6.1.2 — 列车不再瞬移（真凶：tick 追赶）</h4><p>&gt; 面向 Minecraft 1.12.2 / Forge 14.23.5.2847。</p><p>&gt; 6.1.1 修的是&quot;读档/建图后 node 序号指向别的轨道格&quot;，那确实是一个真 bug，但不是这次瞬移的原因。</p><p>&gt; 这次抓到了日志实证，根因在别处。</p><p>| 修复 | 说明 |</p><p>|---|---|</p><p>| tick 追赶瞬移 | 内核按真实时间节流，一帧补几十 tick 也只推进一次 |</p><p>| 日志降噪 | 音频库同步从每 0.5 秒一次降到 2 秒，且只在规模变化时打日志 |</p><p>---</p><h4>一、日志里的实证</h4><p>```</p><p>[21:39:12] Can&#39;t keep up! Did the system time change, or is the server overloaded?</p><p>Running 15640ms behind, skipping 312 tick(s)</p><p>[21:39:04] [列车运行] 速度 0.720 格/刻（14.4 格/秒）pos -413.50,8.90,306.37 ... 乘客 1</p><p>[21:39:04] [列车运行] 速度 0.720 格/刻（14.4 格/秒）pos -413.50,8.90,335.17 ... 乘客 0</p><p>```</p><p>两条日志<strong>同一秒</strong>，位置差 <strong>28.8 格</strong>。28.8 ÷ 0.72 = <strong>40 tick</strong> —— 正好是服务端落后时一次追回的 tick 数。</p><h4>二、机制</h4><p>MinecraftServer 的 tick 循环在落后时会连着跑几十个 tick 把时间追回来（它把 <code>lastTime</code> 截断到 2 秒，最多补 40 tick）。列车内核是<strong>每 tick 前进 speed 格</strong>的离散模型：</p><ul><li>正常：50ms 一格，0.72 格/格，看起来是连续移动</li><li>追赶：40 个 tick 在几毫秒内跑完 → 一帧走 28.8 格 → <strong>瞬移</strong></li></ul><p>&quot;没人的时候一格一格走&quot;是同一个原因的另一面：低 TPS 时 tick 稀疏，每 tick 跳 0.72 格，视觉上就是一格一格。</p><h4>三、修法</h4><p><code>EntityTrain.onUpdate()</code> 里加真实时间闸门：</p><p>```java</p><p>long nowNs = System.nanoTime();</p><p>boolean advance = lastCoreTickNs == 0L || (nowNs - lastCoreTickNs) &gt;= 50_000_000L;</p><p>if (advance) {</p><p>lastCoreTickNs = nowNs;</p><p>core.tick();</p><p>applyCorePosition();</p><p>}</p><p>```</p><p>20 TPS 下每次间隔正好 50ms，行为不变。卡顿恢复时几十次 <code>onUpdate</code> 挤在几毫秒里，只有第一次真正推进内核 —— 车不会跳。</p><p><strong>代价说清楚</strong>：低 TPS 时列车会比现实时间慢（10 TPS 就慢一半）。这是有意的取舍 —— 列车慢玩家能接受，瞬移不能。</p><h4>四、顺手降噪</h4><p><code>[rsaudio-formats] library size after sync</code> 原来每 10 tick（0.5 秒）打一行，整段日志被它刷满，也是无谓的主线程 IO。现在：</p><ul><li>同步间隔 10 tick → 40 tick（2 秒）</li><li>只有库规模（总数/我们的条目/支持的文件数）真的变了才打一行</li></ul><p>---</p><h4>安装</h4><p>| 文件 | 说明 |</p><p>|---|---|</p><p>| <code>hbmzz-6.1.2.jar</code> | 丢进 <code>mods/</code> |</p><p>| <code>hbmzz-6.1.2-sources.jar</code> | 源码，供参考/排查 |</p><p>需要 Forge 1.12.2-14.23.5.2847。</p>"
       },
-      "downloads": 374,
+      "downloads": 375,
       "pendingTag": null,
       "error": null,
       "licenseSource": "repo"
