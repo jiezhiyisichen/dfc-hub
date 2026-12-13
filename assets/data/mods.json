@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:59:50.679Z",
+  "generatedAt": "2026-12-13T02:47:26.219Z",
   "count": 2,
   "mods": [
     {
@@ -1009,6 +1009,36 @@
       "ignore": [],
       "releases": [
         {
+          "id": "hbmzz#v6.1.6",
+          "modId": "hbmzz",
+          "platform": "github",
+          "repo": "YSB-NOYB/HBMZZ-MOD",
+          "tag": "v6.1.6",
+          "version": "6.1.6",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "HBMZZ 6.1.6 — 模组列表图标，六个容器一套标识",
+          "publishedAt": "2026-12-12T14:59:04Z",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v6.1.6",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "hbmzz-6.1.6.jar",
+              "kind": "mod",
+              "size": 38616565,
+              "downloads": 2,
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.6/hbmzz-6.1.6.jar",
+              "mirror": null
+            }
+          ],
+          "downloads": 2,
+          "notesText": "只改元数据与图标，游戏内容一行未动。\n六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + H 徽记（电站与原子），只换强调色——本体琥珀、rsaudio 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。\n- 图标落盘：256×256 的 assets/<modid/logo.png，mcmod.info 的 logoFile 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。\n- 顺手修掉一个真 bug：HBMZZPJ-TH 的 processResources 用 expand 时按本机默认编码（GBK）读文件，打进 jar 的 mcmod.info 中文描述变成 HBMZZ 闄勫睘。现在 filteringCharset 钉死 UTF-8。\n- 官网同步：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。\n- 验证：JDK 8 / Gradle 4.10.3 gradle build BUILD SUCCESSFUL；开包确认 logo.png 在位、mcmod.info 的 version / logoFile 正确；syncsite.py --check 与 audithtml.py 全绿。\n同一批发布的附属：hbmzz-addon-0.1.1、hbmzz-mod-cga-0.1.1、HBMZZPJ-TH-1.0.1、hbmzz-rbmk-1.0.2——各自仓库都已发 release。\n已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。",
+          "notesHtml": "<p><strong>只改元数据与图标，游戏内容一行未动。</strong></p><p>六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + <code>H</code> 徽记（电站与原子），只换强调色——本体琥珀、<code>rsaudio</code> 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。</p><ul><li><strong>图标落盘</strong>：256×256 的 <code>assets/&lt;modid&gt;/logo.png</code>，<code>mcmod.info</code> 的 <code>logoFile</code> 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。</li><li><strong>顺手修掉一个真 bug</strong>：HBMZZPJ-TH 的 <code>processResources</code> 用 <code>expand</code> 时按本机默认编码（GBK）读文件，打进 jar 的 <code>mcmod.info</code> 中文描述变成 <code>HBMZZ 闄勫睘</code>。现在 <code>filteringCharset</code> 钉死 UTF-8。</li><li><strong>官网同步</strong>：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。</li><li><strong>验证</strong>：JDK 8 / Gradle 4.10.3 <code>gradle build</code> BUILD SUCCESSFUL；开包确认 <code>logo.png</code> 在位、<code>mcmod.info</code> 的 <code>version</code> / <code>logoFile</code> 正确；<code>sync_site.py --check</code> 与 <code>audit_html.py</code> 全绿。</li></ul><p>同一批发布的附属：<code>hbmzz-addon-0.1.1</code>、<code>hbmzz-mod-cga-0.1.1</code>、<code>HBMZZPJ-TH-1.0.1</code>、<code>hbmzz-rbmk-1.0.2</code>——各自仓库都已发 release。</p><p>已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。</p>"
+        },
+        {
           "id": "hbmzz#v6.1.5",
           "modId": "hbmzz",
           "platform": "github",
@@ -1029,12 +1059,12 @@
               "name": "hbmzz-6.1.5.jar",
               "kind": "mod",
               "size": 38568493,
-              "downloads": 4,
+              "downloads": 8,
               "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.5/hbmzz-6.1.5.jar",
               "mirror": null
             }
           ],
-          "downloads": 4,
+          "downloads": 8,
           "notesText": "HBMZZ 6.1.5 — 官网：网易云音乐播放器 + 工具页削频调音\nmod 本体没有任何变化，游戏内的方块、列车、内核逻辑与 6.1.4 完全一致。本次只更新官网（GitHub Pages）的两个页面，并随版本发布流程 bump 版本号。已安装 6.1.4 的用户无需更新 jar。\n- 音乐页（music.html）：新增官网内置音乐播放器，同样需要输入口令 discowave 进入。网易云接口走同源 Worker 代理（/music-api/search / /url / /audio / /img），支持搜索、曲目列表、播放/进度/音量，封面走图片代理规避混合内容；播放直链在 Cloudflare IP 上受限时自动优雅降级。\n- 工具页 ↔ 音乐页直连：两页通过 BroadcastChannel + localStorage 通道（hbmzz-music-link）直接通信，音乐页把当前曲目回传给工具页状态条，工具页可主动下发调音参数。\n- 真正的削频调音台：reasim 工作台新增削频台，频率 20Hz–20kHz 对数刻度、Q 值与深度可调，带 50/100/440/1k/3k/8k Hz 快捷按钮。实现为二阶 RBJ notch 双二阶滤波器 + 干湿混合，参数平滑过渡；本地验证 440Hz 衰减约 -45dB、2000Hz 基本不变、深度 0 时完全透明。\n- 站点版本戳对齐：build.gradle / mcmod.info / data.js 统一为 6.1.5。\n访问：https://hbm-zz.ysbdwz.dpdns.org/\n---\n| 文件 | 说明 |\n|---|---|\n| hbmzz-6.1.5.jar | 内容与 6.1.4 一致，仅版本号更新；新装用户可用 |\n| hbmzz-6.1.5-sources.jar | 源码，供参考/排查 |",
           "notesHtml": "<h4>HBMZZ 6.1.5 — 官网：网易云音乐播放器 + 工具页削频调音</h4><p><strong>mod 本体没有任何变化</strong>，游戏内的方块、列车、内核逻辑与 6.1.4 完全一致。本次只更新官网（GitHub Pages）的两个页面，并随版本发布流程 bump 版本号。已安装 6.1.4 的用户无需更新 jar。</p><ul><li><strong>音乐页（music.html）</strong>：新增官网内置音乐播放器，同样需要输入口令 <code>discowave</code> 进入。网易云接口走同源 Worker 代理（<code>/music-api/search</code> / <code>/url</code> / <code>/audio</code> / <code>/img</code>），支持搜索、曲目列表、播放/进度/音量，封面走图片代理规避混合内容；播放直链在 Cloudflare IP 上受限时自动优雅降级。</li><li><strong>工具页 ↔ 音乐页直连</strong>：两页通过 <code>BroadcastChannel</code> + <code>localStorage</code> 通道（<code>hbmzz-music-link</code>）直接通信，音乐页把当前曲目回传给工具页状态条，工具页可主动下发调音参数。</li><li><strong>真正的削频调音台</strong>：reasim 工作台新增削频台，频率 20Hz–20kHz 对数刻度、Q 值与深度可调，带 50/100/440/1k/3k/8k Hz 快捷按钮。实现为二阶 RBJ notch 双二阶滤波器 + 干湿混合，参数平滑过渡；本地验证 440Hz 衰减约 -45dB、2000Hz 基本不变、深度 0 时完全透明。</li><li><strong>站点版本戳对齐</strong>：<code>build.gradle</code> / <code>mcmod.info</code> / <code>data.js</code> 统一为 6.1.5。</li></ul><p>访问：https://hbm-zz.ysbdwz.dpdns.org/</p><p>---</p><p>| 文件 | 说明 |</p><p>|---|---|</p><p>| <code>hbmzz-6.1.5.jar</code> | 内容与 6.1.4 一致，仅版本号更新；新装用户可用 |</p><p>| <code>hbmzz-6.1.5-sources.jar</code> | 源码，供参考/排查 |</p>"
         },
@@ -1893,69 +1923,39 @@
           "downloads": 10,
           "notesText": "终端上那排方框\n2.4.0 的终端里，ls 用 ▸ 标当前目标。这个字符在 Consolas 里有字形，在 Microsoft YaHei 里没有——而终端窗口是逐行选字体的：哪一行带中文，就用中文字体。机器名恰好都是中文，于是这个标记只在最该看清的那几行变成了方框，纯英文行反而是好的。\n现在换成 ：四个候选字体（Consolas / Microsoft YaHei / SimHei / Dialog）都有字形，9 px 下宽度只差 1 像素，名字列不会歪。\n 一并修掉\n- 补全列表角上的 +N 原来画在候选文字尾巴上，读起来像候选名的一部分。现在给它留了单独一列，候选按剩余宽度截断。\n- 视频广播器的预览行用了 ✔ / ⚠，原版字体同样没有这两个字形（在 1.12.2 里也是方框）。改成文字，靠颜色区分「本机已有 / 本机没有」。\n 新增一道自检\ntools/regcheck 第 14 条现在扫全部 Java 字符串字面量：凡是不在四个字体交集里的装饰符号都报红，并给到「文件:行 U+XXXX」。\n这类问题的可怕之处在于它不编译失败、不看源码也看不出、只在进游戏之后出现在某几行——正是 regcheck 存在的理由。回退验证过：把 ▸ 放回去，检查立刻报\n \n 顺带\ntools/PreviewCtrl.java 现在也能把终端窗口渲染成 PNG（term-open / term-suggest / term-help 三张），不用进游戏就能看字体大小、补全浮层遮挡、翻屏指示。上面那个方框就是这样被抓到的。\n 验证\n- regcheck 14/14、termcheck 38/38、videocheck 26/26、linkercheck 21 通过 1 跳过\n- 仍需进游戏确认的部分没有变化：GUI 缩放 2/3 下的字号、对着真 RBMK 控制棒打 ev 的手感",
           "notesHtml": "<h4>终端上那排方框</h4><p>2.4.0 的终端里，<code>ls</code> 用 <code>▸</code> 标当前目标。这个字符在 Consolas 里有字形，在 Microsoft YaHei 里没有——而终端窗口是<strong>逐行</strong>选字体的：哪一行带中文，就用中文字体。机器名恰好都是中文，于是这个标记只在最该看清的那几行变成了方框，纯英文行反而是好的。</p><p>现在换成 <code>*</code>：四个候选字体（Consolas / Microsoft YaHei / SimHei / Dialog）都有字形，9 px 下宽度只差 1 像素，名字列不会歪。</p><h4>一并修掉</h4><ul><li>补全列表角上的 <code>+N</code> 原来画在候选文字尾巴上，读起来像候选名的一部分。现在给它留了单独一列，候选按剩余宽度截断。</li><li>视频广播器的预览行用了 <code>✔</code> / <code>⚠</code>，原版字体同样没有这两个字形（在 1.12.2 里也是方框）。改成文字，靠颜色区分「本机已有 / 本机没有」。</li></ul><h4>新增一道自检</h4><p><code>tools/regcheck</code> 第 14 条现在扫全部 Java 字符串字面量：凡是不在四个字体交集里的装饰符号都报红，并给到「文件:行 U+XXXX」。</p><p>这类问题的可怕之处在于它不编译失败、不看源码也看不出、只在进游戏之后出现在某几行——正是 regcheck 存在的理由。回退验证过：把 <code>▸</code> 放回去，检查立刻报</p><p>```</p><p>FAIL  no string uses a glyph the UI fonts cannot draw</p><p>renders as a box: src/main/java/com/hbmzz/ctrl/TerminalShell.java:369 U+25B8</p><p>```</p><h4>顺带</h4><p><code>tools/PreviewCtrl.java</code> 现在也能把终端窗口渲染成 PNG（<code>term-open</code> / <code>term-suggest</code> / <code>term-help</code> 三张），不用进游戏就能看字体大小、补全浮层遮挡、翻屏指示。上面那个方框就是这样被抓到的。</p><h4>验证</h4><ul><li>regcheck 14/14、termcheck 38/38、videocheck 26/26、linkercheck 21 通过 1 跳过</li><li>仍需进游戏确认的部分没有变化：GUI 缩放 2/3 下的字号、对着真 RBMK 控制棒打 <code>ev</code> 的手感</li></ul>"
-        },
-        {
-          "id": "hbmzz#v2.4.0",
-          "modId": "hbmzz",
-          "platform": "github",
-          "repo": "YSB-NOYB/HBMZZ-MOD",
-          "tag": "v2.4.0",
-          "version": "2.4.0",
-          "channel": "release",
-          "hotfix": false,
-          "major": false,
-          "unstable": false,
-          "name": "v2.4.0 控制面板的终端",
-          "publishedAt": "2026-11-05T04:50:17Z",
-          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.4.0",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "name": "hbmzz-2.4.0.jar",
-              "kind": "mod",
-              "size": 987849,
-              "downloads": 9,
-              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.4.0/hbmzz-2.4.0.jar",
-              "mirror": null
-            }
-          ],
-          "downloads": 9,
-          "notesText": "表盘回答「现在多少」，回答不了「4 号机组现在怎么样」\n新增控件「终端」：放在机器控制面板的画布上，右键它开窗，用命令读写 A–F 上绑定的所有机器。不必为了一个读数摆一排表盘，也不必为了改一个值去转旋钮。\n 怎么用\n| 命令 | 作用 |\n| --- | --- |\n| ls | 列出 A–F：名字、坐标、可读键数、可发事件数；▸ 是当前目标 |\n| use B | 切换目标（也认 sel，字母大小写都行） |\n| read / read heat | 读全部数据，或只读一个键 |\n| keys / events | 只列可读键名 / 只列事件与它带的变量 |\n| ev rbmkctrlsetlevel level=40 | 发事件；不带等号的词按 1 处理，适合 turretsettarget passive |\n| set level 40 | 只知道变量名就行，终端自己找对应事件 |\n| help / clear | 命令列表 / 清屏（历史仍在键盘上） |\n目标机器两个入口：窗口上方 A–F 六个标签点一下，或直接打 use B。提示符会变成 B，面板上那块终端贴纸显示同一个目标——它存的是面板的存档字段，所以多人看到的目标一致。\n补全：Tab 按上下文给候选——命令名 → 已绑定槽位 → 当前机器的数据键 → 该事件携带的变量（ev … 之后补出 level=）。多候选时列表浮在输入框上方，继续 Tab 循环、Shift+Tab 反向、Enter 采用并执行；↑/↓ 取回历史，PgUp/PgDn 翻屏，Ctrl+V 粘贴，Esc 退回面板。\n 三个设计决定\n1. 它是第三族控件。 原有控件只分「读机器」和「写机器」，方向相反。终端两边都做，而且不绑某一台机器——它绑整块面板。所以它既不能算读也不能算写，CtrlType 里单独加了一个 TERMINAL。\n2. widget.link 对终端 = 当前目标，不是接线。复用同一字段让存档、解绑、越界校验全部免费；刚放下或目标被解绑时会自动落到第一个已绑定槽位，不会挂在一格空气上。\n3. 解析在服务端，补全在客户端。 窗口只把一行文本交给服务端，机器、事件、变量都由服务端拿自己那份面板解析。所以终端能做的事和手动转一个旋钮完全一样，改过的客户端多不出一件事。命令限速 10 条/秒——旋钮一次只发一个值，回车可以一直按。\n失败会说人话：没选目标、槽位是空的、机器已不在、离面板超过 8 格、事件被拒，各有各的提示，不给沉默。\n 顺带修的两个静默失效\n- GuiCtrlPanel.mouseClicked 的右键分支无条件 return，会吞掉运行页的所有右键——「右键终端开窗」本来会是死的。现在只有编辑器的 widget: 前缀删除后 return。\n- 控件库行数原来写死 5 行，第 16 个类型就会盖",
-          "notesHtml": "<h4>表盘回答「现在多少」，回答不了「4 号机组现在怎么样」</h4><p>新增控件「终端」：放在机器控制面板的画布上，<strong>右键它</strong>开窗，用命令读写 A–F 上绑定的<strong>所有</strong>机器。不必为了一个读数摆一排表盘，也不必为了改一个值去转旋钮。</p><h4>怎么用</h4><p>| 命令 | 作用 |</p><p>| --- | --- |</p><p>| <code>ls</code> | 列出 A–F：名字、坐标、可读键数、可发事件数；<code>▸</code> 是当前目标 |</p><p>| <code>use B</code> | 切换目标（也认 <code>sel</code>，字母大小写都行） |</p><p>| <code>read</code> / <code>read heat</code> | 读全部数据，或只读一个键 |</p><p>| <code>keys</code> / <code>events</code> | 只列可读键名 / 只列事件与它带的变量 |</p><p>| <code>ev rbmk_ctrl_set_level level=40</code> | 发事件；不带等号的词按 1 处理，适合 <code>turret_set_target passive</code> |</p><p>| <code>set level 40</code> | 只知道变量名就行，终端自己找对应事件 |</p><p>| <code>help</code> / <code>clear</code> | 命令列表 / 清屏（历史仍在键盘上） |</p><p><strong>目标机器两个入口</strong>：窗口上方 A–F 六个标签点一下，或直接打 <code>use B</code>。提示符会变成 <code>B&gt;</code>，面板上那块终端贴纸显示同一个目标——它存的是面板的存档字段，所以多人看到的目标一致。</p><p><strong>补全</strong>：<code>Tab</code> 按上下文给候选——命令名 → 已绑定槽位 → 当前机器的数据键 → 该事件携带的变量（<code>ev …</code> 之后补出 <code>level=</code>）。多候选时列表浮在输入框上方，继续 <code>Tab</code> 循环、<code>Shift</code>+<code>Tab</code> 反向、<code>Enter</code> 采用并执行；<code>↑</code>/<code>↓</code> 取回历史，<code>PgUp</code>/<code>PgDn</code> 翻屏，<code>Ctrl+V</code> 粘贴，<code>Esc</code> 退回面板。</p><h4>三个设计决定</h4><p>1. <strong>它是第三族控件。</strong> 原有控件只分「读机器」和「写机器」，方向相反。终端两边都做，而且不绑某一台机器——它绑整块面板。所以它既不能算读也不能算写，<code>CtrlType</code> 里单独加了一个 <code>TERMINAL</code>。</p><p>2. <strong><code>widget.link</code> 对终端 = 当前目标</strong>，不是接线。复用同一字段让存档、解绑、越界校验全部免费；刚放下或目标被解绑时会自动落到第一个已绑定槽位，不会挂在一格空气上。</p><p>3. <strong>解析在服务端，补全在客户端。</strong> 窗口只把<strong>一行文本</strong>交给服务端，机器、事件、变量都由服务端拿自己那份面板解析。所以终端能做的事和手动转一个旋钮完全一样，改过的客户端多不出一件事。命令限速 10 条/秒——旋钮一次只发一个值，回车可以一直按。</p><p>失败会说人话：没选目标、槽位是空的、机器已不在、离面板超过 8 格、事件被拒，各有各的提示，不给沉默。</p><h4>顺带修的两个静默失效</h4><ul><li><code>GuiCtrlPanel.mouseClicked</code> 的右键分支无条件 <code>return</code>，会吞掉运行页的所有右键——「右键终端开窗」本来会是死的。现在只有编辑器的 <code>widget:</code> 前缀删除后 return。</li><li>控件库行数原来写死 5 行，第 16 个类型就会盖住检查器；改成按类型数推导。</li></ul><h4>自检</h4><ul><li><strong>新增 <code>tools/termcheck</code>（38 项）</strong>：跑真 <code>TerminalShell</code> + 真 <code>CtrlPanel</code>/<code>CtrlWidget</code>，复用 <code>linkercheck</code> 的 MC 桩。专测游戏里只能靠按 Tab 才看得见的补全行为：起始位置、前缀过滤、<code>use</code> 只给已绑定槽位、<code>ev …</code> 之后补 <code>level=</code>、行中间光标补全、改目标标脏、各种报错路径。</li><li><strong><code>regcheck</code> 5 → 13 条</strong>：每种 <code>CtrlType</code> 是否都有 <code>CtrlPainter</code> 分支（漏了就静默画成灰板）、是否都有面板说明、终端命令表与 <code>help</code> 是否一致。做了回退验证：删掉 <code>case TERMINAL:</code> 和一条 <code>USAGE.put</code>，两条都准确报红，再恢复。</li><li><code>videocheck</code> 26/26，<code>linkercheck</code> 21 passed / 1 skipped。</li></ul><h4>仍需进游戏确认</h4><p>终端窗口在 GUI scale 2/3 下的字号观感、按 Tab 时补全列表的浮层遮挡、以及真机上 <code>ev</code> 打到 RBMK 控制棒的手感。</p>"
         }
       ],
       "latest": {
-        "id": "hbmzz#v6.1.5",
+        "id": "hbmzz#v6.1.6",
         "modId": "hbmzz",
         "platform": "github",
         "repo": "YSB-NOYB/HBMZZ-MOD",
-        "tag": "v6.1.5",
-        "version": "6.1.5",
+        "tag": "v6.1.6",
+        "version": "6.1.6",
         "channel": "release",
         "hotfix": false,
         "major": false,
         "unstable": false,
-        "name": "HBMZZ 6.1.5 — 官网音乐播放器与削频调音台",
-        "publishedAt": "2026-12-12T02:57:23Z",
-        "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v6.1.5",
+        "name": "HBMZZ 6.1.6 — 模组列表图标，六个容器一套标识",
+        "publishedAt": "2026-12-12T14:59:04Z",
+        "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v6.1.6",
         "prerelease": false,
         "draft": false,
         "assets": [
           {
-            "name": "hbmzz-6.1.5.jar",
+            "name": "hbmzz-6.1.6.jar",
             "kind": "mod",
-            "size": 38568493,
-            "downloads": 4,
-            "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.5/hbmzz-6.1.5.jar",
+            "size": 38616565,
+            "downloads": 2,
+            "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.6/hbmzz-6.1.6.jar",
             "mirror": null
           }
         ],
-        "downloads": 4,
-        "notesText": "HBMZZ 6.1.5 — 官网：网易云音乐播放器 + 工具页削频调音\nmod 本体没有任何变化，游戏内的方块、列车、内核逻辑与 6.1.4 完全一致。本次只更新官网（GitHub Pages）的两个页面，并随版本发布流程 bump 版本号。已安装 6.1.4 的用户无需更新 jar。\n- 音乐页（music.html）：新增官网内置音乐播放器，同样需要输入口令 discowave 进入。网易云接口走同源 Worker 代理（/music-api/search / /url / /audio / /img），支持搜索、曲目列表、播放/进度/音量，封面走图片代理规避混合内容；播放直链在 Cloudflare IP 上受限时自动优雅降级。\n- 工具页 ↔ 音乐页直连：两页通过 BroadcastChannel + localStorage 通道（hbmzz-music-link）直接通信，音乐页把当前曲目回传给工具页状态条，工具页可主动下发调音参数。\n- 真正的削频调音台：reasim 工作台新增削频台，频率 20Hz–20kHz 对数刻度、Q 值与深度可调，带 50/100/440/1k/3k/8k Hz 快捷按钮。实现为二阶 RBJ notch 双二阶滤波器 + 干湿混合，参数平滑过渡；本地验证 440Hz 衰减约 -45dB、2000Hz 基本不变、深度 0 时完全透明。\n- 站点版本戳对齐：build.gradle / mcmod.info / data.js 统一为 6.1.5。\n访问：https://hbm-zz.ysbdwz.dpdns.org/\n---\n| 文件 | 说明 |\n|---|---|\n| hbmzz-6.1.5.jar | 内容与 6.1.4 一致，仅版本号更新；新装用户可用 |\n| hbmzz-6.1.5-sources.jar | 源码，供参考/排查 |",
-        "notesHtml": "<h4>HBMZZ 6.1.5 — 官网：网易云音乐播放器 + 工具页削频调音</h4><p><strong>mod 本体没有任何变化</strong>，游戏内的方块、列车、内核逻辑与 6.1.4 完全一致。本次只更新官网（GitHub Pages）的两个页面，并随版本发布流程 bump 版本号。已安装 6.1.4 的用户无需更新 jar。</p><ul><li><strong>音乐页（music.html）</strong>：新增官网内置音乐播放器，同样需要输入口令 <code>discowave</code> 进入。网易云接口走同源 Worker 代理（<code>/music-api/search</code> / <code>/url</code> / <code>/audio</code> / <code>/img</code>），支持搜索、曲目列表、播放/进度/音量，封面走图片代理规避混合内容；播放直链在 Cloudflare IP 上受限时自动优雅降级。</li><li><strong>工具页 ↔ 音乐页直连</strong>：两页通过 <code>BroadcastChannel</code> + <code>localStorage</code> 通道（<code>hbmzz-music-link</code>）直接通信，音乐页把当前曲目回传给工具页状态条，工具页可主动下发调音参数。</li><li><strong>真正的削频调音台</strong>：reasim 工作台新增削频台，频率 20Hz–20kHz 对数刻度、Q 值与深度可调，带 50/100/440/1k/3k/8k Hz 快捷按钮。实现为二阶 RBJ notch 双二阶滤波器 + 干湿混合，参数平滑过渡；本地验证 440Hz 衰减约 -45dB、2000Hz 基本不变、深度 0 时完全透明。</li><li><strong>站点版本戳对齐</strong>：<code>build.gradle</code> / <code>mcmod.info</code> / <code>data.js</code> 统一为 6.1.5。</li></ul><p>访问：https://hbm-zz.ysbdwz.dpdns.org/</p><p>---</p><p>| 文件 | 说明 |</p><p>|---|---|</p><p>| <code>hbmzz-6.1.5.jar</code> | 内容与 6.1.4 一致，仅版本号更新；新装用户可用 |</p><p>| <code>hbmzz-6.1.5-sources.jar</code> | 源码，供参考/排查 |</p>"
+        "downloads": 2,
+        "notesText": "只改元数据与图标，游戏内容一行未动。\n六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + H 徽记（电站与原子），只换强调色——本体琥珀、rsaudio 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。\n- 图标落盘：256×256 的 assets/<modid/logo.png，mcmod.info 的 logoFile 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。\n- 顺手修掉一个真 bug：HBMZZPJ-TH 的 processResources 用 expand 时按本机默认编码（GBK）读文件，打进 jar 的 mcmod.info 中文描述变成 HBMZZ 闄勫睘。现在 filteringCharset 钉死 UTF-8。\n- 官网同步：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。\n- 验证：JDK 8 / Gradle 4.10.3 gradle build BUILD SUCCESSFUL；开包确认 logo.png 在位、mcmod.info 的 version / logoFile 正确；syncsite.py --check 与 audithtml.py 全绿。\n同一批发布的附属：hbmzz-addon-0.1.1、hbmzz-mod-cga-0.1.1、HBMZZPJ-TH-1.0.1、hbmzz-rbmk-1.0.2——各自仓库都已发 release。\n已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。",
+        "notesHtml": "<p><strong>只改元数据与图标，游戏内容一行未动。</strong></p><p>六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + <code>H</code> 徽记（电站与原子），只换强调色——本体琥珀、<code>rsaudio</code> 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。</p><ul><li><strong>图标落盘</strong>：256×256 的 <code>assets/&lt;modid&gt;/logo.png</code>，<code>mcmod.info</code> 的 <code>logoFile</code> 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。</li><li><strong>顺手修掉一个真 bug</strong>：HBMZZPJ-TH 的 <code>processResources</code> 用 <code>expand</code> 时按本机默认编码（GBK）读文件，打进 jar 的 <code>mcmod.info</code> 中文描述变成 <code>HBMZZ 闄勫睘</code>。现在 <code>filteringCharset</code> 钉死 UTF-8。</li><li><strong>官网同步</strong>：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。</li><li><strong>验证</strong>：JDK 8 / Gradle 4.10.3 <code>gradle build</code> BUILD SUCCESSFUL；开包确认 <code>logo.png</code> 在位、<code>mcmod.info</code> 的 <code>version</code> / <code>logoFile</code> 正确；<code>sync_site.py --check</code> 与 <code>audit_html.py</code> 全绿。</li></ul><p>同一批发布的附属：<code>hbmzz-addon-0.1.1</code>、<code>hbmzz-mod-cga-0.1.1</code>、<code>HBMZZPJ-TH-1.0.1</code>、<code>hbmzz-rbmk-1.0.2</code>——各自仓库都已发 release。</p><p>已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。</p>"
       },
-      "downloads": 375,
+      "downloads": 372,
       "pendingTag": null,
       "error": null,
       "licenseSource": "repo"
