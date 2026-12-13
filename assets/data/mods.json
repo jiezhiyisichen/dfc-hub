@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T02:47:26.219Z",
+  "generatedAt": "2026-12-13T17:27:56.916Z",
   "count": 2,
   "mods": [
     {
@@ -1029,12 +1029,12 @@
               "name": "hbmzz-6.1.6.jar",
               "kind": "mod",
               "size": 38616565,
-              "downloads": 2,
+              "downloads": 5,
               "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.6/hbmzz-6.1.6.jar",
               "mirror": null
             }
           ],
-          "downloads": 2,
+          "downloads": 5,
           "notesText": "只改元数据与图标，游戏内容一行未动。\n六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + H 徽记（电站与原子），只换强调色——本体琥珀、rsaudio 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。\n- 图标落盘：256×256 的 assets/<modid/logo.png，mcmod.info 的 logoFile 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。\n- 顺手修掉一个真 bug：HBMZZPJ-TH 的 processResources 用 expand 时按本机默认编码（GBK）读文件，打进 jar 的 mcmod.info 中文描述变成 HBMZZ 闄勫睘。现在 filteringCharset 钉死 UTF-8。\n- 官网同步：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。\n- 验证：JDK 8 / Gradle 4.10.3 gradle build BUILD SUCCESSFUL；开包确认 logo.png 在位、mcmod.info 的 version / logoFile 正确；syncsite.py --check 与 audithtml.py 全绿。\n同一批发布的附属：hbmzz-addon-0.1.1、hbmzz-mod-cga-0.1.1、HBMZZPJ-TH-1.0.1、hbmzz-rbmk-1.0.2——各自仓库都已发 release。\n已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。",
           "notesHtml": "<p><strong>只改元数据与图标，游戏内容一行未动。</strong></p><p>六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + <code>H</code> 徽记（电站与原子），只换强调色——本体琥珀、<code>rsaudio</code> 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。</p><ul><li><strong>图标落盘</strong>：256×256 的 <code>assets/&lt;modid&gt;/logo.png</code>，<code>mcmod.info</code> 的 <code>logoFile</code> 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。</li><li><strong>顺手修掉一个真 bug</strong>：HBMZZPJ-TH 的 <code>processResources</code> 用 <code>expand</code> 时按本机默认编码（GBK）读文件，打进 jar 的 <code>mcmod.info</code> 中文描述变成 <code>HBMZZ 闄勫睘</code>。现在 <code>filteringCharset</code> 钉死 UTF-8。</li><li><strong>官网同步</strong>：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。</li><li><strong>验证</strong>：JDK 8 / Gradle 4.10.3 <code>gradle build</code> BUILD SUCCESSFUL；开包确认 <code>logo.png</code> 在位、<code>mcmod.info</code> 的 <code>version</code> / <code>logoFile</code> 正确；<code>sync_site.py --check</code> 与 <code>audit_html.py</code> 全绿。</li></ul><p>同一批发布的附属：<code>hbmzz-addon-0.1.1</code>、<code>hbmzz-mod-cga-0.1.1</code>、<code>HBMZZPJ-TH-1.0.1</code>、<code>hbmzz-rbmk-1.0.2</code>——各自仓库都已发 release。</p><p>已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。</p>"
         },
@@ -1946,16 +1946,16 @@
             "name": "hbmzz-6.1.6.jar",
             "kind": "mod",
             "size": 38616565,
-            "downloads": 2,
+            "downloads": 5,
             "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.6/hbmzz-6.1.6.jar",
             "mirror": null
           }
         ],
-        "downloads": 2,
+        "downloads": 5,
         "notesText": "只改元数据与图标，游戏内容一行未动。\n六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + H 徽记（电站与原子），只换强调色——本体琥珀、rsaudio 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。\n- 图标落盘：256×256 的 assets/<modid/logo.png，mcmod.info 的 logoFile 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。\n- 顺手修掉一个真 bug：HBMZZPJ-TH 的 processResources 用 expand 时按本机默认编码（GBK）读文件，打进 jar 的 mcmod.info 中文描述变成 HBMZZ 闄勫睘。现在 filteringCharset 钉死 UTF-8。\n- 官网同步：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。\n- 验证：JDK 8 / Gradle 4.10.3 gradle build BUILD SUCCESSFUL；开包确认 logo.png 在位、mcmod.info 的 version / logoFile 正确；syncsite.py --check 与 audithtml.py 全绿。\n同一批发布的附属：hbmzz-addon-0.1.1、hbmzz-mod-cga-0.1.1、HBMZZPJ-TH-1.0.1、hbmzz-rbmk-1.0.2——各自仓库都已发 release。\n已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。",
         "notesHtml": "<p><strong>只改元数据与图标，游戏内容一行未动。</strong></p><p>六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + <code>H</code> 徽记（电站与原子），只换强调色——本体琥珀、<code>rsaudio</code> 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。</p><ul><li><strong>图标落盘</strong>：256×256 的 <code>assets/&lt;modid&gt;/logo.png</code>，<code>mcmod.info</code> 的 <code>logoFile</code> 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。</li><li><strong>顺手修掉一个真 bug</strong>：HBMZZPJ-TH 的 <code>processResources</code> 用 <code>expand</code> 时按本机默认编码（GBK）读文件，打进 jar 的 <code>mcmod.info</code> 中文描述变成 <code>HBMZZ 闄勫睘</code>。现在 <code>filteringCharset</code> 钉死 UTF-8。</li><li><strong>官网同步</strong>：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。</li><li><strong>验证</strong>：JDK 8 / Gradle 4.10.3 <code>gradle build</code> BUILD SUCCESSFUL；开包确认 <code>logo.png</code> 在位、<code>mcmod.info</code> 的 <code>version</code> / <code>logoFile</code> 正确；<code>sync_site.py --check</code> 与 <code>audit_html.py</code> 全绿。</li></ul><p>同一批发布的附属：<code>hbmzz-addon-0.1.1</code>、<code>hbmzz-mod-cga-0.1.1</code>、<code>HBMZZPJ-TH-1.0.1</code>、<code>hbmzz-rbmk-1.0.2</code>——各自仓库都已发 release。</p><p>已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。</p>"
       },
-      "downloads": 372,
+      "downloads": 375,
       "pendingTag": null,
       "error": null,
       "licenseSource": "repo"
