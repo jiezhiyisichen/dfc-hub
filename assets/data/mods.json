@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T12:18:55.036Z",
+  "generatedAt": "2026-12-16T21:40:28.305Z",
   "count": 2,
   "mods": [
     {
@@ -1915,12 +1915,12 @@
               "name": "hbmzz-2.4.1.jar",
               "kind": "mod",
               "size": 987937,
-              "downloads": 10,
+              "downloads": 11,
               "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.4.1/hbmzz-2.4.1.jar",
               "mirror": null
             }
           ],
-          "downloads": 10,
+          "downloads": 11,
           "notesText": "终端上那排方框\n2.4.0 的终端里，ls 用 ▸ 标当前目标。这个字符在 Consolas 里有字形，在 Microsoft YaHei 里没有——而终端窗口是逐行选字体的：哪一行带中文，就用中文字体。机器名恰好都是中文，于是这个标记只在最该看清的那几行变成了方框，纯英文行反而是好的。\n现在换成 ：四个候选字体（Consolas / Microsoft YaHei / SimHei / Dialog）都有字形，9 px 下宽度只差 1 像素，名字列不会歪。\n 一并修掉\n- 补全列表角上的 +N 原来画在候选文字尾巴上，读起来像候选名的一部分。现在给它留了单独一列，候选按剩余宽度截断。\n- 视频广播器的预览行用了 ✔ / ⚠，原版字体同样没有这两个字形（在 1.12.2 里也是方框）。改成文字，靠颜色区分「本机已有 / 本机没有」。\n 新增一道自检\ntools/regcheck 第 14 条现在扫全部 Java 字符串字面量：凡是不在四个字体交集里的装饰符号都报红，并给到「文件:行 U+XXXX」。\n这类问题的可怕之处在于它不编译失败、不看源码也看不出、只在进游戏之后出现在某几行——正是 regcheck 存在的理由。回退验证过：把 ▸ 放回去，检查立刻报\n \n 顺带\ntools/PreviewCtrl.java 现在也能把终端窗口渲染成 PNG（term-open / term-suggest / term-help 三张），不用进游戏就能看字体大小、补全浮层遮挡、翻屏指示。上面那个方框就是这样被抓到的。\n 验证\n- regcheck 14/14、termcheck 38/38、videocheck 26/26、linkercheck 21 通过 1 跳过\n- 仍需进游戏确认的部分没有变化：GUI 缩放 2/3 下的字号、对着真 RBMK 控制棒打 ev 的手感",
           "notesHtml": "<h4>终端上那排方框</h4><p>2.4.0 的终端里，<code>ls</code> 用 <code>▸</code> 标当前目标。这个字符在 Consolas 里有字形，在 Microsoft YaHei 里没有——而终端窗口是<strong>逐行</strong>选字体的：哪一行带中文，就用中文字体。机器名恰好都是中文，于是这个标记只在最该看清的那几行变成了方框，纯英文行反而是好的。</p><p>现在换成 <code>*</code>：四个候选字体（Consolas / Microsoft YaHei / SimHei / Dialog）都有字形，9 px 下宽度只差 1 像素，名字列不会歪。</p><h4>一并修掉</h4><ul><li>补全列表角上的 <code>+N</code> 原来画在候选文字尾巴上，读起来像候选名的一部分。现在给它留了单独一列，候选按剩余宽度截断。</li><li>视频广播器的预览行用了 <code>✔</code> / <code>⚠</code>，原版字体同样没有这两个字形（在 1.12.2 里也是方框）。改成文字，靠颜色区分「本机已有 / 本机没有」。</li></ul><h4>新增一道自检</h4><p><code>tools/regcheck</code> 第 14 条现在扫全部 Java 字符串字面量：凡是不在四个字体交集里的装饰符号都报红，并给到「文件:行 U+XXXX」。</p><p>这类问题的可怕之处在于它不编译失败、不看源码也看不出、只在进游戏之后出现在某几行——正是 regcheck 存在的理由。回退验证过：把 <code>▸</code> 放回去，检查立刻报</p><p>```</p><p>FAIL  no string uses a glyph the UI fonts cannot draw</p><p>renders as a box: src/main/java/com/hbmzz/ctrl/TerminalShell.java:369 U+25B8</p><p>```</p><h4>顺带</h4><p><code>tools/PreviewCtrl.java</code> 现在也能把终端窗口渲染成 PNG（<code>term-open</code> / <code>term-suggest</code> / <code>term-help</code> 三张），不用进游戏就能看字体大小、补全浮层遮挡、翻屏指示。上面那个方框就是这样被抓到的。</p><h4>验证</h4><ul><li>regcheck 14/14、termcheck 38/38、videocheck 26/26、linkercheck 21 通过 1 跳过</li><li>仍需进游戏确认的部分没有变化：GUI 缩放 2/3 下的字号、对着真 RBMK 控制棒打 <code>ev</code> 的手感</li></ul>"
         }
@@ -1955,7 +1955,7 @@
         "notesText": "只改元数据与图标，游戏内容一行未动。\n六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + H 徽记（电站与原子），只换强调色——本体琥珀、rsaudio 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。\n- 图标落盘：256×256 的 assets/<modid/logo.png，mcmod.info 的 logoFile 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。\n- 顺手修掉一个真 bug：HBMZZPJ-TH 的 processResources 用 expand 时按本机默认编码（GBK）读文件，打进 jar 的 mcmod.info 中文描述变成 HBMZZ 闄勫睘。现在 filteringCharset 钉死 UTF-8。\n- 官网同步：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。\n- 验证：JDK 8 / Gradle 4.10.3 gradle build BUILD SUCCESSFUL；开包确认 logo.png 在位、mcmod.info 的 version / logoFile 正确；syncsite.py --check 与 audithtml.py 全绿。\n同一批发布的附属：hbmzz-addon-0.1.1、hbmzz-mod-cga-0.1.1、HBMZZPJ-TH-1.0.1、hbmzz-rbmk-1.0.2——各自仓库都已发 release。\n已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。",
         "notesHtml": "<p><strong>只改元数据与图标，游戏内容一行未动。</strong></p><p>六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + <code>H</code> 徽记（电站与原子），只换强调色——本体琥珀、<code>rsaudio</code> 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。</p><ul><li><strong>图标落盘</strong>：256×256 的 <code>assets/&lt;modid&gt;/logo.png</code>，<code>mcmod.info</code> 的 <code>logoFile</code> 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。</li><li><strong>顺手修掉一个真 bug</strong>：HBMZZPJ-TH 的 <code>processResources</code> 用 <code>expand</code> 时按本机默认编码（GBK）读文件，打进 jar 的 <code>mcmod.info</code> 中文描述变成 <code>HBMZZ 闄勫睘</code>。现在 <code>filteringCharset</code> 钉死 UTF-8。</li><li><strong>官网同步</strong>：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。</li><li><strong>验证</strong>：JDK 8 / Gradle 4.10.3 <code>gradle build</code> BUILD SUCCESSFUL；开包确认 <code>logo.png</code> 在位、<code>mcmod.info</code> 的 <code>version</code> / <code>logoFile</code> 正确；<code>sync_site.py --check</code> 与 <code>audit_html.py</code> 全绿。</li></ul><p>同一批发布的附属：<code>hbmzz-addon-0.1.1</code>、<code>hbmzz-mod-cga-0.1.1</code>、<code>HBMZZPJ-TH-1.0.1</code>、<code>hbmzz-rbmk-1.0.2</code>——各自仓库都已发 release。</p><p>已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。</p>"
       },
-      "downloads": 376,
+      "downloads": 377,
       "pendingTag": null,
       "error": null,
       "licenseSource": "repo"
