@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T08:04:41.727Z",
+  "generatedAt": "2026-12-18T14:57:42.531Z",
   "count": 2,
   "mods": [
     {
@@ -22,6 +22,36 @@
         "ForgeGradle-example"
       ],
       "releases": [
+        {
+          "id": "rbmk-monitor#18.9.0",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.9.0",
+          "version": "18.9.0",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "RBMK Monitor v18.9.0 · 值班日志成就",
+          "publishedAt": "2026-12-18T19:55:09+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.9.0",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.9.0.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.9.0/RBMK-Monitor-18.9.0.jar",
+              "mirror": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.9.0 - 值班日志成就系统\n- 原版成就页单开一页，1012 项成就分四大主题\n- 链式进阶：完成一个解锁升级版（17条链）\n- 通用计数器引擎判定，纯数据无新增物品\n- 名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项\n署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi\n原作：https://gitee.com/jiezhi-bililbli/a-polluted-world",
+          "notesHtml": "<p>v18.9.0 - 值班日志成就系统</p><ul><li>原版成就页单开一页，1012 项成就分四大主题</li><li>链式进阶：完成一个解锁升级版（17条链）</li><li>通用计数器引擎判定，纯数据无新增物品</li><li>名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项</li></ul><p>署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi</p><p>原作：https://gitee.com/jiezhi-bililbli/a-polluted-world</p>"
+        },
         {
           "id": "rbmk-monitor#18.8.8",
           "modId": "rbmk-monitor",
@@ -923,67 +953,37 @@
           "downloads": null,
           "notesText": "v17.4 · 刷新率调节器（两个版本 + 权限认证）\n一块屏的刷新间隔，决定服务端多久扫一次堆芯。以前这个值只能靠 config/jiezhirbmkmod.cfg 一刀切，谁都没法单独调某一块屏。这一版把它做成了手上能拿的物品：潜行 + 右键对准屏幕，档位就往上跳一格，聊天栏回一句坐标和结果。\n同时做了两件事，让这件东西在服务器上不至于出乱子：一件给 OP，一件给所有人，并且两者都有身份校验。\n1. 完整版（rbmkrefreshtuner）：五档，仅限 OP\n档位\n刷新间隔\n说明\n默认\n本屏出厂值（通常 200 ms）\n放置时快照下来的值\n低\n500 ms\n降频，省服务端负载\n中\n300 ms\n降频\n高\n100 ms\n提频，看细节\n超高\n50 ms\n等于每 tick 刷新，柱子多时吃服务器\n- 循环顺序：默认 → 低 → 中 → 高 → 超高 → 默认\n- 仅限权限等级 2（和 /gamemode 同一条线）\n- 普通玩家拿着它蹲下右键，会被直接拒绝：屏幕一个数值都不动，聊天栏红字回一句「调节失败：需要管理员权限」，后面灰色小字提示改用普通版\n2. 普通版（rbmkrefreshtunerbasic）：四档，任何人可用\n档位\n刷新间隔\n默认\n本屏出厂值（通常 200 ms）\n低\n500 ms\n中\n300 ms\n中高\n250 ms\n- 循环顺序：默认 → 低 → 中 → 中高 → 默认\n- 没有 高（100 ms）和 超高（50 ms），这是它和完整版的唯一区别\n- 不需要 OP，任何玩家都能用；OP 拿它也是这四档\n- 两版贴图、合成表都不同，普通版便宜些：铁锭 + 红石 + 玻璃板 + 石按钮\n3. 「默认」档到底指什么\n不是\"当前配置里的值\"，是这块屏第一次保存时快照下来的出厂值（存在 NBT 的 BaseRefreshMs 里）。\n所以服主后来把配置从 200 改成 300，已经放下的屏点\"默认\"仍然回到 200——不会因为改配置就把玩家之前的选择偷偷改名。想改老屏，拿调节器手动调。\n4. 顺手修的两个问题\n客户端不刷新：MessageRbmkMonitorScreen 里 refreshMs 字段读出来之后被丢掉了，从没调过 setClientRefreshMs。结果调完档位，屏幕看起来没反应，要重新载入才生效。现在收到包就应用。\n局域网访客被当成 OP：单人存档开局域网后，集成服务器仍然报告 isSinglePlayer() == true。如果只按这个判，加进来的朋友会被当成房主，能直接把屏拉到 50 ms。改成比对 getServerOwner() 的玩家名（大小写不敏感）：只有房主本人算 OP，访客要么被 /op，要么只能用普通版。专用服务器上仍走正常 OP 名单。\n5. 详细的权限矩阵\n玩家身份\n完整版（五档）\n普通版（四档）\n服务器",
           "notesHtml": "<p>v17.4 · 刷新率调节器（两个版本 + 权限认证）</p><p>一块屏的刷新间隔，决定服务端多久扫一次堆芯。以前这个值只能靠 config/jiezhirbmkmod.cfg 一刀切，谁都没法单独调某一块屏。这一版把它做成了手上能拿的物品：潜行 + 右键对准屏幕，档位就往上跳一格，聊天栏回一句坐标和结果。</p><p>同时做了两件事，让这件东西在服务器上不至于出乱子：一件给 OP，一件给所有人，并且两者都有身份校验。</p><p>1. 完整版（rbmk_refresh_tuner）：五档，仅限 OP</p><p>档位</p><p>刷新间隔</p><p>说明</p><p>默认</p><p>本屏出厂值（通常 200 ms）</p><p>放置时快照下来的值</p><p>低</p><p>500 ms</p><p>降频，省服务端负载</p><p>中</p><p>300 ms</p><p>降频</p><p>高</p><p>100 ms</p><p>提频，看细节</p><p>超高</p><p>50 ms</p><p>等于每 tick 刷新，柱子多时吃服务器</p><ul><li>循环顺序：默认 → 低 → 中 → 高 → 超高 → 默认</li><li>仅限权限等级 2（和 /gamemode 同一条线）</li><li>普通玩家拿着它蹲下右键，会被直接拒绝：屏幕一个数值都不动，聊天栏红字回一句「调节失败：需要管理员权限」，后面灰色小字提示改用普通版</li></ul><p>2. 普通版（rbmk_refresh_tuner_basic）：四档，任何人可用</p><p>档位</p><p>刷新间隔</p><p>默认</p><p>本屏出厂值（通常 200 ms）</p><p>低</p><p>500 ms</p><p>中</p><p>300 ms</p><p>中高</p><p>250 ms</p><ul><li>循环顺序：默认 → 低 → 中 → 中高 → 默认</li><li>没有 高（100 ms）和 超高（50 ms），这是它和完整版的唯一区别</li><li>不需要 OP，任何玩家都能用；OP 拿它也是这四档</li><li>两版贴图、合成表都不同，普通版便宜些：铁锭 + 红石 + 玻璃板 + 石按钮</li></ul><p>3. 「默认」档到底指什么</p><p>不是&quot;当前配置里的值&quot;，是这块屏第一次保存时快照下来的出厂值（存在 NBT 的 BaseRefreshMs 里）。</p><p>所以服主后来把配置从 200 改成 300，已经放下的屏点&quot;默认&quot;仍然回到 200——不会因为改配置就把玩家之前的选择偷偷改名。想改老屏，拿调节器手动调。</p><p>4. 顺手修的两个问题</p><p>客户端不刷新：MessageRbmkMonitorScreen 里 refreshMs 字段读出来之后被丢掉了，从没调过 setClientRefreshMs。结果调完档位，屏幕看起来没反应，要重新载入才生效。现在收到包就应用。</p><p>局域网访客被当成 OP：单人存档开局域网后，集成服务器仍然报告 isSinglePlayer() == true。如果只按这个判，加进来的朋友会被当成房主，能直接把屏拉到 50 ms。改成比对 getServerOwner() 的玩家名（大小写不敏感）：只有房主本人算 OP，访客要么被 /op，要么只能用普通版。专用服务器上仍走正常 OP 名单。</p><p>5. 详细的权限矩阵</p><p>玩家身份</p><p>完整版（五档）</p><p>普通版（四档）</p><p>服务器 OP / 管理员</p><p>√ 五档，可到超高 50 ms</p><p>√ 四档，只是没有高 / 超高</p><p>普通玩家（非 OP）</p><p>× 拒绝，屏幕数值不变</p><p>√ 四档，最高 250 ms</p><p>单人存档房主</p><p>√ 视同 OP（无需开作弊）</p><p>√ 四档</p><p>局域网加入的访客</p><p>× 不算房主，需被 OP</p><p>√ 四档</p><p>拒绝时不改任何数值，也不用重新放置屏幕。</p><p>兼容性</p><ul><li>存档、TileEntity NBT：只新增两个键（BaseRefreshMs、RefreshTier），旧屏读不到就走默认值，行为与升级前完全一致</li><li>配置文件：零改动</li><li>网络包：只多用了原有的 refreshMs 字段，没有改包结构</li><li>两件物品都是新增注册名，不会和旧存档冲突</li></ul><p>验证</p><ul><li>用真实 TileRbmkMonitorScreen 的档位方法（脚本直接抽取，不是重写）跑了 380 项穷举：7 种出厂值 × 2 种身份 × 6 种起始档位 × 2 个物品，确认非 OP 用完整版永远不动屏幕、普通版永远进不了高/超高、间隔永远在 50–1000 ms 内</li><li>33 项场景：含单人无作弊、专用服务器、局域网房主、局域网访客、房主名大小写不同</li><li>出厂值设成 250 ms 时，「中高」和「默认」数值相同，档位仍能正确读回默认，下一次点击走「低」而不是弹回「中高」</li></ul><p>升级方式：gradlew.bat clean build → build/libs/RBMK-Monitor-17.4.jar，替换掉旧 jar 即可。</p><p>游戏内拿到物品：</p><p>/give @p jiezhirbmkmod:rbmk_refresh_tuner        完整版（OP）</p><p>/give @p jiezhirbmkmod:rbmk_refresh_tuner_basic  普通版（所有人）</p>"
-        },
-        {
-          "id": "rbmk-monitor#17.3",
-          "modId": "rbmk-monitor",
-          "platform": "gitee",
-          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
-          "tag": "17.3",
-          "version": "17.3",
-          "channel": "release",
-          "hotfix": false,
-          "major": false,
-          "unstable": false,
-          "name": "v17.3",
-          "publishedAt": "2026-11-20T19:03:13+08:00",
-          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/17.3",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "name": "RBMK-Monitor-17.3.jar",
-              "kind": "mod",
-              "size": 0,
-              "downloads": null,
-              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/17.3/RBMK-Monitor-17.3.jar",
-              "mirror": null
-            }
-          ],
-          "downloads": null,
-          "notesText": "v17.3 · 字库补齐（方框消失）+ 启动页页脚对齐\n这一版只修两块：屏幕上莫名其妙冒出来的空心方框，和启动画面右下角那个贴歪的百分比。没有新方块、没有新配方。\n1. 空心方框：字库里根本没有那个字\n启动画面上「RBMK 监控系统 2.0」的 系、「内核 2.0」的 核 显示成 □。不是渲染代码写错，是屏幕用的字体文件里没有这两个字——Java2D 找不到字形就只能画 .notdef，也就是那个空心方框。\n屏幕上的文字全部走模组内置的 rbmkfont.ttf（文泉驿微米黑的子集），当初按当时的界面截出来只有 544 个字。后来界面文案改过好几轮，新加的字没跟着进字库，于是：\n- 全项目（代码 + lang + json）一共用到 724 个字符\n- 旧字库覆盖不到的 319 个\n- 只要你界面上用到其中任何一个，它就变方框。除了标题的 系、版本的 核，屏幕待机页那行「右键开机 · 蹲下右键设置告警/红石」的红石两字同样是方框\n改法：字库按文泉驿微米黑重建，覆盖 GB2312 一级全部 3755 字 + 项目全部用字 + 常用符号，共 3897 字 / 774KB（原 110KB，jar 会大 0.65MB 左右）。\n再加一层兜底：新增按字符检查字形的测量/绘制逻辑（measure / drawText）。内置字体里没有的字，自动换成同字号的系统字体画，同样字体的一段连续字符合并成一次 drawString，不是逐字画，不影响帧率。以后界面再加新词，就算字库又没覆盖到，也不会再出现方框。\n顺带把右对齐/居中的测量改成和绘制完全一致的分段口径，宽度算不准导致的半像素偏移也一并没了。\n2. 启动页 100% 贴歪\n旧代码：textRight(\"100%\", 244, 152)。\n- 进度条画在 y=140…147，8 号字的墨迹占 146…152 → 压住了进度条底边\n- 右对齐到 244，但最后一个字形的右缘实际落在 244.67 → 比条右端多出 0.7 像素，顶到边框上\n改法：百分比不再吊在条下面，改成进度条上方的独立一行——左边「自检进度」，右边百分比，两者分别对齐进度条的 12 和 244 两端。条本身位置、颜色、动画都没变。\n3. 版本号\n17.2 → 17.3：build.gradle、@Mod(version=)、VERSION 常量、便携终端横幅、启动页 build 号（1720 → 1730）已同步。\n兼容性\n- 存档、TileEntity NBT、配置文件、网络包：零改动\n- 客户端渲染层改动，装不装光影都一样\n- 唯一代价：jar 变大约 0.65MB（字库 110KB → 774KB）\n验证\n- 全项目 724 个字符逐个跑 Font.canDisplay：新字库缺 0 个（旧字库缺 319 个）\n- 启动画面按真实代码路径重绘，标题",
-          "notesHtml": "<p>v17.3 · 字库补齐（方框消失）+ 启动页页脚对齐</p><p>这一版只修两块：屏幕上莫名其妙冒出来的空心方框，和启动画面右下角那个贴歪的百分比。没有新方块、没有新配方。</p><p>1. 空心方框：字库里根本没有那个字</p><p>启动画面上「RBMK 监控系统 2.0」的 系、「内核 2.0」的 核 显示成 □。不是渲染代码写错，是屏幕用的字体文件里没有这两个字——Java2D 找不到字形就只能画 .notdef，也就是那个空心方框。</p><p>屏幕上的文字全部走模组内置的 rbmk_font.ttf（文泉驿微米黑的子集），当初按当时的界面截出来只有 544 个字。后来界面文案改过好几轮，新加的字没跟着进字库，于是：</p><ul><li>全项目（代码 + lang + json）一共用到 724 个字符</li><li>旧字库覆盖不到的 319 个</li><li>只要你界面上用到其中任何一个，它就变方框。除了标题的 系、版本的 核，屏幕待机页那行「右键开机 · 蹲下右键设置告警/红石」的红石两字同样是方框</li></ul><p>改法：字库按文泉驿微米黑重建，覆盖 GB2312 一级全部 3755 字 + 项目全部用字 + 常用符号，共 3897 字 / 774KB（原 110KB，jar 会大 0.65MB 左右）。</p><p>再加一层兜底：新增按字符检查字形的测量/绘制逻辑（measure / drawText）。内置字体里没有的字，自动换成同字号的系统字体画，同样字体的一段连续字符合并成一次 drawString，不是逐字画，不影响帧率。以后界面再加新词，就算字库又没覆盖到，也不会再出现方框。</p><p>顺带把右对齐/居中的测量改成和绘制完全一致的分段口径，宽度算不准导致的半像素偏移也一并没了。</p><p>2. 启动页 100% 贴歪</p><p>旧代码：textRight(&quot;100%&quot;, 244, 152)。</p><ul><li>进度条画在 y=140…147，8 号字的墨迹占 146…152 → 压住了进度条底边</li><li>右对齐到 244，但最后一个字形的右缘实际落在 244.67 → 比条右端多出 0.7 像素，顶到边框上</li></ul><p>改法：百分比不再吊在条下面，改成进度条上方的独立一行——左边「自检进度」，右边百分比，两者分别对齐进度条的 12 和 244 两端。条本身位置、颜色、动画都没变。</p><p>3. 版本号</p><p>17.2 → 17.3：build.gradle、@Mod(version=)、VERSION 常量、便携终端横幅、启动页 build 号（1720 → 1730）已同步。</p><p>兼容性</p><ul><li>存档、TileEntity NBT、配置文件、网络包：零改动</li><li>客户端渲染层改动，装不装光影都一样</li><li>唯一代价：jar 变大约 0.65MB（字库 110KB → 774KB）</li></ul><p>验证</p><ul><li>全项目 724 个字符逐个跑 Font.canDisplay：新字库缺 0 个（旧字库缺 319 个）</li><li>启动画面按真实代码路径重绘，标题、自检日志、页脚几何逐像素核对</li><li>缺字兜底用生僻字（龘、靐、齉）实测：走系统字体正常显示，不再出方框</li></ul><p>升级方式：gradlew.bat clean build → build/libs/RBMK-Monitor-17.3.jar，替换掉旧 jar 即可。</p>"
         }
       ],
       "latest": {
-        "id": "rbmk-monitor#18.8.8",
+        "id": "rbmk-monitor#18.9.0",
         "modId": "rbmk-monitor",
         "platform": "gitee",
         "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
-        "tag": "18.8.8",
-        "version": "18.8.8",
+        "tag": "18.9.0",
+        "version": "18.9.0",
         "channel": "release",
         "hotfix": false,
         "major": false,
         "unstable": false,
-        "name": "v18.8.8",
-        "publishedAt": "2026-12-11T19:18:21+08:00",
-        "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.8",
+        "name": "RBMK Monitor v18.9.0 · 值班日志成就",
+        "publishedAt": "2026-12-18T19:55:09+08:00",
+        "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.9.0",
         "prerelease": false,
         "draft": false,
         "assets": [
           {
-            "name": "RBMK-Monitor-18.8.8.jar",
+            "name": "RBMK-Monitor-18.9.0.jar",
             "kind": "mod",
             "size": 0,
             "downloads": null,
-            "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.8/RBMK-Monitor-18.8.8.jar",
+            "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.9.0/RBMK-Monitor-18.9.0.jar",
             "mirror": null
           }
         ],
         "downloads": null,
-        "notesText": "v18.8.8\n稳定性维护版本。\n 本次\n- 事件订阅改为实例注册，与项目其余处理器保持一致，降低不同运行环境下的注册差异风险。\n- 补充 5 项源码级哨兵测试。\n- 版本由 18.8.7 升至 18.8.8。\n 累积\n- 18.8.7：屏幕永久黑屏根因修复（开机时间未同步导致渲染永久早退）\n- 18.8.6：纹理单元缓存同步\n- 18.8.5：断电待机画面修复\n- 18.8.4：合成配方 + 方块模型路径 + 名称翻译\n 说明\n- 附件：RBMK-Monitor-18.8.8.jar + RBMK-Monitor-18.8.8-src.zip\n- 安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。",
-        "notesHtml": "<h4>v18.8.8</h4><p>稳定性维护版本。</p><h4>本次</h4><ul><li>事件订阅改为实例注册，与项目其余处理器保持一致，降低不同运行环境下的注册差异风险。</li><li>补充 5 项源码级哨兵测试。</li><li>版本由 18.8.7 升至 18.8.8。</li></ul><h4>累积</h4><ul><li>18.8.7：屏幕永久黑屏根因修复（开机时间未同步导致渲染永久早退）</li><li>18.8.6：纹理单元缓存同步</li><li>18.8.5：断电待机画面修复</li><li>18.8.4：合成配方 + 方块模型路径 + 名称翻译</li></ul><h4>说明</h4><ul><li>附件：RBMK-Monitor-18.8.8.jar + RBMK-Monitor-18.8.8-src.zip</li><li>安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。</li></ul>"
+        "notesText": "v18.9.0 - 值班日志成就系统\n- 原版成就页单开一页，1012 项成就分四大主题\n- 链式进阶：完成一个解锁升级版（17条链）\n- 通用计数器引擎判定，纯数据无新增物品\n- 名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项\n署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi\n原作：https://gitee.com/jiezhi-bililbli/a-polluted-world",
+        "notesHtml": "<p>v18.9.0 - 值班日志成就系统</p><ul><li>原版成就页单开一页，1012 项成就分四大主题</li><li>链式进阶：完成一个解锁升级版（17条链）</li><li>通用计数器引擎判定，纯数据无新增物品</li><li>名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项</li></ul><p>署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi</p><p>原作：https://gitee.com/jiezhi-bililbli/a-polluted-world</p>"
       },
       "downloads": null,
       "pendingTag": null,
