@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T07:57:23.433Z",
+  "generatedAt": "2026-12-20T14:24:29.518Z",
   "count": 2,
   "mods": [
     {
@@ -1009,6 +1009,36 @@
       "ignore": [],
       "releases": [
         {
+          "id": "hbmzz#v6.1.7",
+          "modId": "hbmzz",
+          "platform": "github",
+          "repo": "YSB-NOYB/HBMZZ-MOD",
+          "tag": "v6.1.7",
+          "version": "6.1.7",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色",
+          "publishedAt": "2026-12-20T13:49:15Z",
+          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v6.1.7",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "hbmzz-6.1.7.jar",
+              "kind": "mod",
+              "size": 38618022,
+              "downloads": 1,
+              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.7/hbmzz-6.1.7.jar",
+              "mirror": null
+            }
+          ],
+          "downloads": 1,
+          "notesText": "HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色\n面向 Minecraft 1.12.2 / Forge 14.23.5.2847。本版把三处事故时序开放为可调、给广播器加上弹窗颜色，并把 rsaudio / AI 广播的默认 TTS 换成贾维斯音色；官网 OST 同步上线两首新曲。\n 改动一览\n| 项目 | 说明 |\n|---|---|\n| RBMK 跳棒时长 | rbmk.cfg 的 jumpTicks，默认 1200 tick（1 分钟），范围 20–24000 |\n| DFC 融毁阶段 | dfcShutdown.cfg 新增 rearmTicks；连同 retractSeconds / holdSeconds / fallbackTicks 四阶段全可调 |\n| 广播器颜色 | GUI 新增 6 位十六进制颜色框，红石触发的右下角弹窗按所选颜色显示，TTS 同步播报 |\n| 贾维斯音色 | 默认 TTS 模型改为 MIT 的 enGB-jarvis-high，GPL-3.0 分发并保留上游署名 |\n| 官网 OST | 新增 meltdown、startup 两首曲目（HBMZZ 创作，含 ID3 曲名与封面） |\n 分节详述\nRBMK 蒸汽爆炸跳棒时长可调。 蒸汽爆满触发的分级起爆，此前跳棒到掀盖固定 1200 tick。现在由 config/hbmzz/rbmk.cfg 的 jumpTicks 控制，想快一点看爆炸或慢一点留预警窗口都行。扫描间隔、起爆威力等原有配置不变。\nDFC 融毁每阶段时间可调。 自动关停状态机原有 retract（降温坡道）、hold（零度保持）、fallback（无倒计时兜底）三段已可配；本版把最后一段 rearm（完成后重新武装所需的平静时长）从硬编码 200 tick 提升为 rearmTicks 配置项，默认 200（10 秒），范围 20–24000。至此四个阶段全部可调。\n广播器弹窗颜色。 广播器界面新增一个颜色输入框，填 6 位十六进制 RRGGBB（如 3AA0FF），旁边有实时色块。收到红石上升沿时，范围内玩家右下角的弹窗按该颜色绘制左侧强调条，同时用 TTS 念出预设的朗读文本。标题、正文、颜色、朗读文本全部在 GUI 中设置；颜色随网络包与 NBT 一起保存，旧存档缺该字段时回落到默认青蓝。\n贾维斯音色（GPL-3.0）。 rsaudio 与 AI 控制节点的广播默认音色改为 enGB-jarvis-high（钢铁侠 J.A.R.V.I.S. 风格英文音色，源自 MIT 的 piper-jarvis-high）。随附 jarvis-voice/ 分发包：GPL-3.0 全文 + NOTICE（保留上游 MIT 署名，明确未纳入不可再分发的 IndexTTS2.5）+ 参考音频。注意这是英文",
+          "notesHtml": "<h4>HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色</h4><p>面向 Minecraft 1.12.2 / Forge 14.23.5.2847。本版把三处事故时序开放为可调、给广播器加上弹窗颜色，并把 rsaudio / AI 广播的默认 TTS 换成贾维斯音色；官网 OST 同步上线两首新曲。</p><h4>改动一览</h4><p>| 项目 | 说明 |</p><p>|---|---|</p><p>| RBMK 跳棒时长 | <code>rbmk.cfg</code> 的 <code>jumpTicks</code>，默认 1200 tick（1 分钟），范围 20–24000 |</p><p>| DFC 融毁阶段 | <code>dfcShutdown.cfg</code> 新增 <code>rearmTicks</code>；连同 <code>retractSeconds</code> / <code>holdSeconds</code> / <code>fallbackTicks</code> 四阶段全可调 |</p><p>| 广播器颜色 | GUI 新增 6 位十六进制颜色框，红石触发的右下角弹窗按所选颜色显示，TTS 同步播报 |</p><p>| 贾维斯音色 | 默认 TTS 模型改为 MIT 的 <code>en_GB-jarvis-high</code>，GPL-3.0 分发并保留上游署名 |</p><p>| 官网 OST | 新增 meltdown、startup 两首曲目（HBMZZ 创作，含 ID3 曲名与封面） |</p><h4>分节详述</h4><p><strong>RBMK 蒸汽爆炸跳棒时长可调。</strong> 蒸汽爆满触发的分级起爆，此前跳棒到掀盖固定 1200 tick。现在由 <code>config/hbmzz/rbmk.cfg</code> 的 <code>jumpTicks</code> 控制，想快一点看爆炸或慢一点留预警窗口都行。扫描间隔、起爆威力等原有配置不变。</p><p><strong>DFC 融毁每阶段时间可调。</strong> 自动关停状态机原有 retract（降温坡道）、hold（零度保持）、fallback（无倒计时兜底）三段已可配；本版把最后一段 rearm（完成后重新武装所需的平静时长）从硬编码 200 tick 提升为 <code>rearmTicks</code> 配置项，默认 200（10 秒），范围 20–24000。至此四个阶段全部可调。</p><p><strong>广播器弹窗颜色。</strong> 广播器界面新增一个颜色输入框，填 6 位十六进制 <code>RRGGBB</code>（如 <code>3AA0FF</code>），旁边有实时色块。收到红石上升沿时，范围内玩家右下角的弹窗按该颜色绘制左侧强调条，同时用 TTS 念出预设的朗读文本。标题、正文、颜色、朗读文本全部在 GUI 中设置；颜色随网络包与 NBT 一起保存，旧存档缺该字段时回落到默认青蓝。</p><p><strong>贾维斯音色（GPL-3.0）。</strong> rsaudio 与 AI 控制节点的广播默认音色改为 <code>en_GB-jarvis-high</code>（钢铁侠 J.A.R.V.I.S. 风格英文音色，源自 MIT 的 piper-jarvis-high）。随附 <code>jarvis-voice/</code> 分发包：GPL-3.0 全文 + NOTICE（保留上游 MIT 署名，明确未纳入不可再分发的 IndexTTS2.5）+ 参考音频。注意这是英文音色，中文朗读请换回中文模型。</p><p><strong>官网新曲。</strong> meltdown（3:00）、startup（2:00）两首已烧录 ID3 曲名、创作人 HBMZZ、HBMZZ OST 专辑与品牌封面，加入官网曲目表并上线。</p><h4>验证</h4><p><code>gradle assemble --offline</code> BUILD SUCCESSFUL；jar 常量池确认 <code>en_GB-jarvis-high.onnx</code> / <code>rearmTicks</code> / <code>getColor</code> 改动到位；官网曲目表 <code>node --check</code> 通过，线上文件与 ID3 已核对。</p><p>---</p><p>| 文件 | 说明 |</p><p>|---|---|</p><p>| <code>hbmzz-6.1.7.jar</code> | 放进 <code>mods/</code> 即可 |</p><p>| <code>hbmzz-6.1.7-sources.jar</code> | 源码，供参考/排查 |</p>"
+        },
+        {
           "id": "hbmzz#v6.1.6",
           "modId": "hbmzz",
           "platform": "github",
@@ -1029,12 +1059,12 @@
               "name": "hbmzz-6.1.6.jar",
               "kind": "mod",
               "size": 38616565,
-              "downloads": 21,
+              "downloads": 22,
               "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.6/hbmzz-6.1.6.jar",
               "mirror": null
             }
           ],
-          "downloads": 21,
+          "downloads": 22,
           "notesText": "只改元数据与图标，游戏内容一行未动。\n六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + H 徽记（电站与原子），只换强调色——本体琥珀、rsaudio 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。\n- 图标落盘：256×256 的 assets/<modid/logo.png，mcmod.info 的 logoFile 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。\n- 顺手修掉一个真 bug：HBMZZPJ-TH 的 processResources 用 expand 时按本机默认编码（GBK）读文件，打进 jar 的 mcmod.info 中文描述变成 HBMZZ 闄勫睘。现在 filteringCharset 钉死 UTF-8。\n- 官网同步：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。\n- 验证：JDK 8 / Gradle 4.10.3 gradle build BUILD SUCCESSFUL；开包确认 logo.png 在位、mcmod.info 的 version / logoFile 正确；syncsite.py --check 与 audithtml.py 全绿。\n同一批发布的附属：hbmzz-addon-0.1.1、hbmzz-mod-cga-0.1.1、HBMZZPJ-TH-1.0.1、hbmzz-rbmk-1.0.2——各自仓库都已发 release。\n已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。",
           "notesHtml": "<p><strong>只改元数据与图标，游戏内容一行未动。</strong></p><p>六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + <code>H</code> 徽记（电站与原子），只换强调色——本体琥珀、<code>rsaudio</code> 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。</p><ul><li><strong>图标落盘</strong>：256×256 的 <code>assets/&lt;modid&gt;/logo.png</code>，<code>mcmod.info</code> 的 <code>logoFile</code> 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。</li><li><strong>顺手修掉一个真 bug</strong>：HBMZZPJ-TH 的 <code>processResources</code> 用 <code>expand</code> 时按本机默认编码（GBK）读文件，打进 jar 的 <code>mcmod.info</code> 中文描述变成 <code>HBMZZ 闄勫睘</code>。现在 <code>filteringCharset</code> 钉死 UTF-8。</li><li><strong>官网同步</strong>：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。</li><li><strong>验证</strong>：JDK 8 / Gradle 4.10.3 <code>gradle build</code> BUILD SUCCESSFUL；开包确认 <code>logo.png</code> 在位、<code>mcmod.info</code> 的 <code>version</code> / <code>logoFile</code> 正确；<code>sync_site.py --check</code> 与 <code>audit_html.py</code> 全绿。</li></ul><p>同一批发布的附属：<code>hbmzz-addon-0.1.1</code>、<code>hbmzz-mod-cga-0.1.1</code>、<code>HBMZZPJ-TH-1.0.1</code>、<code>hbmzz-rbmk-1.0.2</code>——各自仓库都已发 release。</p><p>已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。</p>"
         },
@@ -1893,69 +1923,39 @@
           "downloads": 11,
           "notesText": "控制台编辑器一开就崩\n崩溃报告指向 updateScreen 里的 ArrayDeque.getFirst()。那只是最后一帧——真凶在前两帧。\nControlType 的类型表是静态初始化时一条条填的，而 addon（Leafia）的 3 个类型要等某个类第一次碰到它们才登记。编辑器的类型菜单恰好一边遍历这张表、一边通过注册表解析每个类型：\n \n于是 ConcurrentModificationException 打断 initGui，元素栈没被填上，下一 tick 崩在空栈上。\n离线复现（不启动游戏）：遍历前 9 个类型 → 抛 CME → 遍历后 12 个，与游戏日志逐行一致。\n 修法\n- 类型表在启动时就补齐。 ControlRegistry.init() 先调 AddonControlType.register() 强制静态初始化，之后再没有任何代码能改这张表。\n- 表变私有。 ALLVALUES 改成 private，对外只有 all()（快照）和 at(int)。再有谁想在遍历时读到一张会长的表，先编译不过。\n- 菜单遍历快照。 按钮 id 与点击时的解析共用同一份快照，表后来变长也不会让按钮错位。\n- 编辑器不再被一个子菜单带走。 先入栈再初始化子元素，所有取栈顶都换成可空的 top()；子元素 initGui 抛异常只记一条 ERROR，界面照常打开。一个 bug 不该以另一个更严重的面目出现。\n- 顺带修掉：窗口缩放会让类型菜单的按钮累积副本，越缩越多。\n 新增自检\ntools/cecpcheck（8 项）直接断言这次修复的不变量：注册表 init 之后类型表就应该是完整的，然后按菜单的方式遍历一遍。回退验证：去掉那行强制登记，立刻报\n \nregcheck 加到 16 条：编辑器不得无保护地取空栈顶；类型表只能经 all() 读。\n 验证\nregcheck 16/16、cecpcheck 8/8、termcheck 38/38、videocheck 26/26、linkercheck 21 通过 1 跳过。\n升级后请重新打开 CE 控制台确认——这次的问题在 initGui，离线能证到 CME 已消失、栈不会空，但\"手感\"仍要你点一下。",
           "notesHtml": "<h4>控制台编辑器一开就崩</h4><p>崩溃报告指向 <code>updateScreen</code> 里的 <code>ArrayDeque.getFirst()</code>。那只是最后一帧——真凶在前两帧。</p><p><code>ControlType</code> 的类型表是<strong>静态初始化时一条条填的</strong>，而 addon（Leafia）的 3 个类型要等某个类第一次碰到它们才登记。编辑器的类型菜单恰好一边遍历这张表、一边通过注册表解析每个类型：</p><p>```</p><p>for (ControlType t : ControlType.ALL_VALUES)          // 正在遍历</p><p>ControlRegistry.getAllControlsOfType(t);           // 解析 → 触发 addon 类型登记</p><p>//      → 往正在遍历的列表里追加</p><p>```</p><p>于是 <code>ConcurrentModificationException</code> 打断 <code>initGui</code>，元素栈没被填上，下一 tick 崩在空栈上。</p><p>离线复现（不启动游戏）：<strong>遍历前 9 个类型 → 抛 CME → 遍历后 12 个</strong>，与游戏日志逐行一致。</p><h4>修法</h4><ul><li><strong>类型表在启动时就补齐。</strong> <code>ControlRegistry.init()</code> 先调 <code>AddonControlType.register()</code> 强制静态初始化，之后再没有任何代码能改这张表。</li><li><strong>表变私有。</strong> <code>ALL_VALUES</code> 改成 <code>private</code>，对外只有 <code>all()</code>（快照）和 <code>at(int)</code>。再有谁想在遍历时读到一张会长的表，先编译不过。</li><li><strong>菜单遍历快照。</strong> 按钮 id 与点击时的解析共用同一份快照，表后来变长也不会让按钮错位。</li><li><strong>编辑器不再被一个子菜单带走。</strong> 先入栈再初始化子元素，所有取栈顶都换成可空的 <code>top()</code>；子元素 <code>initGui</code> 抛异常只记一条 ERROR，界面照常打开。一个 bug 不该以另一个更严重的面目出现。</li><li>顺带修掉：窗口缩放会让类型菜单的按钮累积副本，越缩越多。</li></ul><h4>新增自检</h4><p><code>tools/cecpcheck</code>（8 项）直接断言这次修复的不变量：<strong>注册表 init 之后类型表就应该是完整的</strong>，然后按菜单的方式遍历一遍。回退验证：去掉那行强制登记，立刻报</p><p>```</p><p>FAIL  registry init leaves the type table complete  -- got 9</p><p>FAIL  the walk adds no types  -- 9 -&gt; 12</p><p>```</p><p><code>regcheck</code> 加到 16 条：编辑器不得无保护地取空栈顶；类型表只能经 <code>all()</code> 读。</p><h4>验证</h4><p>regcheck 16/16、cecpcheck 8/8、termcheck 38/38、videocheck 26/26、linkercheck 21 通过 1 跳过。</p><p>升级后请重新打开 CE 控制台确认——这次的问题在 <code>initGui</code>，离线能证到 CME 已消失、栈不会空，但&quot;手感&quot;仍要你点一下。</p>"
-        },
-        {
-          "id": "hbmzz#v2.4.1",
-          "modId": "hbmzz",
-          "platform": "github",
-          "repo": "YSB-NOYB/HBMZZ-MOD",
-          "tag": "v2.4.1",
-          "version": "2.4.1",
-          "channel": "release",
-          "hotfix": false,
-          "major": false,
-          "unstable": false,
-          "name": "v2.4.1 终端里的豆腐块",
-          "publishedAt": "2026-11-05T05:18:01Z",
-          "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v2.4.1",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "name": "hbmzz-2.4.1.jar",
-              "kind": "mod",
-              "size": 987937,
-              "downloads": 11,
-              "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v2.4.1/hbmzz-2.4.1.jar",
-              "mirror": null
-            }
-          ],
-          "downloads": 11,
-          "notesText": "终端上那排方框\n2.4.0 的终端里，ls 用 ▸ 标当前目标。这个字符在 Consolas 里有字形，在 Microsoft YaHei 里没有——而终端窗口是逐行选字体的：哪一行带中文，就用中文字体。机器名恰好都是中文，于是这个标记只在最该看清的那几行变成了方框，纯英文行反而是好的。\n现在换成 ：四个候选字体（Consolas / Microsoft YaHei / SimHei / Dialog）都有字形，9 px 下宽度只差 1 像素，名字列不会歪。\n 一并修掉\n- 补全列表角上的 +N 原来画在候选文字尾巴上，读起来像候选名的一部分。现在给它留了单独一列，候选按剩余宽度截断。\n- 视频广播器的预览行用了 ✔ / ⚠，原版字体同样没有这两个字形（在 1.12.2 里也是方框）。改成文字，靠颜色区分「本机已有 / 本机没有」。\n 新增一道自检\ntools/regcheck 第 14 条现在扫全部 Java 字符串字面量：凡是不在四个字体交集里的装饰符号都报红，并给到「文件:行 U+XXXX」。\n这类问题的可怕之处在于它不编译失败、不看源码也看不出、只在进游戏之后出现在某几行——正是 regcheck 存在的理由。回退验证过：把 ▸ 放回去，检查立刻报\n \n 顺带\ntools/PreviewCtrl.java 现在也能把终端窗口渲染成 PNG（term-open / term-suggest / term-help 三张），不用进游戏就能看字体大小、补全浮层遮挡、翻屏指示。上面那个方框就是这样被抓到的。\n 验证\n- regcheck 14/14、termcheck 38/38、videocheck 26/26、linkercheck 21 通过 1 跳过\n- 仍需进游戏确认的部分没有变化：GUI 缩放 2/3 下的字号、对着真 RBMK 控制棒打 ev 的手感",
-          "notesHtml": "<h4>终端上那排方框</h4><p>2.4.0 的终端里，<code>ls</code> 用 <code>▸</code> 标当前目标。这个字符在 Consolas 里有字形，在 Microsoft YaHei 里没有——而终端窗口是<strong>逐行</strong>选字体的：哪一行带中文，就用中文字体。机器名恰好都是中文，于是这个标记只在最该看清的那几行变成了方框，纯英文行反而是好的。</p><p>现在换成 <code>*</code>：四个候选字体（Consolas / Microsoft YaHei / SimHei / Dialog）都有字形，9 px 下宽度只差 1 像素，名字列不会歪。</p><h4>一并修掉</h4><ul><li>补全列表角上的 <code>+N</code> 原来画在候选文字尾巴上，读起来像候选名的一部分。现在给它留了单独一列，候选按剩余宽度截断。</li><li>视频广播器的预览行用了 <code>✔</code> / <code>⚠</code>，原版字体同样没有这两个字形（在 1.12.2 里也是方框）。改成文字，靠颜色区分「本机已有 / 本机没有」。</li></ul><h4>新增一道自检</h4><p><code>tools/regcheck</code> 第 14 条现在扫全部 Java 字符串字面量：凡是不在四个字体交集里的装饰符号都报红，并给到「文件:行 U+XXXX」。</p><p>这类问题的可怕之处在于它不编译失败、不看源码也看不出、只在进游戏之后出现在某几行——正是 regcheck 存在的理由。回退验证过：把 <code>▸</code> 放回去，检查立刻报</p><p>```</p><p>FAIL  no string uses a glyph the UI fonts cannot draw</p><p>renders as a box: src/main/java/com/hbmzz/ctrl/TerminalShell.java:369 U+25B8</p><p>```</p><h4>顺带</h4><p><code>tools/PreviewCtrl.java</code> 现在也能把终端窗口渲染成 PNG（<code>term-open</code> / <code>term-suggest</code> / <code>term-help</code> 三张），不用进游戏就能看字体大小、补全浮层遮挡、翻屏指示。上面那个方框就是这样被抓到的。</p><h4>验证</h4><ul><li>regcheck 14/14、termcheck 38/38、videocheck 26/26、linkercheck 21 通过 1 跳过</li><li>仍需进游戏确认的部分没有变化：GUI 缩放 2/3 下的字号、对着真 RBMK 控制棒打 <code>ev</code> 的手感</li></ul>"
         }
       ],
       "latest": {
-        "id": "hbmzz#v6.1.6",
+        "id": "hbmzz#v6.1.7",
         "modId": "hbmzz",
         "platform": "github",
         "repo": "YSB-NOYB/HBMZZ-MOD",
-        "tag": "v6.1.6",
-        "version": "6.1.6",
+        "tag": "v6.1.7",
+        "version": "6.1.7",
         "channel": "release",
         "hotfix": false,
         "major": false,
         "unstable": false,
-        "name": "HBMZZ 6.1.6 — 模组列表图标，六个容器一套标识",
-        "publishedAt": "2026-12-12T14:59:04Z",
-        "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v6.1.6",
+        "name": "HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色",
+        "publishedAt": "2026-12-20T13:49:15Z",
+        "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/tag/v6.1.7",
         "prerelease": false,
         "draft": false,
         "assets": [
           {
-            "name": "hbmzz-6.1.6.jar",
+            "name": "hbmzz-6.1.7.jar",
             "kind": "mod",
-            "size": 38616565,
-            "downloads": 21,
-            "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.6/hbmzz-6.1.6.jar",
+            "size": 38618022,
+            "downloads": 1,
+            "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.7/hbmzz-6.1.7.jar",
             "mirror": null
           }
         ],
-        "downloads": 21,
-        "notesText": "只改元数据与图标，游戏内容一行未动。\n六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + H 徽记（电站与原子），只换强调色——本体琥珀、rsaudio 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。\n- 图标落盘：256×256 的 assets/<modid/logo.png，mcmod.info 的 logoFile 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。\n- 顺手修掉一个真 bug：HBMZZPJ-TH 的 processResources 用 expand 时按本机默认编码（GBK）读文件，打进 jar 的 mcmod.info 中文描述变成 HBMZZ 闄勫睘。现在 filteringCharset 钉死 UTF-8。\n- 官网同步：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。\n- 验证：JDK 8 / Gradle 4.10.3 gradle build BUILD SUCCESSFUL；开包确认 logo.png 在位、mcmod.info 的 version / logoFile 正确；syncsite.py --check 与 audithtml.py 全绿。\n同一批发布的附属：hbmzz-addon-0.1.1、hbmzz-mod-cga-0.1.1、HBMZZPJ-TH-1.0.1、hbmzz-rbmk-1.0.2——各自仓库都已发 release。\n已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。",
-        "notesHtml": "<p><strong>只改元数据与图标，游戏内容一行未动。</strong></p><p>六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + <code>H</code> 徽记（电站与原子），只换强调色——本体琥珀、<code>rsaudio</code> 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。</p><ul><li><strong>图标落盘</strong>：256×256 的 <code>assets/&lt;modid&gt;/logo.png</code>，<code>mcmod.info</code> 的 <code>logoFile</code> 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。</li><li><strong>顺手修掉一个真 bug</strong>：HBMZZPJ-TH 的 <code>processResources</code> 用 <code>expand</code> 时按本机默认编码（GBK）读文件，打进 jar 的 <code>mcmod.info</code> 中文描述变成 <code>HBMZZ 闄勫睘</code>。现在 <code>filteringCharset</code> 钉死 UTF-8。</li><li><strong>官网同步</strong>：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。</li><li><strong>验证</strong>：JDK 8 / Gradle 4.10.3 <code>gradle build</code> BUILD SUCCESSFUL；开包确认 <code>logo.png</code> 在位、<code>mcmod.info</code> 的 <code>version</code> / <code>logoFile</code> 正确；<code>sync_site.py --check</code> 与 <code>audit_html.py</code> 全绿。</li></ul><p>同一批发布的附属：<code>hbmzz-addon-0.1.1</code>、<code>hbmzz-mod-cga-0.1.1</code>、<code>HBMZZPJ-TH-1.0.1</code>、<code>hbmzz-rbmk-1.0.2</code>——各自仓库都已发 release。</p><p>已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。</p>"
+        "downloads": 1,
+        "notesText": "HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色\n面向 Minecraft 1.12.2 / Forge 14.23.5.2847。本版把三处事故时序开放为可调、给广播器加上弹窗颜色，并把 rsaudio / AI 广播的默认 TTS 换成贾维斯音色；官网 OST 同步上线两首新曲。\n 改动一览\n| 项目 | 说明 |\n|---|---|\n| RBMK 跳棒时长 | rbmk.cfg 的 jumpTicks，默认 1200 tick（1 分钟），范围 20–24000 |\n| DFC 融毁阶段 | dfcShutdown.cfg 新增 rearmTicks；连同 retractSeconds / holdSeconds / fallbackTicks 四阶段全可调 |\n| 广播器颜色 | GUI 新增 6 位十六进制颜色框，红石触发的右下角弹窗按所选颜色显示，TTS 同步播报 |\n| 贾维斯音色 | 默认 TTS 模型改为 MIT 的 enGB-jarvis-high，GPL-3.0 分发并保留上游署名 |\n| 官网 OST | 新增 meltdown、startup 两首曲目（HBMZZ 创作，含 ID3 曲名与封面） |\n 分节详述\nRBMK 蒸汽爆炸跳棒时长可调。 蒸汽爆满触发的分级起爆，此前跳棒到掀盖固定 1200 tick。现在由 config/hbmzz/rbmk.cfg 的 jumpTicks 控制，想快一点看爆炸或慢一点留预警窗口都行。扫描间隔、起爆威力等原有配置不变。\nDFC 融毁每阶段时间可调。 自动关停状态机原有 retract（降温坡道）、hold（零度保持）、fallback（无倒计时兜底）三段已可配；本版把最后一段 rearm（完成后重新武装所需的平静时长）从硬编码 200 tick 提升为 rearmTicks 配置项，默认 200（10 秒），范围 20–24000。至此四个阶段全部可调。\n广播器弹窗颜色。 广播器界面新增一个颜色输入框，填 6 位十六进制 RRGGBB（如 3AA0FF），旁边有实时色块。收到红石上升沿时，范围内玩家右下角的弹窗按该颜色绘制左侧强调条，同时用 TTS 念出预设的朗读文本。标题、正文、颜色、朗读文本全部在 GUI 中设置；颜色随网络包与 NBT 一起保存，旧存档缺该字段时回落到默认青蓝。\n贾维斯音色（GPL-3.0）。 rsaudio 与 AI 控制节点的广播默认音色改为 enGB-jarvis-high（钢铁侠 J.A.R.V.I.S. 风格英文音色，源自 MIT 的 piper-jarvis-high）。随附 jarvis-voice/ 分发包：GPL-3.0 全文 + NOTICE（保留上游 MIT 署名，明确未纳入不可再分发的 IndexTTS2.5）+ 参考音频。注意这是英文",
+        "notesHtml": "<h4>HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色</h4><p>面向 Minecraft 1.12.2 / Forge 14.23.5.2847。本版把三处事故时序开放为可调、给广播器加上弹窗颜色，并把 rsaudio / AI 广播的默认 TTS 换成贾维斯音色；官网 OST 同步上线两首新曲。</p><h4>改动一览</h4><p>| 项目 | 说明 |</p><p>|---|---|</p><p>| RBMK 跳棒时长 | <code>rbmk.cfg</code> 的 <code>jumpTicks</code>，默认 1200 tick（1 分钟），范围 20–24000 |</p><p>| DFC 融毁阶段 | <code>dfcShutdown.cfg</code> 新增 <code>rearmTicks</code>；连同 <code>retractSeconds</code> / <code>holdSeconds</code> / <code>fallbackTicks</code> 四阶段全可调 |</p><p>| 广播器颜色 | GUI 新增 6 位十六进制颜色框，红石触发的右下角弹窗按所选颜色显示，TTS 同步播报 |</p><p>| 贾维斯音色 | 默认 TTS 模型改为 MIT 的 <code>en_GB-jarvis-high</code>，GPL-3.0 分发并保留上游署名 |</p><p>| 官网 OST | 新增 meltdown、startup 两首曲目（HBMZZ 创作，含 ID3 曲名与封面） |</p><h4>分节详述</h4><p><strong>RBMK 蒸汽爆炸跳棒时长可调。</strong> 蒸汽爆满触发的分级起爆，此前跳棒到掀盖固定 1200 tick。现在由 <code>config/hbmzz/rbmk.cfg</code> 的 <code>jumpTicks</code> 控制，想快一点看爆炸或慢一点留预警窗口都行。扫描间隔、起爆威力等原有配置不变。</p><p><strong>DFC 融毁每阶段时间可调。</strong> 自动关停状态机原有 retract（降温坡道）、hold（零度保持）、fallback（无倒计时兜底）三段已可配；本版把最后一段 rearm（完成后重新武装所需的平静时长）从硬编码 200 tick 提升为 <code>rearmTicks</code> 配置项，默认 200（10 秒），范围 20–24000。至此四个阶段全部可调。</p><p><strong>广播器弹窗颜色。</strong> 广播器界面新增一个颜色输入框，填 6 位十六进制 <code>RRGGBB</code>（如 <code>3AA0FF</code>），旁边有实时色块。收到红石上升沿时，范围内玩家右下角的弹窗按该颜色绘制左侧强调条，同时用 TTS 念出预设的朗读文本。标题、正文、颜色、朗读文本全部在 GUI 中设置；颜色随网络包与 NBT 一起保存，旧存档缺该字段时回落到默认青蓝。</p><p><strong>贾维斯音色（GPL-3.0）。</strong> rsaudio 与 AI 控制节点的广播默认音色改为 <code>en_GB-jarvis-high</code>（钢铁侠 J.A.R.V.I.S. 风格英文音色，源自 MIT 的 piper-jarvis-high）。随附 <code>jarvis-voice/</code> 分发包：GPL-3.0 全文 + NOTICE（保留上游 MIT 署名，明确未纳入不可再分发的 IndexTTS2.5）+ 参考音频。注意这是英文音色，中文朗读请换回中文模型。</p><p><strong>官网新曲。</strong> meltdown（3:00）、startup（2:00）两首已烧录 ID3 曲名、创作人 HBMZZ、HBMZZ OST 专辑与品牌封面，加入官网曲目表并上线。</p><h4>验证</h4><p><code>gradle assemble --offline</code> BUILD SUCCESSFUL；jar 常量池确认 <code>en_GB-jarvis-high.onnx</code> / <code>rearmTicks</code> / <code>getColor</code> 改动到位；官网曲目表 <code>node --check</code> 通过，线上文件与 ID3 已核对。</p><p>---</p><p>| 文件 | 说明 |</p><p>|---|---|</p><p>| <code>hbmzz-6.1.7.jar</code> | 放进 <code>mods/</code> 即可 |</p><p>| <code>hbmzz-6.1.7-sources.jar</code> | 源码，供参考/排查 |</p>"
       },
-      "downloads": 392,
+      "downloads": 383,
       "pendingTag": null,
       "error": null,
       "licenseSource": "repo"
