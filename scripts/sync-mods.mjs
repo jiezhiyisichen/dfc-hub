@@ -301,7 +301,8 @@ function normalizeRelease(raw, mod, ignoreRes) {
            别和「确实 0 次」混为一谈 */
         downloads: typeof a.download_count === "number" ? a.download_count : null,
         url: a.browser_download_url,
-        mirror: null,
+        /* 备用线路（另一平台的同名文件），结构同本体： [{ host, url }] */
+        mirrors: null,
       };
     })
     .filter((a) => a.kind !== "other" && a.url && !ignoreRes.some((re) => re.test(a.name)));
@@ -335,6 +336,55 @@ function normalizeRelease(raw, mod, ignoreRes) {
   };
 }
 
+/** 备用线路：同一个模组在另一个平台上也有仓库（data/mods.json 里的 mirror 字段）。
+ *  按「同 tag + 同文件名」把镜像附件挂到主源附件的 mirrors 上，
+ *  前端「自动线路」就会优先走 Gitee；匹配不上不影响主源。 */
+async function attachMirror(entry, mirrorCfg, ignoreRes) {
+  if (!mirrorCfg || !mirrorCfg.repo || !mirrorCfg.platform) return;
+  const host = mirrorCfg.platform;
+  if (host === entry.platform) return;
+
+  const rawList =
+    host === "gitee" ? await fetchGitee(mirrorCfg.repo) : await fetchGithub(mirrorCfg.repo);
+  if (!Array.isArray(rawList)) return;
+
+  const byTag = new Map();
+  rawList.forEach((r) => {
+    const tag = r.tag_name || r.name;
+    if (!tag) return;
+    const pageUrl =
+      r.html_url ||
+      (host === "gitee"
+        ? `https://gitee.com/${mirrorCfg.repo}/releases/tag/${encodeURIComponent(tag)}`
+        : `https://github.com/${mirrorCfg.repo}/releases/tag/${encodeURIComponent(tag)}`);
+    const assets = (r.assets || [])
+      .map((a) => ({
+        name: a.name,
+        kind: detectKind(a.name, a.browser_download_url),
+        url: a.browser_download_url,
+      }))
+      .filter((a) => a.kind !== "other" && a.url && !ignoreRes.some((re) => re.test(a.name)));
+    byTag.set(tag, { url: pageUrl, assets });
+  });
+
+  let matched = 0;
+  entry.releases.forEach((rel) => {
+    const m = byTag.get(rel.tag);
+    if (!m) return;
+    rel.mirrorUrl = m.url;
+    (rel.assets || []).forEach((a) => {
+      const hit = m.assets.find((x) => x.name === a.name);
+      if (hit) {
+        a.mirrors = [{ host, url: hit.url }];
+        matched++;
+      }
+    });
+  });
+
+  entry.mirror = { platform: host, repo: mirrorCfg.repo, matched };
+  log(`  ${entry.name}: 备用线路 ${host} ${mirrorCfg.repo}，匹配 ${matched} 个文件`);
+}
+
 /** 汇总一个 mod 的下载次数：不把 null 当 0 加 */
 function sumDownloads(list) {
   const nums = list.filter((n) => typeof n === "number");
@@ -364,6 +414,8 @@ async function main() {
     const entry = {
       id: mod.id || mod.repo.replace(/[^\w]+/g, "-"),
       name: mod.name || mod.repo,
+      /* 同作者系列（JDFTS）；社区二创留空 */
+      series: mod.series || "",
       platform: mod.platform || "github",
       repo: mod.repo,
       repoUrl:
@@ -386,6 +438,8 @@ async function main() {
       releases: [],
       latest: null,
       downloads: null,
+      /* 另一个平台的同名仓库（备用线路）信息，没有就是 null */
+      mirror: null,
       /* 仓库里已经有 tag、但还没发布 Release 时填这里 */
       pendingTag: null,
       error: null,
@@ -405,6 +459,13 @@ async function main() {
       /* 兜底分页可能拿回全部版本，这里按时间倒序只留 LIMIT 个最新的 */
       entry.releases = entry.releases.slice(0, LIMIT);
       entry.latest = pickLatest(entry.releases);
+
+      /* 备用线路：失败只在日志里说一声，不让整个 mod 变成 error */
+      try {
+        await attachMirror(entry, mod.mirror, ignoreRes);
+      } catch (err) {
+        warn(`${entry.name} 备用线路读取失败（不影响主源）：${err.message || err}`);
+      }
 
       /* tag 比最新的 Release 还新 = 作者打了 tag 但还没点 Publish，
          这时候 Releases 接口里根本没有那一版，页面上给条说明比默默停在旧版好。 */

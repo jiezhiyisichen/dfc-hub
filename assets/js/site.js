@@ -387,7 +387,7 @@
         rows.push(
           catalogRow({
             href: "downloads.html",
-            name: "JiezhiMod",
+            name: "JDFTS-tools（原 Jiezhimod）",
             kind: "本体",
             star: true,
             version: latest ? latest.tag : "—",
@@ -402,7 +402,7 @@
           catalogRow({
             href: "downloads.html?mod=" + encodeURIComponent(m.id),
             name: m.name,
-            kind: m.error ? "读取失败" : "附属",
+            kind: m.error ? "读取失败" : m.series ? m.series + " 系列" : "附属",
             star: false,
             version: m.latest ? m.latest.tag : "—",
             release: m.latest,

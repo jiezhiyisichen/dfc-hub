@@ -1,6 +1,26 @@
 {
-  "_comment": "二创 Mod 清单：新增一个 mod 只要在这里加一条，下次同步就会出现在「其他下载」页。platform 支持 gitee / github；repo 写 owner/repo。参数表字段见 README「模组参数表」。",
+  "_comment": "二创 / 同系列 Mod 清单：新增一个 mod 只要在这里加一条，下次同步就会出现在下载中心的选项卡里。platform 支持 gitee / github；repo 写 owner/repo；可选 mirror 给另一个平台的同仓库做备用线路。series 字段用来标「JDFTS 系列」（同作者），不写就是社区二创。参数表字段见 README「模组参数表」。",
   "mods": [
+    {
+      "id": "jdfts-gamefix",
+      "name": "JDFTS-GameFix",
+      "series": "JDFTS",
+      "platform": "github",
+      "repo": "jiezhiyisichen/JDFTS-GameFix",
+      "mirror": {
+        "platform": "gitee",
+        "repo": "jiezhi-bililbli/jdfts-game-fix"
+      },
+      "author": "jiezhiyisichen",
+      "desc": "加载界面美化（coremod）：把 Forge 的加载屏换成深色 HUD —— 进度条、内存 / CPU / FPS 遥测、实时日志面板、轮播背景图 / 视频。仅客户端。",
+      "note": "JDFTS 系列 · 同作者（树上的节枝）",
+      "requiresJiezhimod": false,
+      "requires": "无（独立模组，不需要 JDFTS-tools）",
+      "minecraft": "1.12.2",
+      "loader": "Forge 14.23.5.2847 及以上",
+      "hint": "只管加载界面，和本体、二创 mod 都不冲突；装不装随意，纯客户端生效。",
+      "enabled": true
+    },
     {
       "id": "rbmk-monitor",
       "name": "RBMK 监视器",
@@ -8,12 +28,12 @@
       "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
       "author": "baldih",
       "desc": "RBMK 反应堆的监控、报警、审计与中控室：堆芯总览、热图、曲线、巡屏、聚合、终端指令。",
-      "note": "二创作品 · 原作为树上的节枝 JiezhiMod",
+      "note": "二创作品 · 原作 JDFTS-tools（原 Jiezhimod）",
       "requiresJiezhimod": false,
       "requires": "HBM NTM-CE（必需，没有它没有数据可读）",
       "minecraft": "1.12.2",
       "loader": "Forge 14.23.5.2864",
-      "hint": "自带改好的显示系统，不需要节枝本体。和本体一起装不会崩，但屏幕、遥控器会各有一套，没必要。",
+      "hint": "自带改好的显示系统，不需要 JDFTS-tools 本体。和本体一起装不会崩，但屏幕、遥控器会各有一套，没必要。",
       "ignore": [
         "ForgeGradle-example"
       ],
@@ -27,13 +47,13 @@
       "repo": "YSB-NOYB/HBMZZ-MOD",
       "author": "YSB-NOYB",
       "desc": "DFC 监控三件套 + 机器控制面板 / 节点图 + 视频广播 + 核事故与电影机位 + 内嵌 Redstone Audio 设施。",
-      "note": "二创作品 · 显示屏渲染取自树上的节枝 JiezhiMod（已获授权）",
+      "note": "二创作品 · 显示屏渲染取自树上的节枝 JDFTS-tools（已获授权）",
       "requiresJiezhimod": false,
       "requires": "HBM NTM-CE（必需）· NTM Cursed Addon 可选（机器控制台 / 节点图要用）",
       "minecraft": "1.12.2",
       "loader": "Forge 14.23.5.2864",
       "homepage": "https://hbm-zz.ysbdwz.dpdns.org/",
-      "hint": "独立模组，不需要 JiezhiMod，两件一起加载也不会冲突：各有各的 modid、方块和物品。",
+      "hint": "独立模组，不需要 JDFTS-tools，两件一起加载也不会冲突：各有各的 modid、方块和物品。",
       "enabled": true
     }
   ]

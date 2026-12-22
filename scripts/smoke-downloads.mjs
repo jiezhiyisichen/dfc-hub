@@ -372,6 +372,65 @@ section("「有 tag 没 Release」的提示");
   }
 }
 
+/* 2026-12：本体改名 JDFTS-tools（原 Jiezhimod），JDFTS 变成系列名，新增同系列 JDFTS-GameFix */
+section("JDFTS 系列：本体改名 + JDFTS-GameFix");
+{
+  function bootWithMods(search) {
+    const { win, document, els } = buildEnv(search);
+    new Function("window", DATA_JS + ";" + LOCAL_JS + ";" + MODS_JS)(win);
+    new Function("window", "document", "URLSearchParams", "setTimeout", "clearTimeout", PAGE_JS)(
+      win,
+      document,
+      URLSearchParams,
+      setTimeout,
+      clearTimeout
+    );
+    return { win, document, els };
+  }
+
+  const base = bootWithMods("");
+  const tabs = (base.els.get("modTabs") && base.els.get("modTabs").innerHTML) || "";
+  check("本体选项卡叫 JDFTS-tools（原 Jiezhimod）", tabs.indexOf("JDFTS-tools（原 Jiezhimod）") !== -1);
+  check("本体选项卡仍带星标", tabs.indexOf("mod-tab--star") !== -1 && tabs.indexOf("★") !== -1);
+  check("选项卡里不再有裸的 JiezhiMod", !/>JiezhiMod</.test(tabs));
+
+  const gf = bootWithMods("?mod=jdfts-gamefix");
+  const gfTabs = (gf.els.get("modTabs") && gf.els.get("modTabs").innerHTML) || "";
+  const gfList = (gf.els.get("releaseList") && gf.els.get("releaseList").innerHTML) || "";
+  check("GameFix 出现在选项卡", gfTabs.indexOf("JDFTS-GameFix") !== -1);
+  check("系列 mod 在选项卡上标「系列」", gfTabs.indexOf(">系列<") !== -1);
+  check("GameFix 渲染出了版本卡片", gfList.length > 300, "len=" + gfList.length);
+  check(
+    "自动线路优先走 Gitee 镜像",
+    gfList.indexOf('href="https://gitee.com/jiezhi-bililbli/jdfts-game-fix/') !== -1
+  );
+  check("给了 GitHub 备用按钮", gfList.indexOf("GitHub 备用") !== -1);
+  check(
+    "发布页同时给 GitHub 和 Gitee",
+    gfList.indexOf("GitHub 发布页") !== -1 && gfList.indexOf("Gitee 发布页") !== -1
+  );
+
+  const gfGh = bootWithMods("?mod=jdfts-gamefix&mirror=github");
+  const gfGhList = (gfGh.els.get("releaseList") && gfGh.els.get("releaseList").innerHTML) || "";
+  check(
+    "强制 GitHub 时主链走 GitHub",
+    gfGhList.indexOf('href="https://github.com/jiezhiyisichen/JDFTS-GameFix/releases/download/') !== -1
+  );
+
+  const MODS2 = JSON.parse(readFileSync(resolve(ROOT, "assets/data/mods.json"), "utf8"));
+  const g2 = (MODS2.mods || []).find((m) => m.id === "jdfts-gamefix");
+  check("GameFix 标了 JDFTS 系列", !!(g2 && g2.series === "JDFTS"));
+  check("GameFix 带 gitee 备用线路配置", !!(g2 && g2.mirror && g2.mirror.platform === "gitee"));
+  const mirrorAssets = ((g2 && g2.releases && g2.releases[0] && g2.releases[0].assets) || []).filter(
+    (a) => a.mirrors && a.mirrors.length
+  );
+  check("GameFix 最新版的 jar 挂了 Gitee 镜像地址", mirrorAssets.length > 0);
+  check(
+    "镜像地址指向 gitee 同名 jar",
+    mirrorAssets.every((a) => a.mirrors.some((m) => m.host === "gitee" && m.url.indexOf("gitee.com/jiezhi-bililbli/jdfts-game-fix/") !== -1))
+  );
+}
+
 console.log("");
 console.log(failures ? "RESULT: FAILED (" + failures + ")" : "RESULT: ALL GREEN");
 process.exit(failures ? 1 : 0);

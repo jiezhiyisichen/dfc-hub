@@ -142,6 +142,8 @@
       name: r.name,
       publishedAt: r.publishedAt,
       url: r.url,
+      /* 备用平台的同版本发布页（有镜像仓库时才有） */
+      mirrorUrl: r.mirrorUrl || "",
       source: "mod",
       hotfix: !!r.hotfix,
       major: !!r.major,
@@ -168,13 +170,14 @@
     var latest = BASE && BASE.latest && BASE.latest.release ? BASE.latest.release : null;
     return {
       id: "jiezhimod",
-      name: "JiezhiMod",
+      /* 2026-12 改名：JiezhiMod → JDFTS-tools（JDFTS 是系列名，本体叫 tools） */
+      name: "JDFTS-tools（原 Jiezhimod）",
       sub: "本体",
       star: true,
       isBase: true,
       releases: local.map(manualToRelease).concat(upstream),
       latest: latest,
-      desc: "节枝特效工具本体：特效指令、DFC 显示器、灯圈、红石工具。",
+      desc: "JDFTS 系列本体（原 Jiezhimod）：特效指令、DFC 显示器、灯圈、红石工具。",
       params: null,
       platform: "github",
       repoUrl: "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool",
@@ -188,7 +191,8 @@
       return {
         id: m.id,
         name: m.name,
-        sub: "",
+        /* 同作者系列（JDFTS）在选项卡上标一个「系列」，社区二创没有 */
+        sub: m.series ? "系列" : "",
         star: false,
         isBase: false,
         releases: (m.releases || []).map(normalizeModRelease),
@@ -196,6 +200,8 @@
         desc: m.desc || "",
         params: m,
         platform: m.platform,
+        mirrorPlatform: (m.mirror && m.mirror.platform) || "",
+        mirrorRepo: (m.mirror && m.mirror.repo) || "",
         repoUrl: m.repoUrl,
         homepage: m.homepage || "",
         error: m.error || null,
@@ -278,13 +284,23 @@
   function releaseLinksHtml(release, model) {
     if (release.source === "local") return "<span>本地文件</span>";
     if (release.source === "mod") {
-      return (
+      var modParts = [
         '<a href="' +
-        esc(releaseUrl(release)) +
-        '" target="_blank" rel="noopener noreferrer">' +
-        (PLATFORM_LABEL[model.platform] || "发布页") +
-        " 发布页 ↗</a>"
-      );
+          esc(releaseUrl(release)) +
+          '" target="_blank" rel="noopener noreferrer">' +
+          (PLATFORM_LABEL[model.platform] || "发布页") +
+          " 发布页 ↗</a>",
+      ];
+      if (release.mirrorUrl) {
+        modParts.push(
+          '<a href="' +
+            esc(release.mirrorUrl) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            (PLATFORM_LABEL[model.mirrorPlatform] || "镜像") +
+            " 发布页 ↗</a>"
+        );
+      }
+      return modParts.join('<span class="sep"></span>');
     }
     var parts = [
       '<a href="' +
@@ -438,11 +454,11 @@
     var needsJz = !!p.requiresJiezhimod;
     var rows = [
       {
-        k: "需要 JiezhiMod 作为前置",
+        k: "需要 JDFTS-tools 作为前置",
         v: needsJz ? "是" : "否，可独立安装",
         cls: needsJz ? "is-yes" : "is-no",
       },
-      { k: "前置模组", v: p.requires || (needsJz ? "节枝特效工具（JiezhiMod）" : "无") },
+      { k: "前置模组", v: p.requires || (needsJz ? "JDFTS-tools（原 Jiezhimod）" : "无") },
       { k: "游戏版本", v: "Minecraft " + (p.minecraft || "1.12.2") },
       { k: "模组加载器", v: p.loader || "Forge 14.23.5.2864" },
       { k: "开源许可", v: p.license || "见仓库" },
@@ -483,6 +499,18 @@
             " 仓库 ↗</a>"
         );
       }
+      if (model.mirrorRepo && model.mirrorPlatform) {
+        var mirrorRepoUrl =
+          (model.mirrorPlatform === "gitee" ? "https://gitee.com/" : "https://github.com/") +
+          model.mirrorRepo;
+        links.push(
+          '<a href="' +
+            esc(mirrorRepoUrl) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            (PLATFORM_LABEL[model.mirrorPlatform] || "镜像") +
+            " 仓库 ↗</a>"
+        );
+      }
       /* 有的仓库把 homepage 填成了本站旧地址，那不叫官网，跳过去只会绕圈 */
       if (model.homepage && !/dfc-hub\.pages\.dev|\/mods/i.test(model.homepage)) {
         links.push(
@@ -494,11 +522,20 @@
     }
   }
 
-  /** 下载线路只有本体有（附属只有单一托管平台）；
-      通道 / 性质筛选对本体和附属都适用，不隐藏。 */
+  /** 只要主源附件挂了备用线路（本体有 Gitee 镜像、GameFix 这类双平台仓库），
+      就显示「下载线路」筛选；纯单平台的附属 mod 不显示，免得点了没反应。
+      通道 / 性质筛选对所有 mod 都适用，不隐藏。 */
   function renderFilterVisibility(model) {
+    var hasMirror = model.isBase;
+    if (!hasMirror) {
+      hasMirror = (model.releases || []).some(function (r) {
+        return (r.assets || []).some(function (a) {
+          return a.mirrors && a.mirrors.length > 0;
+        });
+      });
+    }
     document.querySelectorAll("[data-only-base]").forEach(function (el) {
-      el.hidden = !model.isBase;
+      el.hidden = !hasMirror;
     });
   }
 

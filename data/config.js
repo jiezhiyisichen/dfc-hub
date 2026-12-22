@@ -2,7 +2,7 @@
 window.__DFC_CONFIG__ = {
   "site": {
     "title": "HBM-DFC圈下载站",
-    "description": "HBM-DFC 圈下载站：节枝特效工具（JiezhiMod）本体与社区附属 mod 的下载、百科和收录说明。Minecraft 1.12.2 Forge。",
+    "description": "HBM-DFC 圈下载站：JDFTS-tools（原 Jiezhimod）本体、JDFTS 系列与社区附属 mod 的下载、百科和收录说明。Minecraft 1.12.2 Forge。",
     "brandName": "HBM-DFC 圈",
     "brandSub": "下载站",
     "tickerBadge": "SYNC",
@@ -13,7 +13,7 @@ window.__DFC_CONFIG__ = {
   "hero": {
     "tag": "Minecraft 1.12.2 · Forge · HBM 核科技",
     "title": "HBM-DFC 圈下载站",
-    "lede": "节枝特效工具本体，和社区做的附属 mod，都在这里下。",
+    "lede": "JDFTS-tools 本体、JDFTS 系列和社区做的附属 mod，都在这里下。",
     "primaryText": "下载中心",
     "secondaryText": "使用教程",
     "mapLink": "地图整合包在 123 云盘 ↗"
