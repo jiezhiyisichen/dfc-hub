@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:07:44.093Z",
+  "generatedAt": "2026-12-30T21:15:30.359Z",
   "count": 3,
   "mods": [
     {
@@ -44,12 +44,18 @@
               "size": 6703071,
               "downloads": 3,
               "url": "https://github.com/jiezhiyisichen/JDFTS-GameFix/releases/download/v1.0.0/JDFTS-gamefix-1.0.0.jar",
-              "mirrors": null
+              "mirrors": [
+                {
+                  "host": "gitee",
+                  "url": "https://gitee.com/jiezhi-bililbli/jdfts-game-fix/releases/download/v1.0.0/JDFTS-gamefix-1.0.0.jar"
+                }
+              ]
             }
           ],
           "downloads": 3,
           "notesText": "MC 1.12.2 Forge 加载界面美化模组：深色 HUD 加载屏、丝滑进度条、多进度条叠加、内存/CPU/FPS、日志面板、背景图片/视频轮播。\n作者：jiezhiyisichen（节枝 / 树上的节枝）\n许可：GPL-3.0（使用/修改/分发须开源并保留署名）",
-          "notesHtml": "<p>MC 1.12.2 Forge 加载界面美化模组：深色 HUD 加载屏、丝滑进度条、多进度条叠加、内存/CPU/FPS、日志面板、背景图片/视频轮播。</p><p>作者：jiezhiyisichen（节枝 / 树上的节枝）</p><p>许可：GPL-3.0（使用/修改/分发须开源并保留署名）</p>"
+          "notesHtml": "<p>MC 1.12.2 Forge 加载界面美化模组：深色 HUD 加载屏、丝滑进度条、多进度条叠加、内存/CPU/FPS、日志面板、背景图片/视频轮播。</p><p>作者：jiezhiyisichen（节枝 / 树上的节枝）</p><p>许可：GPL-3.0（使用/修改/分发须开源并保留署名）</p>",
+          "mirrorUrl": "https://gitee.com/jiezhi-bililbli/jdfts-game-fix/releases/tag/v1.0.0"
         }
       ],
       "latest": {
@@ -75,15 +81,25 @@
             "size": 6703071,
             "downloads": 3,
             "url": "https://github.com/jiezhiyisichen/JDFTS-GameFix/releases/download/v1.0.0/JDFTS-gamefix-1.0.0.jar",
-            "mirrors": null
+            "mirrors": [
+              {
+                "host": "gitee",
+                "url": "https://gitee.com/jiezhi-bililbli/jdfts-game-fix/releases/download/v1.0.0/JDFTS-gamefix-1.0.0.jar"
+              }
+            ]
           }
         ],
         "downloads": 3,
         "notesText": "MC 1.12.2 Forge 加载界面美化模组：深色 HUD 加载屏、丝滑进度条、多进度条叠加、内存/CPU/FPS、日志面板、背景图片/视频轮播。\n作者：jiezhiyisichen（节枝 / 树上的节枝）\n许可：GPL-3.0（使用/修改/分发须开源并保留署名）",
-        "notesHtml": "<p>MC 1.12.2 Forge 加载界面美化模组：深色 HUD 加载屏、丝滑进度条、多进度条叠加、内存/CPU/FPS、日志面板、背景图片/视频轮播。</p><p>作者：jiezhiyisichen（节枝 / 树上的节枝）</p><p>许可：GPL-3.0（使用/修改/分发须开源并保留署名）</p>"
+        "notesHtml": "<p>MC 1.12.2 Forge 加载界面美化模组：深色 HUD 加载屏、丝滑进度条、多进度条叠加、内存/CPU/FPS、日志面板、背景图片/视频轮播。</p><p>作者：jiezhiyisichen（节枝 / 树上的节枝）</p><p>许可：GPL-3.0（使用/修改/分发须开源并保留署名）</p>",
+        "mirrorUrl": "https://gitee.com/jiezhi-bililbli/jdfts-game-fix/releases/tag/v1.0.0"
       },
       "downloads": 3,
-      "mirror": null,
+      "mirror": {
+        "platform": "gitee",
+        "repo": "jiezhi-bililbli/jdfts-game-fix",
+        "matched": 1
+      },
       "pendingTag": null,
       "error": null,
       "licenseSource": "repo"
@@ -103,17 +119,980 @@
       "hint": "自带改好的显示系统，不需要 JDFTS-tools 本体。和本体一起装不会崩，但屏幕、遥控器会各有一套，没必要。",
       "minecraft": "1.12.2",
       "loader": "Forge 14.23.5.2864",
-      "license": "",
+      "license": "MPL-2.0",
       "homepage": "https://baldih-bili.github.io/",
       "ignore": [
         "ForgeGradle-example"
       ],
-      "releases": [],
-      "latest": null,
+      "releases": [
+        {
+          "id": "rbmk-monitor#18.9.0",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.9.0",
+          "version": "18.9.0",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "RBMK Monitor v18.9.0 · 值班日志成就",
+          "publishedAt": "2026-12-18T19:55:09+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.9.0",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.9.0.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.9.0/RBMK-Monitor-18.9.0.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.9.0 - 值班日志成就系统\n- 原版成就页单开一页，1012 项成就分四大主题\n- 链式进阶：完成一个解锁升级版（17条链）\n- 通用计数器引擎判定，纯数据无新增物品\n- 名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项\n署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi\n原作：https://gitee.com/jiezhi-bililbli/a-polluted-world",
+          "notesHtml": "<p>v18.9.0 - 值班日志成就系统</p><ul><li>原版成就页单开一页，1012 项成就分四大主题</li><li>链式进阶：完成一个解锁升级版（17条链）</li><li>通用计数器引擎判定，纯数据无新增物品</li><li>名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项</li></ul><p>署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi</p><p>原作：https://gitee.com/jiezhi-bililbli/a-polluted-world</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.8.8",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.8",
+          "version": "18.8.8",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.8",
+          "publishedAt": "2026-12-11T19:18:21+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.8",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.8.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.8/RBMK-Monitor-18.8.8.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.8.8\n稳定性维护版本。\n 本次\n- 事件订阅改为实例注册，与项目其余处理器保持一致，降低不同运行环境下的注册差异风险。\n- 补充 5 项源码级哨兵测试。\n- 版本由 18.8.7 升至 18.8.8。\n 累积\n- 18.8.7：屏幕永久黑屏根因修复（开机时间未同步导致渲染永久早退）\n- 18.8.6：纹理单元缓存同步\n- 18.8.5：断电待机画面修复\n- 18.8.4：合成配方 + 方块模型路径 + 名称翻译\n 说明\n- 附件：RBMK-Monitor-18.8.8.jar + RBMK-Monitor-18.8.8-src.zip\n- 安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。",
+          "notesHtml": "<h4>v18.8.8</h4><p>稳定性维护版本。</p><h4>本次</h4><ul><li>事件订阅改为实例注册，与项目其余处理器保持一致，降低不同运行环境下的注册差异风险。</li><li>补充 5 项源码级哨兵测试。</li><li>版本由 18.8.7 升至 18.8.8。</li></ul><h4>累积</h4><ul><li>18.8.7：屏幕永久黑屏根因修复（开机时间未同步导致渲染永久早退）</li><li>18.8.6：纹理单元缓存同步</li><li>18.8.5：断电待机画面修复</li><li>18.8.4：合成配方 + 方块模型路径 + 名称翻译</li></ul><h4>说明</h4><ul><li>附件：RBMK-Monitor-18.8.8.jar + RBMK-Monitor-18.8.8-src.zip</li><li>安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。</li></ul>"
+        },
+        {
+          "id": "rbmk-monitor#18.8.7",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.7",
+          "version": "18.8.7",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.7",
+          "publishedAt": "2026-12-08T19:11:29+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.7",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.7.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.7/RBMK-Monitor-18.8.7.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.8.7\n修复屏幕永久黑屏（根因确认）。\n 本次\n- 客户端开机时间未同步时 clientBootElapsedMs() 返回 Long.MAXVALUE，画布渲染用它算出的 bucket 恒定不变，导致渲染永久早退、画面再也不重绘（诊断显示像素全 0）。现改为返回随时间推进的值并补齐开机时间。新增哨兵测试。\n- 附带 /rbmkdebugscreen 只读诊断命令，对准屏幕可打印内部状态（排障用）。\n- 版本由 18.8.6 升至 18.8.7。\n 累积\n- 18.8.6：纹理单元缓存同步（GlStateManager）\n- 18.8.5：断电待机画面修复\n- 18.8.4：合成配方 + 方块紫黑模型路径 + 名称翻译\n- 18.8.3：警报器双渲染按钮 + 报警灯原版滑条\n 说明\n- 附件：RBMK-Monitor-18.8.7.jar + RBMK-Monitor-18.8.7-src.zip\n- 安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。",
+          "notesHtml": "<h4>v18.8.7</h4><p>修复屏幕永久黑屏（根因确认）。</p><h4>本次</h4><ul><li>客户端开机时间未同步时 clientBootElapsedMs() 返回 Long.MAX_VALUE，画布渲染用它算出的 bucket 恒定不变，导致渲染永久早退、画面再也不重绘（诊断显示像素全 0）。现改为返回随时间推进的值并补齐开机时间。新增哨兵测试。</li><li>附带 /rbmkdebugscreen 只读诊断命令，对准屏幕可打印内部状态（排障用）。</li><li>版本由 18.8.6 升至 18.8.7。</li></ul><h4>累积</h4><ul><li>18.8.6：纹理单元缓存同步（GlStateManager）</li><li>18.8.5：断电待机画面修复</li><li>18.8.4：合成配方 + 方块紫黑模型路径 + 名称翻译</li><li>18.8.3：警报器双渲染按钮 + 报警灯原版滑条</li></ul><h4>说明</h4><ul><li>附件：RBMK-Monitor-18.8.7.jar + RBMK-Monitor-18.8.7-src.zip</li><li>安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。</li></ul>"
+        },
+        {
+          "id": "rbmk-monitor#18.8.6",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.6",
+          "version": "18.8.6",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.6",
+          "publishedAt": "2026-12-08T07:19:06+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.6",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.6.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.6/RBMK-Monitor-18.8.6.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.8.6\n找到并修复屏幕黑屏的真正根因。\n 本次\n- 屏幕 / PPT / 媒体屏渲染时用裸 GL13.glActiveTexture 切纹理单元，只改真实 GL 状态、没更新 GlStateManager 内部缓存。SSS 把缓存切到 lightmap unit 后，bindTexture 查错槽位而跳过真正的 glBindTexture，面板采到旧纹理 → 纯黑。全部改用 GlStateManager.setActiveTexture(defaultTexUnit)。\n- 新增两个哨兵测试：client 禁止裸 glActiveTexture；dfc 渲染器 bindTexture 前必须切回默认纹理单元。\n- 版本由 18.8.5 升至 18.8.6。\n 累积\n- 18.8.5：深度排查 + 断电屏幕待机画面修复\n- 18.8.4：全部合成配方修复 + 方块紫黑模型路径 + 名称翻译\n- 18.8.3：警报器双渲染按钮 + 报警灯原版滑条\n 说明\n- 附件：RBMK-Monitor-18.8.6.jar + RBMK-Monitor-18.8.6-src.zip\n- 安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。",
+          "notesHtml": "<h4>v18.8.6</h4><p>找到并修复屏幕黑屏的真正根因。</p><h4>本次</h4><ul><li>屏幕 / PPT / 媒体屏渲染时用裸 GL13.glActiveTexture 切纹理单元，只改真实 GL 状态、没更新 GlStateManager 内部缓存。SSS 把缓存切到 lightmap unit 后，bindTexture 查错槽位而跳过真正的 glBindTexture，面板采到旧纹理 → 纯黑。全部改用 GlStateManager.setActiveTexture(defaultTexUnit)。</li><li>新增两个哨兵测试：client 禁止裸 glActiveTexture；dfc 渲染器 bindTexture 前必须切回默认纹理单元。</li><li>版本由 18.8.5 升至 18.8.6。</li></ul><h4>累积</h4><ul><li>18.8.5：深度排查 + 断电屏幕待机画面修复</li><li>18.8.4：全部合成配方修复 + 方块紫黑模型路径 + 名称翻译</li><li>18.8.3：警报器双渲染按钮 + 报警灯原版滑条</li></ul><h4>说明</h4><ul><li>附件：RBMK-Monitor-18.8.6.jar + RBMK-Monitor-18.8.6-src.zip</li><li>安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。</li></ul>"
+        },
+        {
+          "id": "rbmk-monitor#18.8.5",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.5",
+          "version": "18.8.5",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.5",
+          "publishedAt": "2026-12-08T06:52:43+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.5",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.5.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.5/RBMK-Monitor-18.8.5.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.8.5\n深度排查 + 断电屏幕修复。\n 本次\n- 对网络包读写对称性、NBT 向后兼容、除零/越界、配置范围、客户端类泄漏、命令参数、资源引用做了系统性排查，未发现其它确定性缺陷。\n- 修复断电屏幕显示纯黑、看不到待机提示的问题：纹理初始化不再用空缓冲覆盖刚分配的存储；待机画面改为深蓝灰底 + 亮青字，一眼可分辨「没通电」与「屏幕坏了」。\n- 版本由 18.8.4 升至 18.8.5。\n 累积（18.8.3/18.8.4 已发内容）\n- 警报器双渲染按钮、报警灯原版滑条、签发器名称、方块紫黑模型路径、全部合成配方。\n 说明\n- 附件：RBMK-Monitor-18.8.5.jar + RBMK-Monitor-18.8.5-src.zip。\n- 安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。",
+          "notesHtml": "<h4>v18.8.5</h4><p>深度排查 + 断电屏幕修复。</p><h4>本次</h4><ul><li>对网络包读写对称性、NBT 向后兼容、除零/越界、配置范围、客户端类泄漏、命令参数、资源引用做了系统性排查，未发现其它确定性缺陷。</li><li>修复断电屏幕显示纯黑、看不到待机提示的问题：纹理初始化不再用空缓冲覆盖刚分配的存储；待机画面改为深蓝灰底 + 亮青字，一眼可分辨「没通电」与「屏幕坏了」。</li><li>版本由 18.8.4 升至 18.8.5。</li></ul><h4>累积（18.8.3/18.8.4 已发内容）</h4><ul><li>警报器双渲染按钮、报警灯原版滑条、签发器名称、方块紫黑模型路径、全部合成配方。</li></ul><h4>说明</h4><ul><li>附件：RBMK-Monitor-18.8.5.jar + RBMK-Monitor-18.8.5-src.zip。</li><li>安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里所有旧版 jar。</li></ul>"
+        },
+        {
+          "id": "rbmk-monitor#18.8.4",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.4",
+          "version": "18.8.4",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.4",
+          "publishedAt": "2026-12-07T12:25:36+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.4",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.4.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.4/RBMK-Monitor-18.8.4.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.8.4\n修复合成表整体失效，并带入 18.8.3 发布后本地补齐的几项修复。\n 本次修复\n- 全部合成配方：36 个配方 JSON 把 ingredients 写成裸字符串（如 \"minecraft:sugar\"），Forge 1.12 要求对象格式，导致这些配方全部解析失败、合成表基本不可用。已统一改为 {\"item\": \"...\"}（163 处），并加哨兵测试防回退。\n- 方块紫黑格子且无法交互：25 个 blockstate 的 176 处模型引用写成 jiezhirbmkmod:block/xxx，Forge 补成双重 models/block/block/xxx.json，模型加载失败。已改为 Forge 标准写法，并附兜底副本。\n- 警报器渲染按钮：拆成「节枝 / Baldih」两个独立按钮，当前生效的带绿框；节枝 API 不可用时只置灰节枝按钮。\n- 报警灯 R/G/B/转速滑条：改用原版 Minecraft GuiSlider，四根完全独立；拖动即时生效。\n- 签发器名称：补齐缺失的 tile.rbmkissuer.name 翻译键，物品栏不再显示原始键。\n 说明\n- 版本由 18.8.3 升至 18.8.4。\n- 附件：RBMK-Monitor-18.8.4.jar（本体）+ RBMK-Monitor-18.8.4-src.zip（源码）。\n- 安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里的旧版 jar，避免 DuplicateModsFoundException。",
+          "notesHtml": "<h4>v18.8.4</h4><p>修复合成表整体失效，并带入 18.8.3 发布后本地补齐的几项修复。</p><h4>本次修复</h4><ul><li><strong>全部合成配方</strong>：36 个配方 JSON 把 ingredients 写成裸字符串（如 &quot;minecraft:sugar&quot;），Forge 1.12 要求对象格式，导致这些配方全部解析失败、合成表基本不可用。已统一改为 {&quot;item&quot;: &quot;...&quot;}（163 处），并加哨兵测试防回退。</li><li><strong>方块紫黑格子且无法交互</strong>：25 个 blockstate 的 176 处模型引用写成 jiezhirbmkmod:block/xxx，Forge 补成双重 models/block/block/xxx.json，模型加载失败。已改为 Forge 标准写法，并附兜底副本。</li><li><strong>警报器渲染按钮</strong>：拆成「节枝 / Baldih」两个独立按钮，当前生效的带绿框；节枝 API 不可用时只置灰节枝按钮。</li><li><strong>报警灯 R/G/B/转速滑条</strong>：改用原版 Minecraft GuiSlider，四根完全独立；拖动即时生效。</li><li><strong>签发器名称</strong>：补齐缺失的 tile.rbmk_issuer.name 翻译键，物品栏不再显示原始键。</li></ul><h4>说明</h4><ul><li>版本由 18.8.3 升至 18.8.4。</li><li>附件：RBMK-Monitor-18.8.4.jar（本体）+ RBMK-Monitor-18.8.4-src.zip（源码）。</li><li>安装：Forge 1.12.2 + HBM 核技术；升级时先删掉 mods/ 里的旧版 jar，避免 DuplicateModsFoundException。</li></ul>"
+        },
+        {
+          "id": "rbmk-monitor#18.8.3",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.3",
+          "version": "18.8.3",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.3",
+          "publishedAt": "2026-12-06T21:21:27+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.3",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.3.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.3/RBMK-Monitor-18.8.3.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.8.3\n本次修复警报器与报警灯两处 GUI bug（基于 18.8.2）。\n 修复\n- 警报器渲染按钮：原来只有一个切换按钮，节枝 API 不可用时显示成灰色的「Baldih（未装节枝）」，看起来像两个按钮都没了。现在「节枝」「Baldih」两个按钮始终并排显示，当前生效的带绿框；没有节枝 5.8+ API 时只把「节枝」置灰，Baldih 永远可选。\n- 报警灯 R/G/B/转速滑条：自写滑条没有 isMouseDown 闸，进入设置界面后拖动时四根会一起跟着鼠标跑、数值全变成同一个。改用原版 Minecraft GuiSlider 后只有被按住的那根响应，四根完全独立；拖动时值变化立即发包，不必再点「保存」。联动中的灯仍按告警等级锁定。\n 说明\n- 版本由 18.8.2 升至 18.8.3。\n- 附件：RBMK-Monitor-18.8.3.jar（本体）+ RBMK-Monitor-18.8.3-src.zip（源码）。\n- 安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/；升级时先删掉旧版 jar，避免 DuplicateModsFoundException。",
+          "notesHtml": "<h4>v18.8.3</h4><p>本次修复警报器与报警灯两处 GUI bug（基于 18.8.2）。</p><h4>修复</h4><ul><li><strong>警报器渲染按钮</strong>：原来只有一个切换按钮，节枝 API 不可用时显示成灰色的「Baldih（未装节枝）」，看起来像两个按钮都没了。现在「节枝」「Baldih」两个按钮始终并排显示，当前生效的带绿框；没有节枝 5.8+ API 时只把「节枝」置灰，Baldih 永远可选。</li><li><strong>报警灯 R/G/B/转速滑条</strong>：自写滑条没有 isMouseDown 闸，进入设置界面后拖动时四根会一起跟着鼠标跑、数值全变成同一个。改用原版 Minecraft GuiSlider 后只有被按住的那根响应，四根完全独立；拖动时值变化立即发包，不必再点「保存」。联动中的灯仍按告警等级锁定。</li></ul><h4>说明</h4><ul><li>版本由 18.8.2 升至 18.8.3。</li><li>附件：RBMK-Monitor-18.8.3.jar（本体）+ RBMK-Monitor-18.8.3-src.zip（源码）。</li><li>安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/；升级时先删掉旧版 jar，避免 DuplicateModsFoundException。</li></ul>"
+        },
+        {
+          "id": "rbmk-monitor#18.8.2",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.2",
+          "version": "18.8.2",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.2",
+          "publishedAt": "2026-12-06T20:03:44+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.2",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.2.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.2/RBMK-Monitor-18.8.2.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v18.8.2 — AI 咨询安全加固\n- 裸 diagnose 与 diagnose local|ai|auto、PDA 统一到同一调度器；废弃旧线程，不再忽略 local 模式、不再重复计费。\n- 取不到反应堆快照时，不再把 0 当真实温度/通量发给 AI，避免错误地给出「状态正常」。\n- API Key 不再明文存进 .aiconfig：改为混淆存储并收紧文件权限（旧明文配置仍可读取）。混淆不是加密，请勿分享配置文件。\n- API 地址只接受 https（本机 Ollama 等可用 http://localhost / 127.0.0.1），拒绝向明文 http 外发 Bearer Key。\n- 响应缺 content 字段时给出真实错误；中文长句按标点折行；超长明确提示已省略；并发诊断不再输出交错。\n- 关掉终端后到达的 AI 结果会缓存，下次打开终端自动回显。\n安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/。多人需两端同版本、同构建。",
+          "notesHtml": "<p>v18.8.2 — AI 咨询安全加固</p><ul><li>裸 <code>diagnose</code> 与 <code>diagnose local|ai|auto</code>、PDA 统一到同一调度器；废弃旧线程，不再忽略 local 模式、不再重复计费。</li><li>取不到反应堆快照时，不再把 0 当真实温度/通量发给 AI，避免错误地给出「状态正常」。</li><li>API Key 不再明文存进 <code>.ai_config</code>：改为混淆存储并收紧文件权限（旧明文配置仍可读取）。混淆不是加密，请勿分享配置文件。</li><li>API 地址只接受 https（本机 Ollama 等可用 http://localhost / 127.0.0.1），拒绝向明文 http 外发 Bearer Key。</li><li>响应缺 content 字段时给出真实错误；中文长句按标点折行；超长明确提示已省略；并发诊断不再输出交错。</li><li>关掉终端后到达的 AI 结果会缓存，下次打开终端自动回显。</li></ul><p>安装：Forge 1.12.2 + HBM 核技术，把 jar 放进 mods/。多人需两端同版本、同构建。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.8.1",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.1",
+          "version": "18.8.1",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.1",
+          "publishedAt": "2026-12-06T19:43:06+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.1",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.1.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.1/RBMK-Monitor-18.8.1.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "RBMK Monitor 18.8.1 —— 修复版\n本次在 18.8.0 双渲染后端基础上修复了 5 个问题：\n- 【重复发包】警报器每次调音，服务端在 applyConfig() 已广播后又显式发了一遍相同的同步包，现去掉多余一发。\n- 【GUI 重叠】警报器面板恢复 18.7.1 的 322px 高度与 14px 标签间距，中文长标签不再可能压到按钮。\n- 【节枝 5.7.x 崩溃】渲染后端改为版本闸门：仅当节枝 5.8+ 且公开 ISpotLightSource 接口存在时，「节枝」按钮才可选；否则自动回退 Baldih 且按钮置灰。接口实现下沉到按需加载的桥接类，5.7.x 不再因类加载找不到接口而崩溃。\n- 【客户端 handler 判空】调音包客户端处理在使用 Minecraft 实例前判空，避免世界卸载时打错误日志。\n- 【报警灯设置无法保存】光锥模式与触发方式此前从不写入 NBT、同步包里也缺失，切换后重启或客户端都会丢失；现完整持久化并同步，底部按钮文案统一为「保存 / 取消」。\n多人游戏两端请使用本次同一构建（协议 13）。25 项自动化测试全部通过；未在 Minecraft 客户端实机验证。",
+          "notesHtml": "<p>RBMK Monitor 18.8.1 —— 修复版</p><p>本次在 18.8.0 双渲染后端基础上修复了 5 个问题：</p><ul><li>【重复发包】警报器每次调音，服务端在 applyConfig() 已广播后又显式发了一遍相同的同步包，现去掉多余一发。</li><li>【GUI 重叠】警报器面板恢复 18.7.1 的 322px 高度与 14px 标签间距，中文长标签不再可能压到按钮。</li><li>【节枝 5.7.x 崩溃】渲染后端改为版本闸门：仅当节枝 5.8+ 且公开 ISpotLightSource 接口存在时，「节枝」按钮才可选；否则自动回退 Baldih 且按钮置灰。接口实现下沉到按需加载的桥接类，5.7.x 不再因类加载找不到接口而崩溃。</li><li>【客户端 handler 判空】调音包客户端处理在使用 Minecraft 实例前判空，避免世界卸载时打错误日志。</li><li>【报警灯设置无法保存】光锥模式与触发方式此前从不写入 NBT、同步包里也缺失，切换后重启或客户端都会丢失；现完整持久化并同步，底部按钮文案统一为「保存 / 取消」。</li></ul><p>多人游戏两端请使用本次同一构建（协议 13）。25 项自动化测试全部通过；未在 Minecraft 客户端实机验证。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.8.0",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.8.0",
+          "version": "18.8.0",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.8.0",
+          "publishedAt": "2026-12-06T18:33:15+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.8.0",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.8.0.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.8.0/RBMK-Monitor-18.8.0.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "RBMK Monitor 18.8.0 — 警报器双渲染后端\n本次 18.8.0 重新构建并替换同名发行版，包含完整的双后端改动：\n- 警报器面板新增光照后端选择：Baldih SSS（本模组自有实现）或可选的 JiezhiMod 5.8.0 公开光源接口。仅所选后端接收触发时的全向点光；未安装节枝时自动回退 Baldih。原版亮度与声音逻辑不变。\n- 节枝端通过 Forge @Optional 接口接入公开 API，编译只使用签名，上游实现与签名类不打进发行 JAR。\n- 每台警报器独立保存后端与闪灯偏好，服务端 NBT 持久化，MessageSirenTune 同步；网络协议标为 13。\n- 包含 18.8.0 lineage 的值班时间线（CSV/HTML 导出）、告警联动矩阵、rbmkdatacartridge 数据卡带、rbmkstructurescanner 结构扫描仪，以及 18.7.1 的模型绑定与 GUI 修复。\n- 22 项自动化测试全部通过；构建产物 mcmod.info 版本 18.8.0。\n注意：客户端与服务端请使用本次构建的同一个 JAR。未在 Minecraft 客户端实机验证。",
+          "notesHtml": "<p>RBMK Monitor 18.8.0 — 警报器双渲染后端</p><p>本次 18.8.0 重新构建并替换同名发行版，包含完整的双后端改动：</p><ul><li>警报器面板新增光照后端选择：Baldih SSS（本模组自有实现）或可选的 JiezhiMod 5.8.0 公开光源接口。仅所选后端接收触发时的全向点光；未安装节枝时自动回退 Baldih。原版亮度与声音逻辑不变。</li><li>节枝端通过 Forge @Optional 接口接入公开 API，编译只使用签名，上游实现与签名类不打进发行 JAR。</li><li>每台警报器独立保存后端与闪灯偏好，服务端 NBT 持久化，MessageSirenTune 同步；网络协议标为 13。</li><li>包含 18.8.0 lineage 的值班时间线（CSV/HTML 导出）、告警联动矩阵、rbmk_data_cartridge 数据卡带、rbmk_structure_scanner 结构扫描仪，以及 18.7.1 的模型绑定与 GUI 修复。</li><li>22 项自动化测试全部通过；构建产物 mcmod.info 版本 18.8.0。</li></ul><p>注意：客户端与服务端请使用本次构建的同一个 JAR。未在 Minecraft 客户端实机验证。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.7.1",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.7.1",
+          "version": "18.7.1",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.7.1",
+          "publishedAt": "2026-12-06T15:59:11+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.7.1",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.7.1.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.7.1/RBMK-Monitor-18.7.1.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "18.7.1 修复版：\n1) 修复 rbmkrouter / rbmkpatrol / rbmkissuer 掉落物与手持图标紫黑 missing model —— 物品模型改用 item/generated + 独立 items/ 贴图，客户端绑定直接用已注册的 ItemBlock 常量，不再靠可能静默跳过的 Item.getItemFromBlock() 判空分支。\n2) 修复 RBMK 警报器 GUI 文字重叠 —— 标签与按钮间距从 8px 拉到 14px、面板加高，缩短过长的模式/声道说明。\n3) 新增 ItemModelBindingTest 哨兵防止图标绑定退化。\n21/21 测试通过。",
+          "notesHtml": "<p>18.7.1 修复版：</p><p>1) 修复 rbmk_router / rbmk_patrol / rbmk_issuer 掉落物与手持图标紫黑 missing model —— 物品模型改用 item/generated + 独立 items/ 贴图，客户端绑定直接用已注册的 ItemBlock 常量，不再靠可能静默跳过的 Item.getItemFromBlock() 判空分支。</p><p>2) 修复 RBMK 警报器 GUI 文字重叠 —— 标签与按钮间距从 8px 拉到 14px、面板加高，缩短过长的模式/声道说明。</p><p>3) 新增 ItemModelBindingTest 哨兵防止图标绑定退化。</p><p>21/21 测试通过。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.7.0",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.7.0",
+          "version": "18.7.0",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.7.0",
+          "publishedAt": "2026-12-06T15:35:28+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.7.0",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.7.0.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.7.0/RBMK-Monitor-18.7.0.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "18.7.0：屏幕空间聚光灯（SSS）独立实现，32 路光源。候选登记采用分片轮转扫描（56 格半径分 6 片）与对象池，按相机距离做 Top-K 插入保留最近 32 路；按 Rec.709 感知亮度归一化，避免换色忽明忽暗；遮挡用短射线生成的软半空间平面。开放 API com.jiezhirbmkmod.api.ISpotLightSource，任何模组的方块实体实现它即可被自动收集成一路光源；光源形态 POST / BRACKET / PENDANT / POINT，旧名 FLOOR / WALL / CEILING / SIGN 保留为别名。旋转警示灯模型：锥形底座 + 内嵌灯芯 + 轴心对称旋转灯片 + 轻薄半透明灯罩。另修复监视屏同步包异步 handler 在世界卸载时的客户端空指针崩溃。接入见 docs/SSS光源接入指南.md。",
+          "notesHtml": "<p>18.7.0：屏幕空间聚光灯（SSS）独立实现，32 路光源。候选登记采用分片轮转扫描（56 格半径分 6 片）与对象池，按相机距离做 Top-K 插入保留最近 32 路；按 Rec.709 感知亮度归一化，避免换色忽明忽暗；遮挡用短射线生成的软半空间平面。开放 API com.jiezhirbmkmod.api.ISpotLightSource，任何模组的方块实体实现它即可被自动收集成一路光源；光源形态 POST / BRACKET / PENDANT / POINT，旧名 FLOOR / WALL / CEILING / SIGN 保留为别名。旋转警示灯模型：锥形底座 + 内嵌灯芯 + 轴心对称旋转灯片 + 轻薄半透明灯罩。另修复监视屏同步包异步 handler 在世界卸载时的客户端空指针崩溃。接入见 docs/SSS光源接入指南.md。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.6.4",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.6.4",
+          "version": "18.6.4",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.6.4",
+          "publishedAt": "2026-12-05T11:29:51+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.6.4",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.6.4.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.6.4/RBMK-Monitor-18.6.4.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "修复屏幕渲染、贴图与创意栏归类问题\n- PPT 真实屏等 TileEntity 子类未单独绑定特殊渲染器，放置后只剩碰撞箱；已为 PPT/自定义/循环屏补绑 TESR。\n- 聚合中控、巡屏中控、签发台、警报灯的 blockstate 模型路径少了 block/，已修正，放置后正常显示模型。\n- 重画多媒体真实屏、路由器、聚合中控的重复贴图：播放键+进度条 / 天线+网口 / 多端口集线器。\n- 补齐聚合中控、巡屏中控、显示屏部件的中英文名称键；PDA 补上物品模型绑定，消除紫黑块。\n- 新增「RBMK设备」创意 tab，把设备类物品从显示器 tab 分流，列表不再杂乱。\n- 版本元数据统一到 18.6.4。\n安装：用本页 RBMK-Monitor-18.6.4.jar 替换 mods 里的 18.6.3，两个版本不要并存。\n源码：本页 RBMK-Monitor-18.6.4-src.zip，或仓库 master 分支。",
+          "notesHtml": "<p>修复屏幕渲染、贴图与创意栏归类问题</p><ul><li>PPT 真实屏等 TileEntity 子类未单独绑定特殊渲染器，放置后只剩碰撞箱；已为 PPT/自定义/循环屏补绑 TESR。</li><li>聚合中控、巡屏中控、签发台、警报灯的 blockstate 模型路径少了 block/，已修正，放置后正常显示模型。</li><li>重画多媒体真实屏、路由器、聚合中控的重复贴图：播放键+进度条 / 天线+网口 / 多端口集线器。</li><li>补齐聚合中控、巡屏中控、显示屏部件的中英文名称键；PDA 补上物品模型绑定，消除紫黑块。</li><li>新增「RBMK设备」创意 tab，把设备类物品从显示器 tab 分流，列表不再杂乱。</li><li>版本元数据统一到 18.6.4。</li></ul><p>安装：用本页 RBMK-Monitor-18.6.4.jar 替换 mods 里的 18.6.3，两个版本不要并存。</p><p>源码：本页 RBMK-Monitor-18.6.4-src.zip，或仓库 master 分支。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.6.3",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.6.3",
+          "version": "18.6.3",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.6.3",
+          "publishedAt": "2026-12-05T10:43:34+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.6.3",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.6.3.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.6.3/RBMK-Monitor-18.6.3.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "修复启动崩溃（命令注册误用 Forge 事件总线）\n- FMLServerStartingEvent 继承自 FMLEvent，并不继承 eventhandler.Event；四个命令类用 @SubscribeEvent 注册到 Forge 事件总线时抛 IllegalArgumentException。\n- 改为主类通过 @Mod.EventHandler onServerStarting(FMLServerStartingEvent) 统一注册 /rbmkaudit、/rbmkrevoke、/rbmktrace、/rbmkcompat 四条命令。\n- 版本元数据统一到 18.6.3。\n安装：用本页 RBMK-Monitor-18.6.3.jar 替换 mods 里的 18.6.2，两个版本不要并存。\n源码：本页 RBMK-Monitor-18.6.3-src.zip，或仓库 master 分支。",
+          "notesHtml": "<p>修复启动崩溃（命令注册误用 Forge 事件总线）</p><ul><li>FMLServerStartingEvent 继承自 FMLEvent，并不继承 eventhandler.Event；四个命令类用 @SubscribeEvent 注册到 Forge 事件总线时抛 IllegalArgumentException。</li><li>改为主类通过 @Mod.EventHandler onServerStarting(FMLServerStartingEvent) 统一注册 /rbmkaudit、/rbmkrevoke、/rbmktrace、/rbmkcompat 四条命令。</li><li>版本元数据统一到 18.6.3。</li></ul><p>安装：用本页 RBMK-Monitor-18.6.3.jar 替换 mods 里的 18.6.2，两个版本不要并存。</p><p>源码：本页 RBMK-Monitor-18.6.3-src.zip，或仓库 master 分支。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.6.2",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.6.2",
+          "version": "18.6.2",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.6.2",
+          "publishedAt": "2026-12-05T10:14:47+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.6.2",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.6.2.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.6.2/RBMK-Monitor-18.6.2.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "修复启动崩溃（普通版刷新率调节器注册名冲突）\n- ItemRefreshTunerBasic 继承 ItemRefreshTuner，父类已设置 rbmkrefreshtuner，子类再设置 rbmkrefreshtunerbasicv1 时 Forge 抛 IllegalStateException，导致 ModItems 初始化失败、模组在 preInit 崩溃。\n- 改为通过 super(registryName) 一次性设置注册名；保留 v1 这个 ID（合成表与模型资源已在用）。\n- 顺带修正 mcmod.info 中普通版调节器的 /give 示例，并把版本元数据统一到 18.6.2。\n安装：用本页 RBMK-Monitor-18.6.2.jar 替换 mods 里的 18.6.1，两个版本不要并存。\n源码：本页 RBMK-Monitor-18.6.2-src.zip，或仓库 master 分支。",
+          "notesHtml": "<p>修复启动崩溃（普通版刷新率调节器注册名冲突）</p><ul><li>ItemRefreshTunerBasic 继承 ItemRefreshTuner，父类已设置 rbmk_refresh_tuner，子类再设置 rbmk_refresh_tuner_basic_v1 时 Forge 抛 IllegalStateException，导致 ModItems 初始化失败、模组在 preInit 崩溃。</li><li>改为通过 super(registryName) 一次性设置注册名；保留 _v1 这个 ID（合成表与模型资源已在用）。</li><li>顺带修正 mcmod.info 中普通版调节器的 /give 示例，并把版本元数据统一到 18.6.2。</li></ul><p>安装：用本页 RBMK-Monitor-18.6.2.jar 替换 mods 里的 18.6.1，两个版本不要并存。</p><p>源码：本页 RBMK-Monitor-18.6.2-src.zip，或仓库 master 分支。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.6.1",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.6.1",
+          "version": "18.6.1",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.6.1",
+          "publishedAt": "2026-12-01T12:33:33+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.6.1",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.6.1.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.6.1/RBMK-Monitor-18.6.1.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "手册更新 + 渲染默认关闭（18.6.1）\n三卷手册更新到 18.6.1\n白皮书（卷一）新增三页：\n- 第七章 多屏拼接：4x3 基础屏、终端合并/断开、上限 4x4 模块 = 16x12 方块、主控在左上角\n- 渲染距离：16 / 32 / 48 / 64 / 始终关闭；默认始终关闭，手机端建议 32 格\n- 安全须知 · 反射：纯反射读 HBM，换版本/改字段/卸载都不会崩\n分页与健壮性（三卷统一）\n- MAXPAGECHARS = 256，appendPages() 按行拆页，单行超长才硬切\n- 空页 / 纯换行页兜底，不再被静默吞掉\n- NBT 写入 PageCount，isIntact() 按实际页数校验，避免每次右键重印\n- tooltip 动态页数（%d 页）+ 版本行（%s），格式化异常有 try/catch 兜底\n- 封面版本统一 18.6.1（中/英）\n渲染距离默认值\n- ClientScreenSettings.maxRenderDistance 默认 -1（始终关闭）\n- 不点按钮就完全不做距离剔除，等于 18.5 的原版显示\n版本\nTags.VERSION / project.version = 18.6.1，verifyModMetadata 通过；\nJDK 8u302 + Gradle 7.5.1 编译成功，产物 RBMK-Monitor-18.6.1.jar。",
+          "notesHtml": "<p>手册更新 + 渲染默认关闭（18.6.1）</p><p>三卷手册更新到 18.6.1</p><p>白皮书（卷一）新增三页：</p><ul><li>第七章 多屏拼接：4x3 基础屏、终端合并/断开、上限 4x4 模块 = 16x12 方块、主控在左上角</li><li>渲染距离：16 / 32 / 48 / 64 / 始终关闭；默认始终关闭，手机端建议 32 格</li><li>安全须知 · 反射：纯反射读 HBM，换版本/改字段/卸载都不会崩</li></ul><p>分页与健壮性（三卷统一）</p><ul><li>MAX_PAGE_CHARS = 256，appendPages() 按行拆页，单行超长才硬切</li><li>空页 / 纯换行页兜底，不再被静默吞掉</li><li>NBT 写入 PageCount，isIntact() 按实际页数校验，避免每次右键重印</li><li>tooltip 动态页数（%d 页）+ 版本行（%s），格式化异常有 try/catch 兜底</li><li>封面版本统一 18.6.1（中/英）</li></ul><p>渲染距离默认值</p><ul><li>ClientScreenSettings.maxRenderDistance 默认 -1（始终关闭）</li><li>不点按钮就完全不做距离剔除，等于 18.5 的原版显示</li></ul><p>版本</p><p>Tags.VERSION / project.version = 18.6.1，verifyModMetadata 通过；</p><p>JDK 8u302 + Gradle 7.5.1 编译成功，产物 RBMK-Monitor-18.6.1.jar。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.6.0",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.6.0",
+          "version": "18.6.0",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.6.0",
+          "publishedAt": "2026-11-30T21:55:39+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.6.0",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.6.0.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.6.0/RBMK-Monitor-18.6.0.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "多屏拼接正式版 + 终端渲染距离按钮（18.6.0）\n多屏无缝拼接（基础单屏 4x3）\n终端屏 GUI 右上角：合并屏幕 / 断开屏幕。\n- 合并要求：同 facing、同 tilt；只收最普通的监视屏；结构必须完整 12 块；\n  行列按模块数算，最多 4x4（物理 16x12 方块）；不允许缺屏\n- 主控 = 包围盒左上角模块（确定性，重启不变）\n- 从属屏不渲染、不读数据；主控单 quad 画整面墙，UV 0..1，零接缝\n- 画布按矩阵动态重建：2x2 = 1536x1152，4x4 = 3072x2304，重建先释放旧纹理\n- 断开：终端按钮，或敲碎任意一块组件，整面墙立即恢复独立 4x3\n终端渲染距离（右下角）\n循环档位：16 - 32 - 48 - 64 - 始终关闭\n- 始终关闭 = -1：跳过距离剔除，等价 18.5 的全量渲染\n- 三个按钮统一 80% 半透明自绘（黑底 + 描边 + 实心文字）\n- 网络包 MessageSetRenderDistance（C-S 上报 / S-C 回执），只影响发起者本人\n渲染健壮性修复\n- 按钮绘制后复位 GlStateManager 颜色与混合，避免整屏被染色\n- 渲染前增加 isInvalid() / hasWorld() 检查\n- 合并墙 getRenderBoundingBox 随矩阵尺寸放大，避免整面墙被原版剔除\n版本\nTags.VERSION / project.version = 18.6.0，verifyModMetadata 通过；\nJDK 8u302 + Gradle 7.5.1 编译成功，产物 RBMK-Monitor-18.6.0.jar。",
+          "notesHtml": "<p>多屏拼接正式版 + 终端渲染距离按钮（18.6.0）</p><p>多屏无缝拼接（基础单屏 4x3）</p><p>终端屏 GUI 右上角：合并屏幕 / 断开屏幕。</p><ul><li>合并要求：同 facing、同 tilt；只收最普通的监视屏；结构必须完整 12 块；</li></ul><p>行列按模块数算，最多 4x4（物理 16x12 方块）；不允许缺屏</p><ul><li>主控 = 包围盒左上角模块（确定性，重启不变）</li><li>从属屏不渲染、不读数据；主控单 quad 画整面墙，UV 0..1，零接缝</li><li>画布按矩阵动态重建：2x2 = 1536x1152，4x4 = 3072x2304，重建先释放旧纹理</li><li>断开：终端按钮，或敲碎任意一块组件，整面墙立即恢复独立 4x3</li></ul><p>终端渲染距离（右下角）</p><p>循环档位：16 -&gt; 32 -&gt; 48 -&gt; 64 -&gt; 始终关闭</p><ul><li>始终关闭 = -1：跳过距离剔除，等价 18.5 的全量渲染</li><li>三个按钮统一 80% 半透明自绘（黑底 + 描边 + 实心文字）</li><li>网络包 MessageSetRenderDistance（C-&gt;S 上报 / S-&gt;C 回执），只影响发起者本人</li></ul><p>渲染健壮性修复</p><ul><li>按钮绘制后复位 GlStateManager 颜色与混合，避免整屏被染色</li><li>渲染前增加 isInvalid() / hasWorld() 检查</li><li>合并墙 getRenderBoundingBox 随矩阵尺寸放大，避免整面墙被原版剔除</li></ul><p>版本</p><p>Tags.VERSION / project.version = 18.6.0，verifyModMetadata 通过；</p><p>JDK 8u302 + Gradle 7.5.1 编译成功，产物 RBMK-Monitor-18.6.0.jar。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.5.0",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.5.0",
+          "version": "18.5.0",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.5.0",
+          "publishedAt": "2026-11-30T13:40:24+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.5.0",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.5.0.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.5.0/RBMK-Monitor-18.5.0.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "多屏无缝拼接（基础单屏 4x3，终端控制开启）\n新增功能\n终端屏 GUI 右上角新增两个按钮：合并屏幕 / 断开屏幕。\n合并规则\n- 基础单元 = 4x3 屏幕（12 块）；只有普通监视屏能参与，媒体屏 / PPT 屏 /\n  终端屏 / 真实屏一律拒绝\n- 必须同 facing、同 tilt，结构必须完整（12 个零件齐全）\n- 行列按模块数计算：最多 4x4 个模块 = 物理 16x12 方块\n- 不允许中间缺屏\n- 主控 = 包围盒左上角模块，确定性，重启不变\n渲染\n- 从属屏直接 return，不渲染、不读数据\n- 主控用一个 quad 画完整面墙，UV 取 0..1，天然无接缝\n- 画布随矩阵动态重建：2x2 = 1536x1152，4x4 = 3072x2304；\n  重建时先删旧纹理再分配，避免显存泄漏\n数据\n- 只有主控每 tick 通过反射读一次 HBM 数据，从属完全不碰\n- HBM 未安装 / 字段变动时反射失败被吞掉，屏幕照常显示数据源未绑定\n断开\n- 终端点断开屏幕，或敲碎任意一块组件 → 整面墙立即恢复为独立 4x3\n版本\nTags.VERSION / project.version 同步至 18.5.0，verifyModMetadata 通过；\nJDK 8u302 + Gradle 7.5.1 编译成功，产物 RBMK-Monitor-18.5.0.jar。",
+          "notesHtml": "<p>多屏无缝拼接（基础单屏 4x3，终端控制开启）</p><p>新增功能</p><p>终端屏 GUI 右上角新增两个按钮：合并屏幕 / 断开屏幕。</p><p>合并规则</p><ul><li>基础单元 = 4x3 屏幕（12 块）；只有普通监视屏能参与，媒体屏 / PPT 屏 /</li></ul><p>终端屏 / 真实屏一律拒绝</p><ul><li>必须同 facing、同 tilt，结构必须完整（12 个零件齐全）</li><li>行列按模块数计算：最多 4x4 个模块 = 物理 16x12 方块</li><li>不允许中间缺屏</li><li>主控 = 包围盒左上角模块，确定性，重启不变</li></ul><p>渲染</p><ul><li>从属屏直接 return，不渲染、不读数据</li><li>主控用一个 quad 画完整面墙，UV 取 0..1，天然无接缝</li><li>画布随矩阵动态重建：2x2 = 1536x1152，4x4 = 3072x2304；</li></ul><p>重建时先删旧纹理再分配，避免显存泄漏</p><p>数据</p><ul><li>只有主控每 tick 通过反射读一次 HBM 数据，从属完全不碰</li><li>HBM 未安装 / 字段变动时反射失败被吞掉，屏幕照常显示数据源未绑定</li></ul><p>断开</p><ul><li>终端点断开屏幕，或敲碎任意一块组件 → 整面墙立即恢复为独立 4x3</li></ul><p>版本</p><p>Tags.VERSION / project.version 同步至 18.5.0，verifyModMetadata 通过；</p><p>JDK 8u302 + Gradle 7.5.1 编译成功，产物 RBMK-Monitor-18.5.0.jar。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.4.1",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.4.1",
+          "version": "18.4.1",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.4.1",
+          "publishedAt": "2026-11-29T22:52:41+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.4.1",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.4.1.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.4.1/RBMK-Monitor-18.4.1.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "崩溃修复版（18.4.0 → 18.4.1）\n修了什么\n世界加载崩溃，原因是物品注册名冲突：ItemRefreshTunerBasic 注册成了\nrbmkrefreshtunerbasic，与已存在的同名 id 撞车。\n现在改为：rbmkrefreshtunerbasicv1\n- 两个配方 json 同步更新（有序 + 无序）\n- translationKey 保持 rbmkrefreshtunerbasic，名称与 tooltip 不变\n- RbmkClientProxy 的模型绑定不变，贴图正常\n- 普通版 rbmkrefreshtuner 一行未动\n版本\nTags.VERSION 与 project.version 同步 18.4.1，verifyModMetadata 通过；\nJDK 8u302 + Gradle 7.5.1 编译成功，产物 RBMK-Monitor-18.4.1.jar。\n注意：注册名变了，旧存档里已有的普通版刷新器会变成未知物品，\n建议开新档或在升级前回收。",
+          "notesHtml": "<p>崩溃修复版（18.4.0 → 18.4.1）</p><p>修了什么</p><p>世界加载崩溃，原因是物品注册名冲突：ItemRefreshTunerBasic 注册成了</p><p>rbmk_refresh_tuner_basic，与已存在的同名 id 撞车。</p><p>现在改为：rbmk_refresh_tuner_basic_v1</p><ul><li>两个配方 json 同步更新（有序 + 无序）</li><li>translationKey 保持 rbmk_refresh_tuner_basic，名称与 tooltip 不变</li><li>RbmkClientProxy 的模型绑定不变，贴图正常</li><li>普通版 rbmk_refresh_tuner 一行未动</li></ul><p>版本</p><p>Tags.VERSION 与 project.version 同步 18.4.1，verifyModMetadata 通过；</p><p>JDK 8u302 + Gradle 7.5.1 编译成功，产物 RBMK-Monitor-18.4.1.jar。</p><p>注意：注册名变了，旧存档里已有的普通版刷新器会变成未知物品，</p><p>建议开新档或在升级前回收。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.4",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.4",
+          "version": "18.4",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.4",
+          "publishedAt": "2026-11-28T20:13:26+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.4",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.4.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.4/RBMK-Monitor-18.4.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "RBMK 显示屏 v18.4 —— 终端新增 void 指令\n正空泡系数（RBMK 的命门）\nRBMK 的冷却剂兼作慢化剂的一部分：水在堆芯里沸腾成蒸汽后，空泡密度骤降，\n慢化变少，但中子被吸收减少得更多 —— 净效果是反应性上升。这就是著名的\n正空泡系数，也是 1986 年那次事故的直接推手。\n终端新增指令：\n    void\n输出：\n    Void fraction    : 41.3%\n    Void coefficient : +34.6%   (base 42.0% x rod factor 82.4%)\n    Void reactivity  : +14.3%\n- 空泡率 = 蒸汽 / (蒸汽 + 锅炉水)\n- 系数 = 42% × (0.45 + 0.55 × 抽棒率)：全插 0.45 倍，全抽 1.00 倍\n- 反应性贡献 = 空泡率 × 系数；超过 18% 标 [POSITIVE - self-accelerating]\n数据来自 RbmkSnapshot，与 status 同源，只读最近一次扫描，不发包。\n这是估算值，不是 HBM 内部物理量直读。\n其它\n- 版本号 18.3 → 18.4（Tags.VERSION 与 project.version 同步）\n- JDK 8u302 + Gradle 7.5.1 编译通过，产物 RBMK-Monitor-18.4.jar",
+          "notesHtml": "<p>RBMK 显示屏 v18.4 —— 终端新增 void 指令</p><p>正空泡系数（RBMK 的命门）</p><p>RBMK 的冷却剂兼作慢化剂的一部分：水在堆芯里沸腾成蒸汽后，空泡密度骤降，</p><p>慢化变少，但中子被吸收减少得更多 —— 净效果是反应性上升。这就是著名的</p><p>正空泡系数，也是 1986 年那次事故的直接推手。</p><p>终端新增指令：</p><p>void</p><p>输出：</p><p>Void fraction    : 41.3%</p><p>Void coefficient : +34.6%   (base 42.0% x rod factor 82.4%)</p><p>Void reactivity  : +14.3%</p><ul><li>空泡率 = 蒸汽 / (蒸汽 + 锅炉水)</li><li>系数 = 42% × (0.45 + 0.55 × 抽棒率)：全插 0.45 倍，全抽 1.00 倍</li><li>反应性贡献 = 空泡率 × 系数；超过 18% 标 [POSITIVE - self-accelerating]</li></ul><p>数据来自 RbmkSnapshot，与 status 同源，只读最近一次扫描，不发包。</p><p>这是估算值，不是 HBM 内部物理量直读。</p><p>其它</p><ul><li>版本号 18.3 → 18.4（Tags.VERSION 与 project.version 同步）</li><li>JDK 8u302 + Gradle 7.5.1 编译通过，产物 RBMK-Monitor-18.4.jar</li></ul>"
+        },
+        {
+          "id": "rbmk-monitor#18.3",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.3",
+          "version": "18.3",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.3",
+          "publishedAt": "2026-11-28T14:28:10+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.3",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.3.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.3/RBMK-Monitor-18.3.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "============================================================\nRBMK 显示屏 — v18.3 发布日志（网络兼容性修复）\n============================================================\nv18.3 是 18.2 的修复版：把联机握手从「双方都必须装且版本一致」\n改回「对方没装就放行、装了但版本不一致才拒绝」，并给所有网络包\n收发加了兜底。协议代号仍是 11，包格式未变。\n────────────────────────────────────────\n一、握手：缺失放行\n────────────────────────────────────────\n- 对端没装本模组 - 放行。纯净客户端可以进装了本模组的服，\n  装了本模组的客户端也能进 vanilla 服，不再出现 \"mod rejections\"\n  那种玩家看不懂的拒绝屏。\n- 对端装了但版本不符 - 仍然拒绝。包表按大版本锁定，混连一定\n  在握手期就被挡住，不会拖到解码阶段才炸。\n- /rbmkcompat 输出同步：远端没装时显示\n  \"no RBMK-Monitor on remote (accepted — vanilla / other mods)\"。\n────────────────────────────────────────\n二、网络包兜底（新增 network/NetGuard）\n────────────────────────────────────────\n- 55 处发包全部收敛到 NetGuard：空值检查 + catch Throwable，\n  失败只记一次 warn，不再把异常抛回 tick / 事件回调。\n- 23 个收包处理器 onMessage 全部包 try-catch：坏包或异常状态\n  只影响那一个包，不再拖垮网络线程或服务端 tick。\n- 同一条消息重复失败只告警一次，避免刷屏。\n────────────────────────────────────────\n三、构建\n────────────────────────────────────────\n- JDK 8u302 + Gradle 7.5.1，build 通过。\n- 产物 RBMK-Monitor-18.3.jar，包内 mcmod.info version = 18.3。\n- 升级建议：服务端与客户端一起升到 18.3。18.2 及更早的端与服务端\n  18.3 会因版本不符被拒，这是设计如此。",
+          "notesHtml": "<p>============================================================</p><p>RBMK 显示屏 — v18.3 发布日志（网络兼容性修复）</p><p>============================================================</p><p>v18.3 是 18.2 的修复版：把联机握手从「双方都必须装且版本一致」</p><p>改回「对方没装就放行、装了但版本不一致才拒绝」，并给所有网络包</p><p>收发加了兜底。协议代号仍是 11，包格式未变。</p><p>────────────────────────────────────────</p><p>一、握手：缺失放行</p><p>────────────────────────────────────────</p><ul><li>对端没装本模组 -&gt; 放行。纯净客户端可以进装了本模组的服，</li></ul><p>装了本模组的客户端也能进 vanilla 服，不再出现 &quot;mod rejections&quot;</p><p>那种玩家看不懂的拒绝屏。</p><ul><li>对端装了但版本不符 -&gt; 仍然拒绝。包表按大版本锁定，混连一定</li></ul><p>在握手期就被挡住，不会拖到解码阶段才炸。</p><ul><li>/rbmkcompat 输出同步：远端没装时显示</li></ul><p>&quot;no RBMK-Monitor on remote (accepted — vanilla / other mods)&quot;。</p><p>────────────────────────────────────────</p><p>二、网络包兜底（新增 network/NetGuard）</p><p>────────────────────────────────────────</p><ul><li>55 处发包全部收敛到 NetGuard：空值检查 + catch Throwable，</li></ul><p>失败只记一次 warn，不再把异常抛回 tick / 事件回调。</p><ul><li>23 个收包处理器 onMessage 全部包 try-catch：坏包或异常状态</li></ul><p>只影响那一个包，不再拖垮网络线程或服务端 tick。</p><ul><li>同一条消息重复失败只告警一次，避免刷屏。</li></ul><p>────────────────────────────────────────</p><p>三、构建</p><p>────────────────────────────────────────</p><ul><li>JDK 8u302 + Gradle 7.5.1，build 通过。</li><li>产物 RBMK-Monitor-18.3.jar，包内 mcmod.info version = 18.3。</li><li>升级建议：服务端与客户端一起升到 18.3。18.2 及更早的端与服务端</li></ul><p>18.3 会因版本不符被拒，这是设计如此。</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.2",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.2",
+          "version": "18.2",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.2",
+          "publishedAt": "2026-11-26T23:19:09+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.2",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.2.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.2/RBMK-Monitor-18.2.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "============================================================\nRBMK 显示屏 · v18.2 更新日志（中文速览）\n============================================================\nv18.2 在 18.1 之上升级：蒸气爆炸景观对齐 HBM 实机效果，\n新增阈值自动化防护链、自定义页布局编辑器、屏幕设置中心、\n媒体屏幻灯片轮播、黑匣子索引与合并、审计日志轮转。\n网络协议代号 9 → 10，两端必须同为 18.2（旧版互不可通）。\n────────────────────────────────────────────\n一、蒸气爆炸景观升级\n────────────────────────────────────────────\n- 顶盖飞上天：顶部方块按威力抛射升空，落地碎裂并概率留火。\n- 喷泉式碎片雨：140 块方块分 3 秒分帧喷出（motionY 1.84.6），\n  像喷泉一样抛向四面八方再落回地面。\n- 地面弹坑阵：主坑之外再砸 32 个 12 格深的坑（22 格半径、\n  距主坑 5 格起），坑沿随机余火。\n- 地面燃烧 28 处 + 120 刻黑烟柱与云盖；全程分帧执行不卡主线程，\n  实体硬上限 260 防反复熔毁刷实体。\n- 全部参数可在 config/jiezhirbmkmod.cfg 调整。\n────────────────────────────────────────────\n二、阈值自动化防护链（本版主打）\n────────────────────────────────────────────\n- 双击操作员工牌打开的申请 GUI 新增「阈值自动化防护链」申请项，\n  流程与黑客玩法完全一致：全票通过才开启、一名管理员同意即关闭。\n- 开启后终端可用 watch 命令：\n    watch heat  800 do scram   （超温自动停堆）\n    watch water < 40 do alarm   （缺水拉响附近警报器）\n    watch flux  2000 do audit  （只记审计）\n  指标 7 种、动作 3 种（scram/alarm/audit）、冷却 200 刻。\n- 规则落盘 rbmkwatch.json，重启不丢；全程写审计日志。\n────────────────────────────────────────────\n三、屏幕设置中心（蹲下 + 连续右键 2 下）\n────────────────────────────────────────────\n- 任意显示屏双击打开设置中心，替代原「导出设置」双击入口：\n  · 亮度 40100（像素级衰减，越暗越像老式 CR",
+          "notesHtml": "<p>============================================================</p><p>RBMK 显示屏 · v18.2 更新日志（中文速览）</p><p>============================================================</p><p>v18.2 在 18.1 之上升级：蒸气爆炸景观对齐 HBM 实机效果，</p><p>新增阈值自动化防护链、自定义页布局编辑器、屏幕设置中心、</p><p>媒体屏幻灯片轮播、黑匣子索引与合并、审计日志轮转。</p><p>网络协议代号 9 → 10，两端必须同为 18.2（旧版互不可通）。</p><p>────────────────────────────────────────────</p><p>一、蒸气爆炸景观升级</p><p>────────────────────────────────────────────</p><ul><li>顶盖飞上天：顶部方块按威力抛射升空，落地碎裂并概率留火。</li><li>喷泉式碎片雨：140 块方块分 3 秒分帧喷出（motionY 1.8~4.6），</li></ul><p>像喷泉一样抛向四面八方再落回地面。</p><ul><li>地面弹坑阵：主坑之外再砸 32 个 1~2 格深的坑（22 格半径、</li></ul><p>距主坑 5 格起），坑沿随机余火。</p><ul><li>地面燃烧 28 处 + 120 刻黑烟柱与云盖；全程分帧执行不卡主线程，</li></ul><p>实体硬上限 260 防反复熔毁刷实体。</p><ul><li>全部参数可在 config/jiezhirbmkmod.cfg 调整。</li></ul><p>────────────────────────────────────────────</p><p>二、阈值自动化防护链（本版主打）</p><p>────────────────────────────────────────────</p><ul><li>双击操作员工牌打开的申请 GUI 新增「阈值自动化防护链」申请项，</li></ul><p>流程与黑客玩法完全一致：全票通过才开启、一名管理员同意即关闭。</p><ul><li>开启后终端可用 watch 命令：</li></ul><p>watch heat &gt; 800 do scram   （超温自动停堆）</p><p>watch water &lt; 40 do alarm   （缺水拉响附近警报器）</p><p>watch flux &gt; 2000 do audit  （只记审计）</p><p>指标 7 种、动作 3 种（scram/alarm/audit）、冷却 200 刻。</p><ul><li>规则落盘 rbmk_watch.json，重启不丢；全程写审计日志。</li></ul><p>────────────────────────────────────────────</p><p>三、屏幕设置中心（蹲下 + 连续右键 2 下）</p><p>────────────────────────────────────────────</p><ul><li>任意显示屏双击打开设置中心，替代原「导出设置」双击入口：</li></ul><p>· 亮度 40~100（像素级衰减，越暗越像老式 CRT）</p><p>· 四种磷光主题：标准 / 琥珀 / 绿磷 / 纯白</p><p>· 曲线对比模式（曲线屏）：热工/燃料四通道叠加一张图，</p><p>可选对数纵轴，图例带实时值</p><p>· 运行报表一键生成：遍历本屏黑匣子，产出 CSV + HTML</p><p>（时长/采样数/最高与平均柱温/最大通量/预警与严重次数/断口数）</p><p>· 历史导出（原双击功能降级为设置中心内按钮）</p><p>────────────────────────────────────────────</p><p>四、自定义页布局编辑器</p><p>────────────────────────────────────────────</p><ul><li>自定义屏设置界面新增「布局编辑器…」：</li></ul><p>仪表块/曲线块/文本块三种小部件自由摆放、缩放（最多 12 个），</p><p>点击选中、拖动移动、方向键微调。</p><ul><li>布局串可复制到剪贴板分享（导出/导入），保存即写入方块实体。</li><li>没编辑过的屏仍走旧版固定排布，老存档零破坏。</li></ul><p>────────────────────────────────────────────</p><p>五、媒体屏幻灯片轮播</p><p>────────────────────────────────────────────</p><ul><li>媒体屏新模式 media play slides@[3-60]：轮播</li></ul><p>&lt;游戏目录&gt;/rbmk_media/slides/ 下的 PNG/JPG（按文件名排序，</p><p>默认 8 秒一张）；目录为空时显示自绘占位画面。</p><p>────────────────────────────────────────────</p><p>六、黑匣子增强（历史与数据）</p><p>────────────────────────────────────────────</p><ul><li>rbmk_history/ 新增 index.txt 索引（屏坐标、样本数、最后写入时间）。</li><li>新客户端命令 /rbmkhistory list（索引清单）与</li></ul><p>/rbmkhistory merge &lt;x&gt; &lt;y&gt; &lt;z&gt;（把历史文件合并到注视的屏，</p><p>断口自动标记，环形容量满自动挤掉最老样本）。</p><p>────────────────────────────────────────────</p><p>七、审计日志轮转</p><p>────────────────────────────────────────────</p><ul><li>rbmk_audit.log 满 4MB 自动滚到 .1/.2/.3 三代，最老删除，</li></ul><p>兼容旧 .old 命名；记录格式新增玩家 UUID。</p><p>────────────────────────────────────────────</p><p>八、协议与兼容</p><p>────────────────────────────────────────────</p><ul><li>网络协议代号 9 → 10（17/18/20 号包格式有变），</li></ul><p>与 18.1 及更早版本不可互通；/rbmkcompat 给可读原因。</p><ul><li>重置版（18.1-reset 线）本轮无更新，保持不动。</li></ul><ul><li>仅供 Minecraft 游戏娱乐，与任何现实核设施无关。</li></ul>"
+        },
+        {
+          "id": "rbmk-monitor#18.1",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.1",
+          "version": "18.1",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.1",
+          "publishedAt": "2026-11-24T19:34:33+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.1",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Media-Deps-Windows.zip",
+              "kind": "pack",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.1/RBMK-Media-Deps-Windows.zip",
+              "mirrors": null
+            },
+            {
+              "name": "RBMK-Monitor-18.1-src (1).zip",
+              "kind": "pack",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.1/RBMK-Monitor-18.1-src%20(1).zip",
+              "mirrors": null
+            },
+            {
+              "name": "RBMK-Monitor-18.1.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.1/RBMK-Monitor-18.1.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "============================================================\nRBMK 显示屏 · v18.1 更新日志（中文速览）\n============================================================\nv18.1 在 18.0 大版本之上修订（曲线历史放置即自动记录 + 真实版断电黑屏），\n18.0 主体特性：历史落盘黑匣子 + 真实版供电体系（HE/FE 双源）\n+ 操作审计日志 + 终端管道/宏 + 画面轮播屏，外加一轮发布后自查修复。\n────────────────────────────────────────────\n一、曲线历史落盘（黑匣子）\n────────────────────────────────────────────\n- 每块曲线屏的历史数据落到本机 <游戏目录/rbmkhistory/\n  （按 维度坐标 一屏一个文件，纯客户端）。\n- 存档重载 / 游戏彻底重启 / 区块卸载再加载，曲线接续不清零。\n- 写盘策略：区块卸载立即写 + 每 15 秒批量写 + 世界卸载全量写；\n  「临时文件 + 原子改名」，断电不会写坏旧文件。\n- 采样间隔被改过则自动放弃接续（时间轴对不上宁可不接）；\n  文件损坏只跳过不崩客户端；拆屏自动清理文件。\n────────────────────────────────────────────\n二、导出时间段选择\n────────────────────────────────────────────\n- 双击导出面板新增「时间范围」循环按钮：全部 → 60 秒 → 300 秒。\n- /rbmkexport csv|png [秒] 支持可选秒数（1..3600），\n  Tab 补全 30/60/300；时间段文件带 60s/300s 后缀。\n- PNG 横轴修复：窗口数据永远铺满图宽（旧版半窗只画半宽）。\n────────────────────────────────────────────\n三、扫描中枢统一（ScreenScan）\n────────────────────────────────────────────\n- 报警灯绑屏 / 巡屏中控 / 聚合中控 / /rbmktrace 四处「找附近的屏」\n  收编为同一实现：只扫已加载区块（绝不因查询加载新地形）、\n  距离升序。\n- 巡屏与聚合不再遍历全服方块实体表（人多时一次扫描摸几千个\n  TE 的卡顿已消除）。\n────────────────────────────────────────────\n四、真实版供电：HE 双源体系\n────────────────────────────────────────────\n- 真实屏 / ",
+          "notesHtml": "<p>============================================================</p><p>RBMK 显示屏 · v18.1 更新日志（中文速览）</p><p>============================================================</p><p>v18.1 在 18.0 大版本之上修订（曲线历史放置即自动记录 + 真实版断电黑屏），</p><p>18.0 主体特性：历史落盘黑匣子 + 真实版供电体系（HE/FE 双源）</p><ul><li>操作审计日志 + 终端管道/宏 + 画面轮播屏，外加一轮发布后自查修复。</li></ul><p>────────────────────────────────────────────</p><p>一、曲线历史落盘（黑匣子）</p><p>────────────────────────────────────────────</p><ul><li>每块曲线屏的历史数据落到本机 &lt;游戏目录&gt;/rbmk_history/</li></ul><p>（按 维度_坐标 一屏一个文件，纯客户端）。</p><ul><li>存档重载 / 游戏彻底重启 / 区块卸载再加载，曲线接续不清零。</li><li>写盘策略：区块卸载立即写 + 每 15 秒批量写 + 世界卸载全量写；</li></ul><p>「临时文件 + 原子改名」，断电不会写坏旧文件。</p><ul><li>采样间隔被改过则自动放弃接续（时间轴对不上宁可不接）；</li></ul><p>文件损坏只跳过不崩客户端；拆屏自动清理文件。</p><p>────────────────────────────────────────────</p><p>二、导出时间段选择</p><p>────────────────────────────────────────────</p><ul><li>双击导出面板新增「时间范围」循环按钮：全部 → 60 秒 → 300 秒。</li><li>/rbmkexport csv|png [秒] 支持可选秒数（1..3600），</li></ul><p>Tab 补全 30/60/300；时间段文件带 _60s/_300s 后缀。</p><ul><li>PNG 横轴修复：窗口数据永远铺满图宽（旧版半窗只画半宽）。</li></ul><p>────────────────────────────────────────────</p><p>三、扫描中枢统一（ScreenScan）</p><p>────────────────────────────────────────────</p><ul><li>报警灯绑屏 / 巡屏中控 / 聚合中控 / /rbmktrace 四处「找附近的屏」</li></ul><p>收编为同一实现：只扫已加载区块（绝不因查询加载新地形）、</p><p>距离升序。</p><ul><li>巡屏与聚合不再遍历全服方块实体表（人多时一次扫描摸几千个</li></ul><p>TE 的卡顿已消除）。</p><p>────────────────────────────────────────────</p><p>四、真实版供电：HE 双源体系</p><p>────────────────────────────────────────────</p><ul><li>真实屏 / 真实终端新增独立 HE 缓冲（HBM 厂用电）：</li></ul><p>贴着 HBM 能量方块自动拉电，反射实现，没装 HBM 零开销。</p><ul><li>供电判定改为「红石许可不变，HE 或 FE 任一有电即可」；</li></ul><p>扣费厂用 HE 优先（1 FE 当量 = 10 HE），不足部分自动落</p><p>FE（UPS 语义），两路全空才黑屏。</p><ul><li>状态行电源指示：（redstone 12/10 · HE 800000/1000000 ·</li></ul><p>FE 18400/100000 · MAINS）——MAINS=厂用 HE / EXT=外部 FE。</p><ul><li>普通显示屏/终端完全不受影响，照旧免电。</li></ul><p>────────────────────────────────────────────</p><p>五、操作审计日志（rbmk_audit.log）</p><p>────────────────────────────────────────────</p><ul><li>游戏根目录（专用服则在服务端根目录）自动创建 rbmk_audit.log。</li><li>关键操作追加一行：[2026-11-23 18:00:00] [PlayerName]</li></ul><p>Action: scram at (x, y, z)。</p><ul><li>记录的操作：手动 SCRAM（终端 scram/az5）、自动 SCRAM</li></ul><p>（记 SYSTEM）、电源开关 togglePower、入侵开启 hack、</p><p>修改安全码 setSecurityCode。</p><ul><li>写盘走 try-with-resources 开-写-关，绝不占用文件句柄；</li></ul><p>失败只限流警告，绝不拖垮反应堆操作。</p><p>────────────────────────────────────────────</p><p>六、终端管道过滤与宏指令</p><p>────────────────────────────────────────────</p><ul><li>管道：status | filter heat &gt; 800 只显示温度大于 800 的行；</li></ul><p>支持 &gt; &lt; &gt;= &lt;= = 与字段别名（heat/temp/温度/flux/water/</p><p>steam/enrichment/xenon 等）；filter 关键字可省略；</p><p>多级过滤可串联；10 秒无回包自动失效，不吞后续输出；</p><p>回显行与错误/警告永远放行。</p><ul><li>宏：macro set &lt;宏名&gt; &lt;指令1&gt;;&lt;指令2&gt;（如</li></ul><p>macro set emergency scram;scram off），之后 macro run emergency</p><p>或直接输入裸宏名 emergency 一键执行；macro list / macro del</p><p>管理；宏为会话内存，重启即清（像真 shell）；嵌套深度 ≤3。</p><ul><li>终端横幅版本号已随版本推进，v18.1 为 [v18.1]。</li></ul><p>────────────────────────────────────────────</p><p>七、画面轮播显示屏（普通 / 真实）</p><p>────────────────────────────────────────────</p><ul><li>新方块 rbmk_cycle_screen / rbmk_cycle_screen_real，在</li></ul><p>总览 → 热图 → 曲线三个页面间自动轮播。</p><ul><li>NBT：CycleInterval（默认 60 tick = 3 秒，合法 10..1200）</li></ul><p>与 CurrentPage，随存档保存并同步客户端。</p><ul><li>真实版：红石不足 10 级或 HE/FE 双空时强制黑屏</li></ul><p>（主控供电判定全继承）。</p><p>────────────────────────────────────────────</p><p>八、发布后自查修复</p><p>────────────────────────────────────────────</p><ul><li>HistoryStore.seed：回灌历史后丢脏标记——重进后若一直没采样，</li></ul><p>退出时会静默丢掉刚回灌的历史。已修。</p><ul><li>HistoryStore.loadInto：半截坏文件会把上一个 session 的尾巴</li></ul><p>接进新时间轴。已修：读失败一律清空，宁可重采。</p><ul><li>导出提示采样数：时间段导出时提示报的是全窗数，已改为</li></ul><p>报窗口内实际数。</p><ul><li>握手校验收紧：旧版客户端侧无条件放行（版本不等也连），</li></ul><p>现在双侧对称——对端必须存在本 mod 且版本完全一致，</p><p>否则在服务器列表 ping 阶段就标红拒绝，/rbmkcompat 与</p><p>控制台有可读原因。彻底堵死「新旧混连包串台崩运行时」。</p><p>────────────────────────────────────────────</p><p>九、兼容性说明</p><p>────────────────────────────────────────────</p><ul><li>网络协议代号 8 → 9：旧版（≤17.10）与本版不可互通，</li></ul><p>协议代号 9 两端版本必须完全一致（v18.1 与 v18.0 也不互通），这是保护不是 bug。</p><ul><li>旧存档直接进：存档 NBT 全部缺键走默认值，17.6 报警灯键</li></ul><p>有显式迁移；旧配置文件不用删；rbmk_export/、rbmk_history/</p><p>跨版本通用。</p><ul><li>升级步骤：备份存档 → mods 里删光旧版 jar 只留 18.1 →</li></ul><p>进世界跑 /rbmkcompat 确认。</p><p>────────────────────────────────────────────</p><p>十、版本号同步位置</p><p>────────────────────────────────────────────</p><ul><li>@Mod 注解 + VERSION 常量、mcmod.info（含描述段）、</li></ul><p>build.gradle、三卷手册固件横幅、终端 GUI 横幅——均为 18.1。</p><ul><li>语言键 449 条 en/zh 完全对齐、零重复。</li><li>版本号六处同步：@Mod/VERSION、mcmod.info、build.gradle、三卷手册固件横幅、终端横幅，均为 18.1。</li></ul><p>（17.9 / 17.10 的历史变更见各版本更新日志。）</p><p>============================================================</p><p>============================================================</p>"
+        },
+        {
+          "id": "rbmk-monitor#18.0",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.0",
+          "version": "18.0",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v18.0",
+          "publishedAt": "2026-11-23T21:23:16+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.0",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.0-src F.zip",
+              "kind": "pack",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.0/RBMK-Monitor-18.0-src%20F.zip",
+              "mirrors": null
+            },
+            {
+              "name": "RBMK-Monitor-18.0 (3).jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.0/RBMK-Monitor-18.0%20(3).jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "RBMK 显示屏 · v18.0 更新日志（中文速览）\n============================================================\n18.0 是大版本：历史落盘黑匣子 + 真实版供电体系（HE/FE 双源）\n+ 操作审计日志 + 终端管道/宏 + 画面轮播屏，外加一轮发布后自查修复。\n────────────────────────────────────────────\n一、曲线历史落盘（黑匣子）\n────────────────────────────────────────────\n- 每块曲线屏的历史数据落到本机 <游戏目录/rbmkhistory/\n  （按 维度坐标 一屏一个文件，纯客户端）。\n- 存档重载 / 游戏彻底重启 / 区块卸载再加载，曲线接续不清零。\n- 写盘策略：区块卸载立即写 + 每 15 秒批量写 + 世界卸载全量写；\n  「临时文件 + 原子改名」，断电不会写坏旧文件。\n- 采样间隔被改过则自动放弃接续（时间轴对不上宁可不接）；\n  文件损坏只跳过不崩客户端；拆屏自动清理文件。\n────────────────────────────────────────────\n二、导出时间段选择\n────────────────────────────────────────────\n- 双击导出面板新增「时间范围」循环按钮：全部 → 60 秒 → 300 秒。\n- /rbmkexport csv|png [秒] 支持可选秒数（1..3600），\n  Tab 补全 30/60/300；时间段文件带 60s/300s 后缀。\n- PNG 横轴修复：窗口数据永远铺满图宽（旧版半窗只画半宽）。\n────────────────────────────────────────────\n三、扫描中枢统一（ScreenScan）\n────────────────────────────────────────────\n- 报警灯绑屏 / 巡屏中控 / 聚合中控 / /rbmktrace 四处「找附近的屏」\n  收编为同一实现：只扫已加载区块（绝不因查询加载新地形）、\n  距离升序。\n- 巡屏与聚合不再遍历全服方块实体表（人多时一次扫描摸几千个\n  TE 的卡顿已消除）。\n────────────────────────────────────────────\n四、真实版供电：HE 双源体系\n────────────────────────────────────────────\n- 真实屏 / 真实终端新增独立 HE 缓冲（HBM 厂用电）：\n  贴着 HBM 能量方块自动拉电，反射实现，没装 HBM 零开销。\n- 供电判定改为「红石许可不变，HE 或 FE 任一有电即可」；\n  扣费厂用 HE 优先（",
+          "notesHtml": "<p>RBMK 显示屏 · v18.0 更新日志（中文速览）</p><p>============================================================</p><p>18.0 是大版本：历史落盘黑匣子 + 真实版供电体系（HE/FE 双源）</p><ul><li>操作审计日志 + 终端管道/宏 + 画面轮播屏，外加一轮发布后自查修复。</li></ul><p>────────────────────────────────────────────</p><p>一、曲线历史落盘（黑匣子）</p><p>────────────────────────────────────────────</p><ul><li>每块曲线屏的历史数据落到本机 &lt;游戏目录&gt;/rbmk_history/</li></ul><p>（按 维度_坐标 一屏一个文件，纯客户端）。</p><ul><li>存档重载 / 游戏彻底重启 / 区块卸载再加载，曲线接续不清零。</li><li>写盘策略：区块卸载立即写 + 每 15 秒批量写 + 世界卸载全量写；</li></ul><p>「临时文件 + 原子改名」，断电不会写坏旧文件。</p><ul><li>采样间隔被改过则自动放弃接续（时间轴对不上宁可不接）；</li></ul><p>文件损坏只跳过不崩客户端；拆屏自动清理文件。</p><p>────────────────────────────────────────────</p><p>二、导出时间段选择</p><p>────────────────────────────────────────────</p><ul><li>双击导出面板新增「时间范围」循环按钮：全部 → 60 秒 → 300 秒。</li><li>/rbmkexport csv|png [秒] 支持可选秒数（1..3600），</li></ul><p>Tab 补全 30/60/300；时间段文件带 _60s/_300s 后缀。</p><ul><li>PNG 横轴修复：窗口数据永远铺满图宽（旧版半窗只画半宽）。</li></ul><p>────────────────────────────────────────────</p><p>三、扫描中枢统一（ScreenScan）</p><p>────────────────────────────────────────────</p><ul><li>报警灯绑屏 / 巡屏中控 / 聚合中控 / /rbmktrace 四处「找附近的屏」</li></ul><p>收编为同一实现：只扫已加载区块（绝不因查询加载新地形）、</p><p>距离升序。</p><ul><li>巡屏与聚合不再遍历全服方块实体表（人多时一次扫描摸几千个</li></ul><p>TE 的卡顿已消除）。</p><p>────────────────────────────────────────────</p><p>四、真实版供电：HE 双源体系</p><p>────────────────────────────────────────────</p><ul><li>真实屏 / 真实终端新增独立 HE 缓冲（HBM 厂用电）：</li></ul><p>贴着 HBM 能量方块自动拉电，反射实现，没装 HBM 零开销。</p><ul><li>供电判定改为「红石许可不变，HE 或 FE 任一有电即可」；</li></ul><p>扣费厂用 HE 优先（1 FE 当量 = 10 HE），不足部分自动落</p><p>FE（UPS 语义），两路全空才黑屏。</p><ul><li>状态行电源指示：（redstone 12/10 · HE 800000/1000000 ·</li></ul><p>FE 18400/100000 · MAINS）——MAINS=厂用 HE / EXT=外部 FE。</p><ul><li>普通显示屏/终端完全不受影响，照旧免电。</li></ul><p>────────────────────────────────────────────</p><p>五、操作审计日志（rbmk_audit.log）</p><p>────────────────────────────────────────────</p><ul><li>游戏根目录（专用服则在服务端根目录）自动创建 rbmk_audit.log。</li><li>关键操作追加一行：[2026-11-23 18:00:00] [PlayerName]</li></ul><p>Action: scram at (x, y, z)。</p><ul><li>记录的操作：手动 SCRAM（终端 scram/az5）、自动 SCRAM</li></ul><p>（记 SYSTEM）、电源开关 togglePower、入侵开启 hack、</p><p>修改安全码 setSecurityCode。</p><ul><li>写盘走 try-with-resources 开-写-关，绝不占用文件句柄；</li></ul><p>失败只限流警告，绝不拖垮反应堆操作。</p><p>────────────────────────────────────────────</p><p>六、终端管道过滤与宏指令</p><p>────────────────────────────────────────────</p><ul><li>管道：status | filter heat &gt; 800 只显示温度大于 800 的行；</li></ul><p>支持 &gt; &lt; &gt;= &lt;= = 与字段别名（heat/temp/温度/flux/water/</p><p>steam/enrichment/xenon 等）；filter 关键字可省略；</p><p>多级过滤可串联；10 秒无回包自动失效，不吞后续输出；</p><p>回显行与错误/警告永远放行。</p><ul><li>宏：macro set &lt;宏名&gt; &lt;指令1&gt;;&lt;指令2&gt;（如</li></ul><p>macro set emergency scram;scram off），之后 macro run emergency</p><p>或直接输入裸宏名 emergency 一键执行；macro list / macro del</p><p>管理；宏为会话内存，重启即清（像真 shell）；嵌套深度 ≤3。</p><ul><li>终端横幅版本号同步为 v18.0，help 增补说明。</li></ul><p>────────────────────────────────────────────</p><p>七、画面轮播显示屏（普通 / 真实）</p><p>────────────────────────────────────────────</p><ul><li>新方块 rbmk_cycle_screen / rbmk_cycle_screen_real，在</li></ul><p>总览 → 热图 → 曲线三个页面间自动轮播。</p><ul><li>NBT：CycleInterval（默认 60 tick = 3 秒，合法 10..1200）</li></ul><p>与 CurrentPage，随存档保存并同步客户端。</p><ul><li>真实版：红石不足 10 级或 HE/FE 双空时强制黑屏</li></ul><p>（主控供电判定全继承）。</p><p>────────────────────────────────────────────</p><p>八、发布后自查修复</p><p>────────────────────────────────────────────</p><ul><li>HistoryStore.seed：回灌历史后丢脏标记——重进后若一直没采样，</li></ul><p>退出时会静默丢掉刚回灌的历史。已修。</p><ul><li>HistoryStore.loadInto：半截坏文件会把上一个 session 的尾巴</li></ul><p>接进新时间轴。已修：读失败一律清空，宁可重采。</p><ul><li>导出提示采样数：时间段导出时提示报的是全窗数，已改为</li></ul><p>报窗口内实际数。</p><ul><li>握手校验收紧：旧版客户端侧无条件放行（版本不等也连），</li></ul><p>现在双侧对称——对端必须存在本 mod 且版本完全一致，</p><p>否则在服务器列表 ping 阶段就标红拒绝，/rbmkcompat 与</p><p>控制台有可读原因。彻底堵死「新旧混连包串台崩运行时」。</p><p>────────────────────────────────────────────</p><p>九、兼容性说明</p><p>────────────────────────────────────────────</p><ul><li>网络协议代号 8 → 9：旧版（≤17.10）与本版不可互通，</li></ul><p>两端都必须升级到 18.0（这是保护，不是 bug）。</p><ul><li>旧存档直接进：存档 NBT 全部缺键走默认值，17.6 报警灯键</li></ul><p>有显式迁移；旧配置文件不用删；rbmk_export/、rbmk_history/</p><p>跨版本通用。</p><ul><li>升级步骤：备份存档 → mods 里删光旧版 jar 只留 18.0 →</li></ul><p>进世界跑 /rbmkcompat 确认。</p>"
+        },
+        {
+          "id": "rbmk-monitor#17.9",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "17.9",
+          "version": "17.9",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v17.9",
+          "publishedAt": "2026-11-22T18:14:09+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/17.9",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-17.9.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/17.9/RBMK-Monitor-17.9.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "RBMK 显示屏 v17.9 更新日志（中文速览）\n17.9 是「中控室大版本」：四个新功能 + 导出设置面板 + 三处自查修复。以下是重点翻译（完整版见 changelog-17.9.txt 的 17.9 段）：\n🆕 多堆芯聚合中控 rbmkaggregate（招牌功能）\n1×1 方块，潜行右键扫描 24 格内的屏绑进 6 个槽（与巡屏中控同款交互，NBT 落盘）\n右键打开聚合排行：总览条（堆芯数/在线数/总通量合计/最热读数）+ 每座堆芯一行，按柱温降序排名、熔毁恒置顶整行泛红、最热正常堆芯绿底\n归堆规则：同一控制台 = 同一座堆芯；没绑控制台的屏自成一堆\n实时数据走各屏自己的同步链路，中控零转发；断电屏显示“无数据”，拆掉的屏静默剔除\n合成：2 铁锭 + 2 红石 + 金锭 + 玻璃板 + 巡屏中控\n🆕 巡屏地图模式\n巡屏 GUI 新增「地图模式」按钮：列表换成 2×2 宫格缩略图，每格一块绑定屏——边框按状态上色（被黑/危急红、预警黄、断电灰、正常绿），格内画柱温迷你条形图（复用客户端自采历史，零新包）+ 一行状态/读数，点格选中。自动轮播和「谁告警看谁」两种模式照常工作。\n🆕 兼容探针 /rbmkcompat（权限 0，纯只读）\n一条命令打全排查八件事：版本与协议（新 PROTOCOL=8 常量）、MC/Forge/Java、23 个包的注册表（id 0..22）、黑客开关与吊销纪元快照、审计/吊销文件位置、光影/SSS 状态、OptiFine 与潜在同类 mod 扫描、最近一次握手的对端版本与裁决。配合 @NetworkCheckHandler 握手记录：判定与 Forge 默认语义逐条等价（没放宽没收紧），拒绝时把精确原因（对端 v17.7 ≠ 本端 v17.9）写进控制台与审计（NETREJECT），不再只有 FML 那句看不懂的 \"mod rejections\"。\n🆕 黑客玩法二期：反向追踪 /rbmktrace [玩家]（权限 2）\n每次黑入成功，入侵者名字 + 时间戳盖进屏幕 NBT（Hacker/HackTime/HackFixed），修复不抹证据\n无参数：扫身边 64 格列出带痕迹的屏（被黑中红字/已修复黄字/多久前/谁干的）；带玩家名：在本维度已加载区块定位他黑过的每一块屏\n查询本身写 TRACE 审计痕；旧存档读作“无痕迹”，加载不报错\n🆕 历史导出（两条入口）\n命令 /rbmkexport csv|png：对准一块屏（32 格内）执行。CSV 逐采样点 9 列（Excel 直读、断线留空）；PNG 六通道纵向堆叠长图（自动量程网格 + 告警色带 L1 黄/L2 红）\nGUI：蹲下对屏连续右键两下（700ms 内同屏）打开「导出设置」面板 → 选 CSV/PNG → 点「导出历史图形」 → 聊天栏提示「你的历史图形已保",
+          "notesHtml": "<p>RBMK 显示屏 v17.9 更新日志（中文速览）</p><p>17.9 是「中控室大版本」：四个新功能 + 导出设置面板 + 三处自查修复。以下是重点翻译（完整版见 changelog-17.9.txt 的 17.9 段）：</p><p>🆕 多堆芯聚合中控 rbmk_aggregate（招牌功能）</p><p>1×1 方块，潜行右键扫描 24 格内的屏绑进 6 个槽（与巡屏中控同款交互，NBT 落盘）</p><p>右键打开聚合排行：总览条（堆芯数/在线数/总通量合计/最热读数）+ 每座堆芯一行，按柱温降序排名、熔毁恒置顶整行泛红、最热正常堆芯绿底</p><p>归堆规则：同一控制台 = 同一座堆芯；没绑控制台的屏自成一堆</p><p>实时数据走各屏自己的同步链路，中控零转发；断电屏显示“无数据”，拆掉的屏静默剔除</p><p>合成：2 铁锭 + 2 红石 + 金锭 + 玻璃板 + 巡屏中控</p><p>🆕 巡屏地图模式</p><p>巡屏 GUI 新增「地图模式」按钮：列表换成 2×2 宫格缩略图，每格一块绑定屏——边框按状态上色（被黑/危急红、预警黄、断电灰、正常绿），格内画柱温迷你条形图（复用客户端自采历史，零新包）+ 一行状态/读数，点格选中。自动轮播和「谁告警看谁」两种模式照常工作。</p><p>🆕 兼容探针 /rbmkcompat（权限 0，纯只读）</p><p>一条命令打全排查八件事：版本与协议（新 PROTOCOL=8 常量）、MC/Forge/Java、23 个包的注册表（id 0..22）、黑客开关与吊销纪元快照、审计/吊销文件位置、光影/SSS 状态、OptiFine 与潜在同类 mod 扫描、最近一次握手的对端版本与裁决。配合 @NetworkCheckHandler 握手记录：判定与 Forge 默认语义逐条等价（没放宽没收紧），拒绝时把精确原因（对端 v17.7 ≠ 本端 v17.9）写进控制台与审计（NET_REJECT），不再只有 FML 那句看不懂的 &quot;mod rejections&quot;。</p><p>🆕 黑客玩法二期：反向追踪 /rbmktrace [玩家]（权限 2）</p><p>每次黑入成功，入侵者名字 + 时间戳盖进屏幕 NBT（Hacker/HackTime/HackFixed），修复不抹证据</p><p>无参数：扫身边 64 格列出带痕迹的屏（被黑中红字/已修复黄字/多久前/谁干的）；带玩家名：在本维度已加载区块定位他黑过的每一块屏</p><p>查询本身写 TRACE 审计痕；旧存档读作“无痕迹”，加载不报错</p><p>🆕 历史导出（两条入口）</p><p>命令 /rbmkexport csv|png：对准一块屏（32 格内）执行。CSV 逐采样点 9 列（Excel 直读、断线留空）；PNG 六通道纵向堆叠长图（自动量程网格 + 告警色带 L1 黄/L2 红）</p><p>GUI：蹲下对屏连续右键两下（700ms 内同屏）打开「导出设置」面板 → 选 CSV/PNG → 点「导出历史图形」 → 聊天栏提示「你的历史图形已保存到 &lt;游戏目录&gt;/rbmk_export/，请注意查收」，面板自动关闭</p><p>目录由游戏运行时自动创建（无需手动建）；文件名带坐标+时间戳；纯客户端，服务端审计不含；导出永远是完整采样窗（回放滚轮只是查看方式）</p><p>⚠️ 注意</p><p>17.8 瘦身改了线上包格式（协议 7→8），新旧版本客户端与服务器不可互通；被拒时 /rbmkcompat 和控制台/审计里现在有可读原因</p><p>17.9 客户端连旧服仍按 Forge 默认语义放行（与 17.8 一致），但两侧包格式不同别这么连</p><p>真机重点实测：新旧互连拒绝的可读日志、/rbmkrevoke all 后签发新卡立即有效、双击开面板（清单 28–33 条）</p>"
+        },
+        {
+          "id": "rbmk-monitor#17.8",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "17.8",
+          "version": "17.8",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v17.8",
+          "publishedAt": "2026-11-22T16:09:26+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/17.8",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-17.8.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/17.8/RBMK-Monitor-17.8.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "17.8 更新日志（中文速览）\n版本横幅：本次发布的完整内容（原 17.7 的权限收尾/审计/回放/巡屏 + 原 17.8 草案的模板卡/防熊/GUI 中枢/包瘦身/手册卷三）合并为单个 17.8 版本发布。\n工牌吊销 /rbmkrevoke <玩家|all（权限等级 2）\n卡是实体凭证、刻意不绑人，但签发时知道发给谁：卡上盖 Holder（持有人）+ 签发时刻吊销纪元戳；吊销不追卡，纪元 +1，所有旧纪元卡当场失效——卡在哪、在谁手里都一样\n按人吊销只灭发给该名的卡；all 连无持有人戳的旧卡一起灭；状态持久化到存档目录 rbmkrevoke.dat（纪元回退等于集体复活，写失败大声报日志）\n每次吊销写审计痕 BADGEREVOKE，目标在线当面红字通知；调节器拒绝提示区分「没带卡 / 次数用尽 / 已被吊销」三态\n自查修复：新卡纪元戳取 max(全局, 持有人)——修复前 /rbmkrevoke all 之后新签的卡会当场判死、签发器变废铁\n曲线屏告警标记线\n客户端采样历史随六通道记录告警等级，曲线面板在 L1 样本画黄色半透明竖线、L2 画红色——连续告警连成色带，色带宽度=告警时长\n标记与回放共用窗口：倒带时同一时刻的色带跟着出现；零网络包（等级搭现有采样便车）\n审计查询过滤\n/rbmkaudit 支持 grep 式关键词（最多 3 个，整行不分大小写 AND 匹配），纯数字仍是条数（上限 200）：/rbmkaudit Steve REVOKE 10 = Steve 最近 10 条吊销记录；Tab 补全玩家名\n手册双语\n三卷均带完整英文页（与中文逐页对应，仍是硬编码安全文件）；客户端自愈升级：比对 NBT 语言戳与客户端语言，不符当场按读者语言重印；/give 与合成产物仍是中文默认\n卷三第四章记录 /rbmkaudit 过滤与 /rbmkrevoke\n审计日志（权限收尾·上）\n所有特权动作留痕：签发（按批次含失败数）、吊销、持卡调屏、黑客申请/投票/否决/结果、屏被黑与被修复、密码通过、签发器被拆卡落地\n存档目录 rbmkaudit.log：追加写、4MB 轮转一代、即写即刷崩服不丢；/rbmkaudit 游戏内直接翻流水；有意不记创造模式发卡与聊天广播\n历史曲线回放（曲线屏）\n通电曲线屏滚滚轮：上滚倒带（每格 1 秒）、下滚前进、回 0 恢复实时；黄字横幅 REPLAY t-XXs；三条曲线与末值按回放点截取；滚轮事件被吞不会误滚热键栏；零网络包零 GUI\n巡屏中控 rbmkpatrol（新方块）\n潜行右键扫 24 格绑 4 槽；右键只读面板（类型/坐标/告警色/柱温·通量），点行看详情+柱温历史小图；自动轮播 5 秒换屏、谁告警看谁；中控不设权限门——巡屏是“看”不是凭证\n合成：3 铁锭 + 2 红石 + 玻璃板 + 监视器\n配方模板卡 rb",
+          "notesHtml": "<p>17.8 更新日志（中文速览）</p><p>版本横幅：本次发布的完整内容（原 17.7 的权限收尾/审计/回放/巡屏 + 原 17.8 草案的模板卡/防熊/GUI 中枢/包瘦身/手册卷三）合并为单个 17.8 版本发布。</p><p>工牌吊销 /rbmkrevoke &lt;玩家|all&gt;（权限等级 2）</p><p>卡是实体凭证、刻意不绑人，但签发时知道发给谁：卡上盖 Holder（持有人）+ 签发时刻吊销纪元戳；吊销不追卡，纪元 +1，所有旧纪元卡当场失效——卡在哪、在谁手里都一样</p><p>按人吊销只灭发给该名的卡；all 连无持有人戳的旧卡一起灭；状态持久化到存档目录 rbmk_revoke.dat（纪元回退等于集体复活，写失败大声报日志）</p><p>每次吊销写审计痕 BADGE_REVOKE，目标在线当面红字通知；调节器拒绝提示区分「没带卡 / 次数用尽 / 已被吊销」三态</p><p>自查修复：新卡纪元戳取 max(全局, 持有人)——修复前 /rbmkrevoke all 之后新签的卡会当场判死、签发器变废铁</p><p>曲线屏告警标记线</p><p>客户端采样历史随六通道记录告警等级，曲线面板在 L1 样本画黄色半透明竖线、L2 画红色——连续告警连成色带，色带宽度=告警时长</p><p>标记与回放共用窗口：倒带时同一时刻的色带跟着出现；零网络包（等级搭现有采样便车）</p><p>审计查询过滤</p><p>/rbmkaudit 支持 grep 式关键词（最多 3 个，整行不分大小写 AND 匹配），纯数字仍是条数（上限 200）：/rbmkaudit Steve REVOKE 10 = Steve 最近 10 条吊销记录；Tab 补全玩家名</p><p>手册双语</p><p>三卷均带完整英文页（与中文逐页对应，仍是硬编码安全文件）；客户端自愈升级：比对 NBT 语言戳与客户端语言，不符当场按读者语言重印；/give 与合成产物仍是中文默认</p><p>卷三第四章记录 /rbmkaudit 过滤与 /rbmkrevoke</p><p>审计日志（权限收尾·上）</p><p>所有特权动作留痕：签发（按批次含失败数）、吊销、持卡调屏、黑客申请/投票/否决/结果、屏被黑与被修复、密码通过、签发器被拆卡落地</p><p>存档目录 rbmk_audit.log：追加写、4MB 轮转一代、即写即刷崩服不丢；/rbmkaudit 游戏内直接翻流水；有意不记创造模式发卡与聊天广播</p><p>历史曲线回放（曲线屏）</p><p>通电曲线屏滚滚轮：上滚倒带（每格 1 秒）、下滚前进、回 0 恢复实时；黄字横幅 REPLAY t-XXs；三条曲线与末值按回放点截取；滚轮事件被吞不会误滚热键栏；零网络包零 GUI</p><p>巡屏中控 rbmk_patrol（新方块）</p><p>潜行右键扫 24 格绑 4 槽；右键只读面板（类型/坐标/告警色/柱温·通量），点行看详情+柱温历史小图；自动轮播 5 秒换屏、谁告警看谁；中控不设权限门——巡屏是“看”不是凭证</p><p>合成：3 铁锭 + 2 红石 + 玻璃板 + 监视器</p><p>配方模板卡 rbmk_recipe_card（新物品）</p><p>黑名单快照整张屏（除供电/能量/运行刻/告警缓存/消息/密码/归属/倾斜角/媒体播放态/PPT 页码与 TileEntity 身份键外全收）；粘贴是“覆盖子集”，跨屏型安全；粘贴写审计痕 RECIPE_PASTE</p><p>合成：配置拷贝卡 + 2 纸 + 金锭</p><p>签发器防熊三重门</p><p>放置登记归属（NBT 持久化）；越权拆除直接拒绝（方块不动）并写 ISSUER_BREAK_DENIED；爆炸免疫</p><p>GUI 统一安全渲染</p><p>GuiDraw 收口为唯一绘制中枢：rect 自动补 alpha（原版缺 alpha 会整块画成不可见）、hline/vline/text/textCentered 规整颜色、safe() 翻译缺失回退短键；巡屏面板已全量迁移作示范</p><p>网络包瘦身</p><p>监视屏高频同步包减重 52 字节（快照 10 个 double→float、四个小字段降单字节）；id 8..11 四包收编进 ModNetwork.init（id 不变）；⚠️ 线上格式有变，新旧客户端与服务器不可互通</p><p>手册卷三 + 配方入书</p><p>卷三《RBMK 管理员手册》11 章（签发规程、工牌语义、审计、巡屏、回放、审批流、两卡分工、防熊清单、排障），合成：书 + 黑色染料 + 2 纸 + 铁锭</p><p>卷一 14→18 页、卷三 12→15 页配方附录，每条对照 jar 内真实配方 JSON 誊写</p>"
+        },
+        {
+          "id": "rbmk-monitor#17.7-beta",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "17.7-beta",
+          "version": "17.7-beta",
+          "channel": "beta",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "17.7-beta 更新日志",
+          "publishedAt": "2026-11-22T15:14:14+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/17.7-beta",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-17.7-beta.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/17.7-beta/RBMK-Monitor-17.7-beta.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "17.7-beta 更新日志（中文速览）\n版本横幅：原 17.7（权限收尾/审计/回放/巡屏）与 17.8（模板卡/防熊/GUI 中枢/包瘦身/手册卷三）合并发布，版本号统一为 17.7-beta。\n权限收尾 · 审计日志\n所有特权动作留痕：发卡（按批次含失败数）、作废、持卡调屏、黑客申请/投票/否决/结果、屏被黑与被修复、密码通过、签发器被拆卡落地\n写入存档目录 rbmkaudit.log：追加写、4MB 轮转一代、即写即刷崩服不丢；/rbmkaudit [条数]（权限等级 2）游戏内直接翻流水\n有意不记录的内容：创造模式发卡、聊天栏可见的广播——记的是「改变权限或伪造数据」的动作，玩家名+坐标可 grep\n历史曲线回放（曲线屏）​\n通电曲线屏滚滚轮：上滚倒带（每格 1 秒）、下滚前进、到 0 恢复实时；黄字横幅 REPLAY t-XXs；三条曲线与末值读数按回放点截取\n零网络包零 GUI：回放指针存在客户端画布里，服务器完全无感知；滚轮事件被吞掉，不会误滚热键栏；采样照常进行，只是“倒带看录像”不是暂停\n巡屏中控 rbmkpatrol（新方块）​\n潜行右键扫描 24 格绑 4 槽（NBT 落盘）；右键开只读面板：每屏一行（类型/坐标/告警等级/柱温·通量），点行看详情（状态+柱温历史小图，复用客户端自采历史，零额外同步）\n自动轮播 5 秒换屏，谁告警看谁、告警立即跳转；绑定清单走专用包（id 21）；中控本身不设权限门——巡屏是“看”，不是凭证\n合成：3 铁锭 + 2 红石 + 玻璃板 + 监视器\n配方模板卡 rbmkrecipecard（新物品）​\n与拷贝卡反路线：黑名单快照整张屏——除供电/能量/运行刻/告警缓存/消息/密码/归属/倾斜角/媒体播放态/PPT 页码和 TileEntity 身份键（id/x/y/z/ForgeData）外全部入库；自定义屏监视槽清单、媒体文件与音量、PPT 图片模式都随卡走\n潜行右键快照 / 右键粘贴（覆盖子集，跨屏型粘贴安全）/ 潜行右键空气清空；粘贴写审计痕 RECIPEPASTE\n合成：配置拷贝卡 + 2 纸 + 金锭\n签发器防熊三重门\n放置登记归属（NBT 持久化 OwnerUUID/OwnerName）；越权拆除直接拒绝（方块不动）并写 ISSUERBREAKDENIED；爆炸免疫（onBlockExploded 留空），柜台里的空白卡只能走签发流出去\nGUI 统一安全渲染\nGuiDraw 收口：rect 自动补 alpha（原版 drawRect 缺 alpha 会整块画成不可见）、hline/vline/text/textCentered 统一规整颜色、safe() 翻译缺失回退短键；巡屏面板已全量迁移作示范\n网络包瘦身\n监视屏高频同步包减重 52 字节：快照 10 个 double→float、tilt",
+          "notesHtml": "<p>17.7-beta 更新日志（中文速览）</p><p>版本横幅：原 17.7（权限收尾/审计/回放/巡屏）与 17.8（模板卡/防熊/GUI 中枢/包瘦身/手册卷三）合并发布，版本号统一为 17.7-beta。</p><p>权限收尾 · 审计日志</p><p>所有特权动作留痕：发卡（按批次含失败数）、作废、持卡调屏、黑客申请/投票/否决/结果、屏被黑与被修复、密码通过、签发器被拆卡落地</p><p>写入存档目录 rbmk_audit.log：追加写、4MB 轮转一代、即写即刷崩服不丢；/rbmkaudit [条数]（权限等级 2）游戏内直接翻流水</p><p>有意不记录的内容：创造模式发卡、聊天栏可见的广播——记的是「改变权限或伪造数据」的动作，玩家名+坐标可 grep</p><p>历史曲线回放（曲线屏）​</p><p>通电曲线屏滚滚轮：上滚倒带（每格 1 秒）、下滚前进、到 0 恢复实时；黄字横幅 REPLAY t-XXs；三条曲线与末值读数按回放点截取</p><p>零网络包零 GUI：回放指针存在客户端画布里，服务器完全无感知；滚轮事件被吞掉，不会误滚热键栏；采样照常进行，只是“倒带看录像”不是暂停</p><p>巡屏中控 rbmk_patrol（新方块）​</p><p>潜行右键扫描 24 格绑 4 槽（NBT 落盘）；右键开只读面板：每屏一行（类型/坐标/告警等级/柱温·通量），点行看详情（状态+柱温历史小图，复用客户端自采历史，零额外同步）</p><p>自动轮播 5 秒换屏，谁告警看谁、告警立即跳转；绑定清单走专用包（id 21）；中控本身不设权限门——巡屏是“看”，不是凭证</p><p>合成：3 铁锭 + 2 红石 + 玻璃板 + 监视器</p><p>配方模板卡 rbmk_recipe_card（新物品）​</p><p>与拷贝卡反路线：黑名单快照整张屏——除供电/能量/运行刻/告警缓存/消息/密码/归属/倾斜角/媒体播放态/PPT 页码和 TileEntity 身份键（id/x/y/z/ForgeData）外全部入库；自定义屏监视槽清单、媒体文件与音量、PPT 图片模式都随卡走</p><p>潜行右键快照 / 右键粘贴（覆盖子集，跨屏型粘贴安全）/ 潜行右键空气清空；粘贴写审计痕 RECIPE_PASTE</p><p>合成：配置拷贝卡 + 2 纸 + 金锭</p><p>签发器防熊三重门</p><p>放置登记归属（NBT 持久化 OwnerUUID/OwnerName）；越权拆除直接拒绝（方块不动）并写 ISSUER_BREAK_DENIED；爆炸免疫（onBlockExploded 留空），柜台里的空白卡只能走签发流出去</p><p>GUI 统一安全渲染</p><p>GuiDraw 收口：rect 自动补 alpha（原版 drawRect 缺 alpha 会整块画成不可见）、hline/vline/text/textCentered 统一规整颜色、safe() 翻译缺失回退短键；巡屏面板已全量迁移作示范</p><p>网络包瘦身</p><p>监视屏高频同步包减重 52 字节：快照 10 个 double→float、tilt/告警级/红石强度/供电档降为单字节；id 8..11 四个包从 preInit 收编进 ModNetwork.init（id 不变）</p><p>⚠️ 线上格式有变：新旧版本客户端与服务器不可互通</p><p>手册卷三 rbmk_manual_vol3（新物品）​</p><p>《RBMK 管理员手册》：签发规程、工牌语义、审计、巡屏、回放、审批流、两卡分工、防熊清单、排障</p><p>合成：书 + 黑色染料 + 2 纸 + 铁锭</p><p>配方入书</p><p>卷一 14→18 页（附录A 屏 / B 终端 / C 告警 + 卷终页）；卷三 12→15 页（附录A 权限 / B 巡检 / C 手册）；每条都对照 jar 内真实配方 JSON 誊写</p><p>本轮版本收尾顺带的：mcmod.info 非法 JSON 根治（去掉 expand 模板，版本号硬编码 17.7-beta）、网络注册表过时注释更正、全库版本号五处统一。</p>"
+        },
+        {
+          "id": "rbmk-monitor#17.6",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "17.6",
+          "version": "17.6",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v17.6",
+          "publishedAt": "2026-11-22T11:17:09+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/17.6",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-17.6.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/17.6/RBMK-Monitor-17.6.jar",
+              "mirrors": null
+            },
+            {
+              "name": "RBMK-Monitor-17.6-src (4).zip",
+              "kind": "pack",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/17.6/RBMK-Monitor-17.6-src%20(4).zip",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "17.6 更新内容（changelog 第 4–447 行）\n🆕 告警灯重做（本版本开头的大段）​\n光锥四种模式：Auto / FBO / Cone / Glow（新增，唯一兼容光影包的路径，带真实 UV 贴图）\n光影包检测从根上修复（原反射写错包名从未生效过）\nGL 状态泄漏修复（渲染后恢复现场而非硬编码默认值）\n换回原版 jiezhimod 实现：48 边圆柱灯体、六向安装、逐灯相位错开、染料直刷\n控制面板：RGB/转速/开关/警报联动/光锥切换/触发模式（右键/潜行右键/红石/任意）\n修了换实现过程中发现的 18 个 bug（列表见 changelog 171–219 行）\n🆕 四件手持物品 + 操作员工牌 + 签发器\n配置拷贝卡、手持检测仪（纯反射）、手册卷一/卷二（只读成书）、告警扩音器\n工牌（rbmkopcard）：签发后手持即视作模组管理员，扣次数、档位掩码\n签发器（1×1）：单槽空白卡、次数设置、档位勾选、在线玩家搜索授权、结果区回显产出卡\n🐱‍💻 黑客玩法审批\n默认关；双击工牌申请，全票开启（一票否决）/单票关闭，60s 超时，写回 cfg\n申请对话框特意做成 GuiContainer（窗口属性只喂 GuiContainer）\n🔧 Bug 排查与真机编译修复\n全量排查修了 3 个缺陷（静态上下文调用、取卡不标脏、列表滚动越界）\n真实 ForgeGradle 构建揪出 15 处 API 名错误（GuiContainer 包名、ItemWrittenBook、translateToLocalFormatted、Vec3d.length() 等），最终 BUILD SUCCESSFUL，产出 1.4MB jar\n其他：网络包 id 15–20、+70 语言键、全物品配方补齐、主 BGM 从 jar 移除（省 2.88MB）、版本号统一 17.6。",
+          "notesHtml": "<p>17.6 更新内容（changelog 第 4–447 行）</p><p>🆕 告警灯重做（本版本开头的大段）​</p><p>光锥四种模式：Auto / FBO / Cone / Glow（新增，唯一兼容光影包的路径，带真实 UV 贴图）</p><p>光影包检测从根上修复（原反射写错包名从未生效过）</p><p>GL 状态泄漏修复（渲染后恢复现场而非硬编码默认值）</p><p>换回原版 jiezhimod 实现：48 边圆柱灯体、六向安装、逐灯相位错开、染料直刷</p><p>控制面板：RGB/转速/开关/警报联动/光锥切换/触发模式（右键/潜行右键/红石/任意）</p><p>修了换实现过程中发现的 18 个 bug（列表见 changelog 171–219 行）</p><p>🆕 四件手持物品 + 操作员工牌 + 签发器</p><p>配置拷贝卡、手持检测仪（纯反射）、手册卷一/卷二（只读成书）、告警扩音器</p><p>工牌（rbmk_op_card）：签发后手持即视作模组管理员，扣次数、档位掩码</p><p>签发器（1×1）：单槽空白卡、次数设置、档位勾选、在线玩家搜索授权、结果区回显产出卡</p><p>🐱‍💻 黑客玩法审批</p><p>默认关；双击工牌申请，全票开启（一票否决）/单票关闭，60s 超时，写回 cfg</p><p>申请对话框特意做成 GuiContainer（窗口属性只喂 GuiContainer）</p><p>🔧 Bug 排查与真机编译修复</p><p>全量排查修了 3 个缺陷（静态上下文调用、取卡不标脏、列表滚动越界）</p><p>真实 ForgeGradle 构建揪出 15 处 API 名错误（GuiContainer 包名、ItemWrittenBook、translateToLocalFormatted、Vec3d.length() 等），最终 BUILD SUCCESSFUL，产出 1.4MB jar</p><p>其他：网络包 id 15–20、+70 语言键、全物品配方补齐、主 BGM 从 jar 移除（省 2.88MB）、版本号统一 17.6。</p>"
+        },
+        {
+          "id": "rbmk-monitor#17.5",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "17.5",
+          "version": "17.5",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v17.5",
+          "publishedAt": "2026-11-21T16:32:41+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/17.5",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-17.5.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/17.5/RBMK-Monitor-17.5.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "8 个真实版显示屏、双路供电、三态电源、单击和双击交互与黑屏渲染，接着是这轮修掉的 11 个问题。包括遥控器绑定失败（HBM 控制台 onBlockActivated 返回 true，导致 onItemUse 被跳过，改为拦截 RightClickBlock）、绑定后空白（refresh() 没有异常保护，拆成 refresh() + refreshBody() 并在 finally 里强制发包）、bindSource 的维度记错、放置后永不上电、双击改为用 getTotalWorldTime()、BlockRbmkPptScreen 缺双参构造器、RealPowerStatus 空指针、渲染器空判断顺序、FE 持久化、capability 缓存、PPT 键名去掉 (H)(F)(M)。",
+          "notesHtml": "<p>8 个真实版显示屏、双路供电、三态电源、单击和双击交互与黑屏渲染，接着是这轮修掉的 11 个问题。包括遥控器绑定失败（HBM 控制台 onBlockActivated 返回 true，导致 onItemUse 被跳过，改为拦截 RightClickBlock）、绑定后空白（refresh() 没有异常保护，拆成 refresh() + refreshBody() 并在 finally 里强制发包）、bindSource 的维度记错、放置后永不上电、双击改为用 getTotalWorldTime()、BlockRbmkPptScreen 缺双参构造器、RealPowerStatus 空指针、渲染器空判断顺序、FE 持久化、capability 缓存、PPT 键名去掉 (H)(F)(M)。</p>"
+        },
+        {
+          "id": "rbmk-monitor#17.4",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "17.4",
+          "version": "17.4",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "v17.4",
+          "publishedAt": "2026-11-20T22:54:49+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/17.4",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-17.4.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/17.4/RBMK-Monitor-17.4.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "v17.4 · 刷新率调节器（两个版本 + 权限认证）\n一块屏的刷新间隔，决定服务端多久扫一次堆芯。以前这个值只能靠 config/jiezhirbmkmod.cfg 一刀切，谁都没法单独调某一块屏。这一版把它做成了手上能拿的物品：潜行 + 右键对准屏幕，档位就往上跳一格，聊天栏回一句坐标和结果。\n同时做了两件事，让这件东西在服务器上不至于出乱子：一件给 OP，一件给所有人，并且两者都有身份校验。\n1. 完整版（rbmkrefreshtuner）：五档，仅限 OP\n档位\n刷新间隔\n说明\n默认\n本屏出厂值（通常 200 ms）\n放置时快照下来的值\n低\n500 ms\n降频，省服务端负载\n中\n300 ms\n降频\n高\n100 ms\n提频，看细节\n超高\n50 ms\n等于每 tick 刷新，柱子多时吃服务器\n- 循环顺序：默认 → 低 → 中 → 高 → 超高 → 默认\n- 仅限权限等级 2（和 /gamemode 同一条线）\n- 普通玩家拿着它蹲下右键，会被直接拒绝：屏幕一个数值都不动，聊天栏红字回一句「调节失败：需要管理员权限」，后面灰色小字提示改用普通版\n2. 普通版（rbmkrefreshtunerbasic）：四档，任何人可用\n档位\n刷新间隔\n默认\n本屏出厂值（通常 200 ms）\n低\n500 ms\n中\n300 ms\n中高\n250 ms\n- 循环顺序：默认 → 低 → 中 → 中高 → 默认\n- 没有 高（100 ms）和 超高（50 ms），这是它和完整版的唯一区别\n- 不需要 OP，任何玩家都能用；OP 拿它也是这四档\n- 两版贴图、合成表都不同，普通版便宜些：铁锭 + 红石 + 玻璃板 + 石按钮\n3. 「默认」档到底指什么\n不是\"当前配置里的值\"，是这块屏第一次保存时快照下来的出厂值（存在 NBT 的 BaseRefreshMs 里）。\n所以服主后来把配置从 200 改成 300，已经放下的屏点\"默认\"仍然回到 200——不会因为改配置就把玩家之前的选择偷偷改名。想改老屏，拿调节器手动调。\n4. 顺手修的两个问题\n客户端不刷新：MessageRbmkMonitorScreen 里 refreshMs 字段读出来之后被丢掉了，从没调过 setClientRefreshMs。结果调完档位，屏幕看起来没反应，要重新载入才生效。现在收到包就应用。\n局域网访客被当成 OP：单人存档开局域网后，集成服务器仍然报告 isSinglePlayer() == true。如果只按这个判，加进来的朋友会被当成房主，能直接把屏拉到 50 ms。改成比对 getServerOwner() 的玩家名（大小写不敏感）：只有房主本人算 OP，访客要么被 /op，要么只能用普通版。专用服务器上仍走正常 OP 名单。\n5. 详细的权限矩阵\n玩家身份\n完整版（五档）\n普通版（四档）\n服务器",
+          "notesHtml": "<p>v17.4 · 刷新率调节器（两个版本 + 权限认证）</p><p>一块屏的刷新间隔，决定服务端多久扫一次堆芯。以前这个值只能靠 config/jiezhirbmkmod.cfg 一刀切，谁都没法单独调某一块屏。这一版把它做成了手上能拿的物品：潜行 + 右键对准屏幕，档位就往上跳一格，聊天栏回一句坐标和结果。</p><p>同时做了两件事，让这件东西在服务器上不至于出乱子：一件给 OP，一件给所有人，并且两者都有身份校验。</p><p>1. 完整版（rbmk_refresh_tuner）：五档，仅限 OP</p><p>档位</p><p>刷新间隔</p><p>说明</p><p>默认</p><p>本屏出厂值（通常 200 ms）</p><p>放置时快照下来的值</p><p>低</p><p>500 ms</p><p>降频，省服务端负载</p><p>中</p><p>300 ms</p><p>降频</p><p>高</p><p>100 ms</p><p>提频，看细节</p><p>超高</p><p>50 ms</p><p>等于每 tick 刷新，柱子多时吃服务器</p><ul><li>循环顺序：默认 → 低 → 中 → 高 → 超高 → 默认</li><li>仅限权限等级 2（和 /gamemode 同一条线）</li><li>普通玩家拿着它蹲下右键，会被直接拒绝：屏幕一个数值都不动，聊天栏红字回一句「调节失败：需要管理员权限」，后面灰色小字提示改用普通版</li></ul><p>2. 普通版（rbmk_refresh_tuner_basic）：四档，任何人可用</p><p>档位</p><p>刷新间隔</p><p>默认</p><p>本屏出厂值（通常 200 ms）</p><p>低</p><p>500 ms</p><p>中</p><p>300 ms</p><p>中高</p><p>250 ms</p><ul><li>循环顺序：默认 → 低 → 中 → 中高 → 默认</li><li>没有 高（100 ms）和 超高（50 ms），这是它和完整版的唯一区别</li><li>不需要 OP，任何玩家都能用；OP 拿它也是这四档</li><li>两版贴图、合成表都不同，普通版便宜些：铁锭 + 红石 + 玻璃板 + 石按钮</li></ul><p>3. 「默认」档到底指什么</p><p>不是&quot;当前配置里的值&quot;，是这块屏第一次保存时快照下来的出厂值（存在 NBT 的 BaseRefreshMs 里）。</p><p>所以服主后来把配置从 200 改成 300，已经放下的屏点&quot;默认&quot;仍然回到 200——不会因为改配置就把玩家之前的选择偷偷改名。想改老屏，拿调节器手动调。</p><p>4. 顺手修的两个问题</p><p>客户端不刷新：MessageRbmkMonitorScreen 里 refreshMs 字段读出来之后被丢掉了，从没调过 setClientRefreshMs。结果调完档位，屏幕看起来没反应，要重新载入才生效。现在收到包就应用。</p><p>局域网访客被当成 OP：单人存档开局域网后，集成服务器仍然报告 isSinglePlayer() == true。如果只按这个判，加进来的朋友会被当成房主，能直接把屏拉到 50 ms。改成比对 getServerOwner() 的玩家名（大小写不敏感）：只有房主本人算 OP，访客要么被 /op，要么只能用普通版。专用服务器上仍走正常 OP 名单。</p><p>5. 详细的权限矩阵</p><p>玩家身份</p><p>完整版（五档）</p><p>普通版（四档）</p><p>服务器 OP / 管理员</p><p>√ 五档，可到超高 50 ms</p><p>√ 四档，只是没有高 / 超高</p><p>普通玩家（非 OP）</p><p>× 拒绝，屏幕数值不变</p><p>√ 四档，最高 250 ms</p><p>单人存档房主</p><p>√ 视同 OP（无需开作弊）</p><p>√ 四档</p><p>局域网加入的访客</p><p>× 不算房主，需被 OP</p><p>√ 四档</p><p>拒绝时不改任何数值，也不用重新放置屏幕。</p><p>兼容性</p><ul><li>存档、TileEntity NBT：只新增两个键（BaseRefreshMs、RefreshTier），旧屏读不到就走默认值，行为与升级前完全一致</li><li>配置文件：零改动</li><li>网络包：只多用了原有的 refreshMs 字段，没有改包结构</li><li>两件物品都是新增注册名，不会和旧存档冲突</li></ul><p>验证</p><ul><li>用真实 TileRbmkMonitorScreen 的档位方法（脚本直接抽取，不是重写）跑了 380 项穷举：7 种出厂值 × 2 种身份 × 6 种起始档位 × 2 个物品，确认非 OP 用完整版永远不动屏幕、普通版永远进不了高/超高、间隔永远在 50–1000 ms 内</li><li>33 项场景：含单人无作弊、专用服务器、局域网房主、局域网访客、房主名大小写不同</li><li>出厂值设成 250 ms 时，「中高」和「默认」数值相同，档位仍能正确读回默认，下一次点击走「低」而不是弹回「中高」</li></ul><p>升级方式：gradlew.bat clean build → build/libs/RBMK-Monitor-17.4.jar，替换掉旧 jar 即可。</p><p>游戏内拿到物品：</p><p>/give @p jiezhirbmkmod:rbmk_refresh_tuner        完整版（OP）</p><p>/give @p jiezhirbmkmod:rbmk_refresh_tuner_basic  普通版（所有人）</p>"
+        }
+      ],
+      "latest": {
+        "id": "rbmk-monitor#18.9.0",
+        "modId": "rbmk-monitor",
+        "platform": "gitee",
+        "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+        "tag": "18.9.0",
+        "version": "18.9.0",
+        "channel": "release",
+        "hotfix": false,
+        "major": false,
+        "unstable": false,
+        "name": "RBMK Monitor v18.9.0 · 值班日志成就",
+        "publishedAt": "2026-12-18T19:55:09+08:00",
+        "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.9.0",
+        "prerelease": false,
+        "draft": false,
+        "assets": [
+          {
+            "name": "RBMK-Monitor-18.9.0.jar",
+            "kind": "mod",
+            "size": 0,
+            "downloads": null,
+            "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.9.0/RBMK-Monitor-18.9.0.jar",
+            "mirrors": null
+          }
+        ],
+        "downloads": null,
+        "notesText": "v18.9.0 - 值班日志成就系统\n- 原版成就页单开一页，1012 项成就分四大主题\n- 链式进阶：完成一个解锁升级版（17条链）\n- 通用计数器引擎判定，纯数据无新增物品\n- 名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项\n署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi\n原作：https://gitee.com/jiezhi-bililbli/a-polluted-world",
+        "notesHtml": "<p>v18.9.0 - 值班日志成就系统</p><ul><li>原版成就页单开一页，1012 项成就分四大主题</li><li>链式进阶：完成一个解锁升级版（17条链）</li><li>通用计数器引擎判定，纯数据无新增物品</li><li>名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项</li></ul><p>署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi</p><p>原作：https://gitee.com/jiezhi-bililbli/a-polluted-world</p>"
+      },
       "downloads": null,
       "mirror": null,
       "pendingTag": null,
-      "error": "HTTP 403 Forbidden"
+      "error": null,
+      "licenseSource": "repo"
     },
     {
       "id": "hbmzz",
