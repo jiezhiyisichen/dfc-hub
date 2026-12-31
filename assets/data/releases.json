@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T10:37:58.835Z",
+  "generatedAt": "2026-12-31T18:37:41.808Z",
   "source": {
     "tool": "jiezhiyisichen/DFC-Map-Creation-Tool",
     "api": "https://api.github.com",
@@ -42,7 +42,7 @@
           "name": "JDFTS-Tools-1.12.2-5.9.6.jar",
           "kind": "tool",
           "size": 557369,
-          "downloads": 4,
+          "downloads": 6,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.9.6/JDFTS-Tools-1.12.2-5.9.6.jar",
           "updatedAt": "2026-12-27T14:12:18Z",
           "mirrors": [
@@ -165,7 +165,7 @@
           "name": "JDFTS-Tools-1.12.2-5.9.6.jar",
           "kind": "tool",
           "size": 557369,
-          "downloads": 4,
+          "downloads": 6,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.9.6/JDFTS-Tools-1.12.2-5.9.6.jar",
           "updatedAt": "2026-12-27T14:12:18Z",
           "mirrors": [
@@ -207,7 +207,7 @@
           "name": "JDFTS-Tools-1.12.2-5.9.6.jar",
           "kind": "tool",
           "size": 557369,
-          "downloads": 4,
+          "downloads": 6,
           "url": "https://github.com/jiezhiyisichen/DFC-Map-Creation-Tool/releases/download/v5.9.6/JDFTS-Tools-1.12.2-5.9.6.jar",
           "updatedAt": "2026-12-27T14:12:18Z",
           "mirrors": [
