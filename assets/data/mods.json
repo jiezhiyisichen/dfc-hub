@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T08:06:58.247Z",
+  "generatedAt": "2027-01-01T16:37:44.085Z",
   "count": 3,
   "mods": [
     {
@@ -125,6 +125,36 @@
         "ForgeGradle-example"
       ],
       "releases": [
+        {
+          "id": "rbmk-monitor#18.9.1",
+          "modId": "rbmk-monitor",
+          "platform": "gitee",
+          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
+          "tag": "18.9.1",
+          "version": "18.9.1",
+          "channel": "release",
+          "hotfix": false,
+          "major": false,
+          "unstable": false,
+          "name": "RBMK Monitor v18.9.1 · 修复更新",
+          "publishedAt": "2027-01-01T18:58:46+08:00",
+          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.9.1",
+          "prerelease": false,
+          "draft": false,
+          "assets": [
+            {
+              "name": "RBMK-Monitor-18.9.1.jar",
+              "kind": "mod",
+              "size": 0,
+              "downloads": null,
+              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.9.1/RBMK-Monitor-18.9.1.jar",
+              "mirrors": null
+            }
+          ],
+          "downloads": null,
+          "notesText": "RBMK Monitor v18.9.1（修复更新）\n- 修复真实版屏幕的点亮判定：真实版屏只更新市电状态 realPowerState，旧的 powered 字段始终为 false——切到 ON 后渲染器仍按「待机 POWER」绘制，告警评估、汽笛、红石输出、告警粒子与曲线回放也都被 powered 判定挡住。isPowered() 现在统一为「屏幕是否点亮」（普通屏看旧开关，真实版看市电 ON 档）；相关判定与自定义屏 GUI 的电源按钮一并改走它；真实版屏的 togglePower 改走市电状态机。\n- 修复真实版落地终端放置后默认 ON：终端 tile 的 realPowerState 默认 ON，且不像 4x3 屏那样在放置时置 OFF。现放置即置 OFF，字段默认值也改为 OFF。\n附件：\n- RBMK-Monitor-18.9.1.jar（Forge 1.12.2）\n- RBMK-Monitor-18.9.1-src.zip（源码）\n多人游戏两端都装本模组时版本须完全一致，/rbmkcompat 可查对端版本。",
+          "notesHtml": "<p>RBMK Monitor v18.9.1（修复更新）</p><ul><li>修复真实版屏幕的点亮判定：真实版屏只更新市电状态 realPowerState，旧的 powered 字段始终为 false——切到 ON 后渲染器仍按「待机 POWER」绘制，告警评估、汽笛、红石输出、告警粒子与曲线回放也都被 powered 判定挡住。isPowered() 现在统一为「屏幕是否点亮」（普通屏看旧开关，真实版看市电 ON 档）；相关判定与自定义屏 GUI 的电源按钮一并改走它；真实版屏的 togglePower 改走市电状态机。</li><li>修复真实版落地终端放置后默认 ON：终端 tile 的 realPowerState 默认 ON，且不像 4x3 屏那样在放置时置 OFF。现放置即置 OFF，字段默认值也改为 OFF。</li></ul><p>附件：</p><ul><li>RBMK-Monitor-18.9.1.jar（Forge 1.12.2）</li><li>RBMK-Monitor-18.9.1-src.zip（源码）</li></ul><p>多人游戏两端都装本模组时版本须完全一致，/rbmkcompat 可查对端版本。</p>"
+        },
         {
           "id": "rbmk-monitor#18.9.0",
           "modId": "rbmk-monitor",
@@ -1026,67 +1056,37 @@
           "downloads": null,
           "notesText": "8 个真实版显示屏、双路供电、三态电源、单击和双击交互与黑屏渲染，接着是这轮修掉的 11 个问题。包括遥控器绑定失败（HBM 控制台 onBlockActivated 返回 true，导致 onItemUse 被跳过，改为拦截 RightClickBlock）、绑定后空白（refresh() 没有异常保护，拆成 refresh() + refreshBody() 并在 finally 里强制发包）、bindSource 的维度记错、放置后永不上电、双击改为用 getTotalWorldTime()、BlockRbmkPptScreen 缺双参构造器、RealPowerStatus 空指针、渲染器空判断顺序、FE 持久化、capability 缓存、PPT 键名去掉 (H)(F)(M)。",
           "notesHtml": "<p>8 个真实版显示屏、双路供电、三态电源、单击和双击交互与黑屏渲染，接着是这轮修掉的 11 个问题。包括遥控器绑定失败（HBM 控制台 onBlockActivated 返回 true，导致 onItemUse 被跳过，改为拦截 RightClickBlock）、绑定后空白（refresh() 没有异常保护，拆成 refresh() + refreshBody() 并在 finally 里强制发包）、bindSource 的维度记错、放置后永不上电、双击改为用 getTotalWorldTime()、BlockRbmkPptScreen 缺双参构造器、RealPowerStatus 空指针、渲染器空判断顺序、FE 持久化、capability 缓存、PPT 键名去掉 (H)(F)(M)。</p>"
-        },
-        {
-          "id": "rbmk-monitor#17.4",
-          "modId": "rbmk-monitor",
-          "platform": "gitee",
-          "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
-          "tag": "17.4",
-          "version": "17.4",
-          "channel": "release",
-          "hotfix": false,
-          "major": false,
-          "unstable": false,
-          "name": "v17.4",
-          "publishedAt": "2026-11-20T22:54:49+08:00",
-          "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/17.4",
-          "prerelease": false,
-          "draft": false,
-          "assets": [
-            {
-              "name": "RBMK-Monitor-17.4.jar",
-              "kind": "mod",
-              "size": 0,
-              "downloads": null,
-              "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/17.4/RBMK-Monitor-17.4.jar",
-              "mirrors": null
-            }
-          ],
-          "downloads": null,
-          "notesText": "v17.4 · 刷新率调节器（两个版本 + 权限认证）\n一块屏的刷新间隔，决定服务端多久扫一次堆芯。以前这个值只能靠 config/jiezhirbmkmod.cfg 一刀切，谁都没法单独调某一块屏。这一版把它做成了手上能拿的物品：潜行 + 右键对准屏幕，档位就往上跳一格，聊天栏回一句坐标和结果。\n同时做了两件事，让这件东西在服务器上不至于出乱子：一件给 OP，一件给所有人，并且两者都有身份校验。\n1. 完整版（rbmkrefreshtuner）：五档，仅限 OP\n档位\n刷新间隔\n说明\n默认\n本屏出厂值（通常 200 ms）\n放置时快照下来的值\n低\n500 ms\n降频，省服务端负载\n中\n300 ms\n降频\n高\n100 ms\n提频，看细节\n超高\n50 ms\n等于每 tick 刷新，柱子多时吃服务器\n- 循环顺序：默认 → 低 → 中 → 高 → 超高 → 默认\n- 仅限权限等级 2（和 /gamemode 同一条线）\n- 普通玩家拿着它蹲下右键，会被直接拒绝：屏幕一个数值都不动，聊天栏红字回一句「调节失败：需要管理员权限」，后面灰色小字提示改用普通版\n2. 普通版（rbmkrefreshtunerbasic）：四档，任何人可用\n档位\n刷新间隔\n默认\n本屏出厂值（通常 200 ms）\n低\n500 ms\n中\n300 ms\n中高\n250 ms\n- 循环顺序：默认 → 低 → 中 → 中高 → 默认\n- 没有 高（100 ms）和 超高（50 ms），这是它和完整版的唯一区别\n- 不需要 OP，任何玩家都能用；OP 拿它也是这四档\n- 两版贴图、合成表都不同，普通版便宜些：铁锭 + 红石 + 玻璃板 + 石按钮\n3. 「默认」档到底指什么\n不是\"当前配置里的值\"，是这块屏第一次保存时快照下来的出厂值（存在 NBT 的 BaseRefreshMs 里）。\n所以服主后来把配置从 200 改成 300，已经放下的屏点\"默认\"仍然回到 200——不会因为改配置就把玩家之前的选择偷偷改名。想改老屏，拿调节器手动调。\n4. 顺手修的两个问题\n客户端不刷新：MessageRbmkMonitorScreen 里 refreshMs 字段读出来之后被丢掉了，从没调过 setClientRefreshMs。结果调完档位，屏幕看起来没反应，要重新载入才生效。现在收到包就应用。\n局域网访客被当成 OP：单人存档开局域网后，集成服务器仍然报告 isSinglePlayer() == true。如果只按这个判，加进来的朋友会被当成房主，能直接把屏拉到 50 ms。改成比对 getServerOwner() 的玩家名（大小写不敏感）：只有房主本人算 OP，访客要么被 /op，要么只能用普通版。专用服务器上仍走正常 OP 名单。\n5. 详细的权限矩阵\n玩家身份\n完整版（五档）\n普通版（四档）\n服务器",
-          "notesHtml": "<p>v17.4 · 刷新率调节器（两个版本 + 权限认证）</p><p>一块屏的刷新间隔，决定服务端多久扫一次堆芯。以前这个值只能靠 config/jiezhirbmkmod.cfg 一刀切，谁都没法单独调某一块屏。这一版把它做成了手上能拿的物品：潜行 + 右键对准屏幕，档位就往上跳一格，聊天栏回一句坐标和结果。</p><p>同时做了两件事，让这件东西在服务器上不至于出乱子：一件给 OP，一件给所有人，并且两者都有身份校验。</p><p>1. 完整版（rbmk_refresh_tuner）：五档，仅限 OP</p><p>档位</p><p>刷新间隔</p><p>说明</p><p>默认</p><p>本屏出厂值（通常 200 ms）</p><p>放置时快照下来的值</p><p>低</p><p>500 ms</p><p>降频，省服务端负载</p><p>中</p><p>300 ms</p><p>降频</p><p>高</p><p>100 ms</p><p>提频，看细节</p><p>超高</p><p>50 ms</p><p>等于每 tick 刷新，柱子多时吃服务器</p><ul><li>循环顺序：默认 → 低 → 中 → 高 → 超高 → 默认</li><li>仅限权限等级 2（和 /gamemode 同一条线）</li><li>普通玩家拿着它蹲下右键，会被直接拒绝：屏幕一个数值都不动，聊天栏红字回一句「调节失败：需要管理员权限」，后面灰色小字提示改用普通版</li></ul><p>2. 普通版（rbmk_refresh_tuner_basic）：四档，任何人可用</p><p>档位</p><p>刷新间隔</p><p>默认</p><p>本屏出厂值（通常 200 ms）</p><p>低</p><p>500 ms</p><p>中</p><p>300 ms</p><p>中高</p><p>250 ms</p><ul><li>循环顺序：默认 → 低 → 中 → 中高 → 默认</li><li>没有 高（100 ms）和 超高（50 ms），这是它和完整版的唯一区别</li><li>不需要 OP，任何玩家都能用；OP 拿它也是这四档</li><li>两版贴图、合成表都不同，普通版便宜些：铁锭 + 红石 + 玻璃板 + 石按钮</li></ul><p>3. 「默认」档到底指什么</p><p>不是&quot;当前配置里的值&quot;，是这块屏第一次保存时快照下来的出厂值（存在 NBT 的 BaseRefreshMs 里）。</p><p>所以服主后来把配置从 200 改成 300，已经放下的屏点&quot;默认&quot;仍然回到 200——不会因为改配置就把玩家之前的选择偷偷改名。想改老屏，拿调节器手动调。</p><p>4. 顺手修的两个问题</p><p>客户端不刷新：MessageRbmkMonitorScreen 里 refreshMs 字段读出来之后被丢掉了，从没调过 setClientRefreshMs。结果调完档位，屏幕看起来没反应，要重新载入才生效。现在收到包就应用。</p><p>局域网访客被当成 OP：单人存档开局域网后，集成服务器仍然报告 isSinglePlayer() == true。如果只按这个判，加进来的朋友会被当成房主，能直接把屏拉到 50 ms。改成比对 getServerOwner() 的玩家名（大小写不敏感）：只有房主本人算 OP，访客要么被 /op，要么只能用普通版。专用服务器上仍走正常 OP 名单。</p><p>5. 详细的权限矩阵</p><p>玩家身份</p><p>完整版（五档）</p><p>普通版（四档）</p><p>服务器 OP / 管理员</p><p>√ 五档，可到超高 50 ms</p><p>√ 四档，只是没有高 / 超高</p><p>普通玩家（非 OP）</p><p>× 拒绝，屏幕数值不变</p><p>√ 四档，最高 250 ms</p><p>单人存档房主</p><p>√ 视同 OP（无需开作弊）</p><p>√ 四档</p><p>局域网加入的访客</p><p>× 不算房主，需被 OP</p><p>√ 四档</p><p>拒绝时不改任何数值，也不用重新放置屏幕。</p><p>兼容性</p><ul><li>存档、TileEntity NBT：只新增两个键（BaseRefreshMs、RefreshTier），旧屏读不到就走默认值，行为与升级前完全一致</li><li>配置文件：零改动</li><li>网络包：只多用了原有的 refreshMs 字段，没有改包结构</li><li>两件物品都是新增注册名，不会和旧存档冲突</li></ul><p>验证</p><ul><li>用真实 TileRbmkMonitorScreen 的档位方法（脚本直接抽取，不是重写）跑了 380 项穷举：7 种出厂值 × 2 种身份 × 6 种起始档位 × 2 个物品，确认非 OP 用完整版永远不动屏幕、普通版永远进不了高/超高、间隔永远在 50–1000 ms 内</li><li>33 项场景：含单人无作弊、专用服务器、局域网房主、局域网访客、房主名大小写不同</li><li>出厂值设成 250 ms 时，「中高」和「默认」数值相同，档位仍能正确读回默认，下一次点击走「低」而不是弹回「中高」</li></ul><p>升级方式：gradlew.bat clean build → build/libs/RBMK-Monitor-17.4.jar，替换掉旧 jar 即可。</p><p>游戏内拿到物品：</p><p>/give @p jiezhirbmkmod:rbmk_refresh_tuner        完整版（OP）</p><p>/give @p jiezhirbmkmod:rbmk_refresh_tuner_basic  普通版（所有人）</p>"
         }
       ],
       "latest": {
-        "id": "rbmk-monitor#18.9.0",
+        "id": "rbmk-monitor#18.9.1",
         "modId": "rbmk-monitor",
         "platform": "gitee",
         "repo": "baldih/jiezhi-and-baldih-rbmk-monitor",
-        "tag": "18.9.0",
-        "version": "18.9.0",
+        "tag": "18.9.1",
+        "version": "18.9.1",
         "channel": "release",
         "hotfix": false,
         "major": false,
         "unstable": false,
-        "name": "RBMK Monitor v18.9.0 · 值班日志成就",
-        "publishedAt": "2026-12-18T19:55:09+08:00",
-        "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.9.0",
+        "name": "RBMK Monitor v18.9.1 · 修复更新",
+        "publishedAt": "2027-01-01T18:58:46+08:00",
+        "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/tag/18.9.1",
         "prerelease": false,
         "draft": false,
         "assets": [
           {
-            "name": "RBMK-Monitor-18.9.0.jar",
+            "name": "RBMK-Monitor-18.9.1.jar",
             "kind": "mod",
             "size": 0,
             "downloads": null,
-            "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.9.0/RBMK-Monitor-18.9.0.jar",
+            "url": "https://gitee.com/baldih/jiezhi-and-baldih-rbmk-monitor/releases/download/18.9.1/RBMK-Monitor-18.9.1.jar",
             "mirrors": null
           }
         ],
         "downloads": null,
-        "notesText": "v18.9.0 - 值班日志成就系统\n- 原版成就页单开一页，1012 项成就分四大主题\n- 链式进阶：完成一个解锁升级版（17条链）\n- 通用计数器引擎判定，纯数据无新增物品\n- 名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项\n署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi\n原作：https://gitee.com/jiezhi-bililbli/a-polluted-world",
-        "notesHtml": "<p>v18.9.0 - 值班日志成就系统</p><ul><li>原版成就页单开一页，1012 项成就分四大主题</li><li>链式进阶：完成一个解锁升级版（17条链）</li><li>通用计数器引擎判定，纯数据无新增物品</li><li>名字由 4 个 AI 子代理生成 1120 候选筛选 1012 项</li></ul><p>署名：基于《被污染的世界》修改 · 原作者 树上的节枝jiezhi</p><p>原作：https://gitee.com/jiezhi-bililbli/a-polluted-world</p>"
+        "notesText": "RBMK Monitor v18.9.1（修复更新）\n- 修复真实版屏幕的点亮判定：真实版屏只更新市电状态 realPowerState，旧的 powered 字段始终为 false——切到 ON 后渲染器仍按「待机 POWER」绘制，告警评估、汽笛、红石输出、告警粒子与曲线回放也都被 powered 判定挡住。isPowered() 现在统一为「屏幕是否点亮」（普通屏看旧开关，真实版看市电 ON 档）；相关判定与自定义屏 GUI 的电源按钮一并改走它；真实版屏的 togglePower 改走市电状态机。\n- 修复真实版落地终端放置后默认 ON：终端 tile 的 realPowerState 默认 ON，且不像 4x3 屏那样在放置时置 OFF。现放置即置 OFF，字段默认值也改为 OFF。\n附件：\n- RBMK-Monitor-18.9.1.jar（Forge 1.12.2）\n- RBMK-Monitor-18.9.1-src.zip（源码）\n多人游戏两端都装本模组时版本须完全一致，/rbmkcompat 可查对端版本。",
+        "notesHtml": "<p>RBMK Monitor v18.9.1（修复更新）</p><ul><li>修复真实版屏幕的点亮判定：真实版屏只更新市电状态 realPowerState，旧的 powered 字段始终为 false——切到 ON 后渲染器仍按「待机 POWER」绘制，告警评估、汽笛、红石输出、告警粒子与曲线回放也都被 powered 判定挡住。isPowered() 现在统一为「屏幕是否点亮」（普通屏看旧开关，真实版看市电 ON 档）；相关判定与自定义屏 GUI 的电源按钮一并改走它；真实版屏的 togglePower 改走市电状态机。</li><li>修复真实版落地终端放置后默认 ON：终端 tile 的 realPowerState 默认 ON，且不像 4x3 屏那样在放置时置 OFF。现放置即置 OFF，字段默认值也改为 OFF。</li></ul><p>附件：</p><ul><li>RBMK-Monitor-18.9.1.jar（Forge 1.12.2）</li><li>RBMK-Monitor-18.9.1-src.zip（源码）</li></ul><p>多人游戏两端都装本模组时版本须完全一致，/rbmkcompat 可查对端版本。</p>"
       },
       "downloads": null,
       "mirror": null,
@@ -1134,12 +1134,12 @@
               "name": "hbmzz-6.1.7.jar",
               "kind": "mod",
               "size": 38618022,
-              "downloads": 39,
+              "downloads": 45,
               "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.7/hbmzz-6.1.7.jar",
               "mirrors": null
             }
           ],
-          "downloads": 39,
+          "downloads": 45,
           "notesText": "HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色\n面向 Minecraft 1.12.2 / Forge 14.23.5.2847。本版把三处事故时序开放为可调、给广播器加上弹窗颜色，并把 rsaudio / AI 广播的默认 TTS 换成贾维斯音色；官网 OST 同步上线两首新曲。\n 改动一览\n| 项目 | 说明 |\n|---|---|\n| RBMK 跳棒时长 | rbmk.cfg 的 jumpTicks，默认 1200 tick（1 分钟），范围 20–24000 |\n| DFC 融毁阶段 | dfcShutdown.cfg 新增 rearmTicks；连同 retractSeconds / holdSeconds / fallbackTicks 四阶段全可调 |\n| 广播器颜色 | GUI 新增 6 位十六进制颜色框，红石触发的右下角弹窗按所选颜色显示，TTS 同步播报 |\n| 贾维斯音色 | 默认 TTS 模型改为 MIT 的 enGB-jarvis-high，GPL-3.0 分发并保留上游署名 |\n| 官网 OST | 新增 meltdown、startup 两首曲目（HBMZZ 创作，含 ID3 曲名与封面） |\n 分节详述\nRBMK 蒸汽爆炸跳棒时长可调。 蒸汽爆满触发的分级起爆，此前跳棒到掀盖固定 1200 tick。现在由 config/hbmzz/rbmk.cfg 的 jumpTicks 控制，想快一点看爆炸或慢一点留预警窗口都行。扫描间隔、起爆威力等原有配置不变。\nDFC 融毁每阶段时间可调。 自动关停状态机原有 retract（降温坡道）、hold（零度保持）、fallback（无倒计时兜底）三段已可配；本版把最后一段 rearm（完成后重新武装所需的平静时长）从硬编码 200 tick 提升为 rearmTicks 配置项，默认 200（10 秒），范围 20–24000。至此四个阶段全部可调。\n广播器弹窗颜色。 广播器界面新增一个颜色输入框，填 6 位十六进制 RRGGBB（如 3AA0FF），旁边有实时色块。收到红石上升沿时，范围内玩家右下角的弹窗按该颜色绘制左侧强调条，同时用 TTS 念出预设的朗读文本。标题、正文、颜色、朗读文本全部在 GUI 中设置；颜色随网络包与 NBT 一起保存，旧存档缺该字段时回落到默认青蓝。\n贾维斯音色（GPL-3.0）。 rsaudio 与 AI 控制节点的广播默认音色改为 enGB-jarvis-high（钢铁侠 J.A.R.V.I.S. 风格英文音色，源自 MIT 的 piper-jarvis-high）。随附 jarvis-voice/ 分发包：GPL-3.0 全文 + NOTICE（保留上游 MIT 署名，明确未纳入不可再分发的 IndexTTS2.5）+ 参考音频。注意这是英文",
           "notesHtml": "<h4>HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色</h4><p>面向 Minecraft 1.12.2 / Forge 14.23.5.2847。本版把三处事故时序开放为可调、给广播器加上弹窗颜色，并把 rsaudio / AI 广播的默认 TTS 换成贾维斯音色；官网 OST 同步上线两首新曲。</p><h4>改动一览</h4><p>| 项目 | 说明 |</p><p>|---|---|</p><p>| RBMK 跳棒时长 | <code>rbmk.cfg</code> 的 <code>jumpTicks</code>，默认 1200 tick（1 分钟），范围 20–24000 |</p><p>| DFC 融毁阶段 | <code>dfcShutdown.cfg</code> 新增 <code>rearmTicks</code>；连同 <code>retractSeconds</code> / <code>holdSeconds</code> / <code>fallbackTicks</code> 四阶段全可调 |</p><p>| 广播器颜色 | GUI 新增 6 位十六进制颜色框，红石触发的右下角弹窗按所选颜色显示，TTS 同步播报 |</p><p>| 贾维斯音色 | 默认 TTS 模型改为 MIT 的 <code>en_GB-jarvis-high</code>，GPL-3.0 分发并保留上游署名 |</p><p>| 官网 OST | 新增 meltdown、startup 两首曲目（HBMZZ 创作，含 ID3 曲名与封面） |</p><h4>分节详述</h4><p><strong>RBMK 蒸汽爆炸跳棒时长可调。</strong> 蒸汽爆满触发的分级起爆，此前跳棒到掀盖固定 1200 tick。现在由 <code>config/hbmzz/rbmk.cfg</code> 的 <code>jumpTicks</code> 控制，想快一点看爆炸或慢一点留预警窗口都行。扫描间隔、起爆威力等原有配置不变。</p><p><strong>DFC 融毁每阶段时间可调。</strong> 自动关停状态机原有 retract（降温坡道）、hold（零度保持）、fallback（无倒计时兜底）三段已可配；本版把最后一段 rearm（完成后重新武装所需的平静时长）从硬编码 200 tick 提升为 <code>rearmTicks</code> 配置项，默认 200（10 秒），范围 20–24000。至此四个阶段全部可调。</p><p><strong>广播器弹窗颜色。</strong> 广播器界面新增一个颜色输入框，填 6 位十六进制 <code>RRGGBB</code>（如 <code>3AA0FF</code>），旁边有实时色块。收到红石上升沿时，范围内玩家右下角的弹窗按该颜色绘制左侧强调条，同时用 TTS 念出预设的朗读文本。标题、正文、颜色、朗读文本全部在 GUI 中设置；颜色随网络包与 NBT 一起保存，旧存档缺该字段时回落到默认青蓝。</p><p><strong>贾维斯音色（GPL-3.0）。</strong> rsaudio 与 AI 控制节点的广播默认音色改为 <code>en_GB-jarvis-high</code>（钢铁侠 J.A.R.V.I.S. 风格英文音色，源自 MIT 的 piper-jarvis-high）。随附 <code>jarvis-voice/</code> 分发包：GPL-3.0 全文 + NOTICE（保留上游 MIT 署名，明确未纳入不可再分发的 IndexTTS2.5）+ 参考音频。注意这是英文音色，中文朗读请换回中文模型。</p><p><strong>官网新曲。</strong> meltdown（3:00）、startup（2:00）两首已烧录 ID3 曲名、创作人 HBMZZ、HBMZZ OST 专辑与品牌封面，加入官网曲目表并上线。</p><h4>验证</h4><p><code>gradle assemble --offline</code> BUILD SUCCESSFUL；jar 常量池确认 <code>en_GB-jarvis-high.onnx</code> / <code>rearmTicks</code> / <code>getColor</code> 改动到位；官网曲目表 <code>node --check</code> 通过，线上文件与 ID3 已核对。</p><p>---</p><p>| 文件 | 说明 |</p><p>|---|---|</p><p>| <code>hbmzz-6.1.7.jar</code> | 放进 <code>mods/</code> 即可 |</p><p>| <code>hbmzz-6.1.7-sources.jar</code> | 源码，供参考/排查 |</p>"
         },
@@ -1164,12 +1164,12 @@
               "name": "hbmzz-6.1.6.jar",
               "kind": "mod",
               "size": 38616565,
-              "downloads": 22,
+              "downloads": 23,
               "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.6/hbmzz-6.1.6.jar",
               "mirrors": null
             }
           ],
-          "downloads": 22,
+          "downloads": 23,
           "notesText": "只改元数据与图标，游戏内容一行未动。\n六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + H 徽记（电站与原子），只换强调色——本体琥珀、rsaudio 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。\n- 图标落盘：256×256 的 assets/<modid/logo.png，mcmod.info 的 logoFile 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。\n- 顺手修掉一个真 bug：HBMZZPJ-TH 的 processResources 用 expand 时按本机默认编码（GBK）读文件，打进 jar 的 mcmod.info 中文描述变成 HBMZZ 闄勫睘。现在 filteringCharset 钉死 UTF-8。\n- 官网同步：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。\n- 验证：JDK 8 / Gradle 4.10.3 gradle build BUILD SUCCESSFUL；开包确认 logo.png 在位、mcmod.info 的 version / logoFile 正确；syncsite.py --check 与 audithtml.py 全绿。\n同一批发布的附属：hbmzz-addon-0.1.1、hbmzz-mod-cga-0.1.1、HBMZZPJ-TH-1.0.1、hbmzz-rbmk-1.0.2——各自仓库都已发 release。\n已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。",
           "notesHtml": "<p><strong>只改元数据与图标，游戏内容一行未动。</strong></p><p>六个 HBMZZ 容器现在共用一套品牌标识：深底 + 外框 + <code>H</code> 徽记（电站与原子），只换强调色——本体琥珀、<code>rsaudio</code> 朱红、控制台附加包青蓝、聊天平板紫、CGA 橙、RBMK 绿。装进同一套整合包时，模组列表里一眼能认出来源。</p><ul><li><strong>图标落盘</strong>：256×256 的 <code>assets/&lt;modid&gt;/logo.png</code>，<code>mcmod.info</code> 的 <code>logoFile</code> 指过去；jar 根目录另留一份同名文件，兼容直接读根的旧版解析。</li><li><strong>顺手修掉一个真 bug</strong>：HBMZZPJ-TH 的 <code>processResources</code> 用 <code>expand</code> 时按本机默认编码（GBK）读文件，打进 jar 的 <code>mcmod.info</code> 中文描述变成 <code>HBMZZ 闄勫睘</code>。现在 <code>filteringCharset</code> 钉死 UTF-8。</li><li><strong>官网同步</strong>：更新日志补齐缺录的 6.1.4、6.1.5，并加上 6.1.6 一条；站点版本戳对齐 6.1.6。</li><li><strong>验证</strong>：JDK 8 / Gradle 4.10.3 <code>gradle build</code> BUILD SUCCESSFUL；开包确认 <code>logo.png</code> 在位、<code>mcmod.info</code> 的 <code>version</code> / <code>logoFile</code> 正确；<code>sync_site.py --check</code> 与 <code>audit_html.py</code> 全绿。</li></ul><p>同一批发布的附属：<code>hbmzz-addon-0.1.1</code>、<code>hbmzz-mod-cga-0.1.1</code>、<code>HBMZZPJ-TH-1.0.1</code>、<code>hbmzz-rbmk-1.0.2</code>——各自仓库都已发 release。</p><p>已装 6.1.5 的玩家：只有图标和元数据变化，不换 jar 也不影响游戏。</p>"
         },
@@ -2051,16 +2051,16 @@
             "name": "hbmzz-6.1.7.jar",
             "kind": "mod",
             "size": 38618022,
-            "downloads": 39,
+            "downloads": 45,
             "url": "https://github.com/YSB-NOYB/HBMZZ-MOD/releases/download/v6.1.7/hbmzz-6.1.7.jar",
             "mirrors": null
           }
         ],
-        "downloads": 39,
+        "downloads": 45,
         "notesText": "HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色\n面向 Minecraft 1.12.2 / Forge 14.23.5.2847。本版把三处事故时序开放为可调、给广播器加上弹窗颜色，并把 rsaudio / AI 广播的默认 TTS 换成贾维斯音色；官网 OST 同步上线两首新曲。\n 改动一览\n| 项目 | 说明 |\n|---|---|\n| RBMK 跳棒时长 | rbmk.cfg 的 jumpTicks，默认 1200 tick（1 分钟），范围 20–24000 |\n| DFC 融毁阶段 | dfcShutdown.cfg 新增 rearmTicks；连同 retractSeconds / holdSeconds / fallbackTicks 四阶段全可调 |\n| 广播器颜色 | GUI 新增 6 位十六进制颜色框，红石触发的右下角弹窗按所选颜色显示，TTS 同步播报 |\n| 贾维斯音色 | 默认 TTS 模型改为 MIT 的 enGB-jarvis-high，GPL-3.0 分发并保留上游署名 |\n| 官网 OST | 新增 meltdown、startup 两首曲目（HBMZZ 创作，含 ID3 曲名与封面） |\n 分节详述\nRBMK 蒸汽爆炸跳棒时长可调。 蒸汽爆满触发的分级起爆，此前跳棒到掀盖固定 1200 tick。现在由 config/hbmzz/rbmk.cfg 的 jumpTicks 控制，想快一点看爆炸或慢一点留预警窗口都行。扫描间隔、起爆威力等原有配置不变。\nDFC 融毁每阶段时间可调。 自动关停状态机原有 retract（降温坡道）、hold（零度保持）、fallback（无倒计时兜底）三段已可配；本版把最后一段 rearm（完成后重新武装所需的平静时长）从硬编码 200 tick 提升为 rearmTicks 配置项，默认 200（10 秒），范围 20–24000。至此四个阶段全部可调。\n广播器弹窗颜色。 广播器界面新增一个颜色输入框，填 6 位十六进制 RRGGBB（如 3AA0FF），旁边有实时色块。收到红石上升沿时，范围内玩家右下角的弹窗按该颜色绘制左侧强调条，同时用 TTS 念出预设的朗读文本。标题、正文、颜色、朗读文本全部在 GUI 中设置；颜色随网络包与 NBT 一起保存，旧存档缺该字段时回落到默认青蓝。\n贾维斯音色（GPL-3.0）。 rsaudio 与 AI 控制节点的广播默认音色改为 enGB-jarvis-high（钢铁侠 J.A.R.V.I.S. 风格英文音色，源自 MIT 的 piper-jarvis-high）。随附 jarvis-voice/ 分发包：GPL-3.0 全文 + NOTICE（保留上游 MIT 署名，明确未纳入不可再分发的 IndexTTS2.5）+ 参考音频。注意这是英文",
         "notesHtml": "<h4>HBMZZ 6.1.7 — 可调时序、弹窗颜色与贾维斯音色</h4><p>面向 Minecraft 1.12.2 / Forge 14.23.5.2847。本版把三处事故时序开放为可调、给广播器加上弹窗颜色，并把 rsaudio / AI 广播的默认 TTS 换成贾维斯音色；官网 OST 同步上线两首新曲。</p><h4>改动一览</h4><p>| 项目 | 说明 |</p><p>|---|---|</p><p>| RBMK 跳棒时长 | <code>rbmk.cfg</code> 的 <code>jumpTicks</code>，默认 1200 tick（1 分钟），范围 20–24000 |</p><p>| DFC 融毁阶段 | <code>dfcShutdown.cfg</code> 新增 <code>rearmTicks</code>；连同 <code>retractSeconds</code> / <code>holdSeconds</code> / <code>fallbackTicks</code> 四阶段全可调 |</p><p>| 广播器颜色 | GUI 新增 6 位十六进制颜色框，红石触发的右下角弹窗按所选颜色显示，TTS 同步播报 |</p><p>| 贾维斯音色 | 默认 TTS 模型改为 MIT 的 <code>en_GB-jarvis-high</code>，GPL-3.0 分发并保留上游署名 |</p><p>| 官网 OST | 新增 meltdown、startup 两首曲目（HBMZZ 创作，含 ID3 曲名与封面） |</p><h4>分节详述</h4><p><strong>RBMK 蒸汽爆炸跳棒时长可调。</strong> 蒸汽爆满触发的分级起爆，此前跳棒到掀盖固定 1200 tick。现在由 <code>config/hbmzz/rbmk.cfg</code> 的 <code>jumpTicks</code> 控制，想快一点看爆炸或慢一点留预警窗口都行。扫描间隔、起爆威力等原有配置不变。</p><p><strong>DFC 融毁每阶段时间可调。</strong> 自动关停状态机原有 retract（降温坡道）、hold（零度保持）、fallback（无倒计时兜底）三段已可配；本版把最后一段 rearm（完成后重新武装所需的平静时长）从硬编码 200 tick 提升为 <code>rearmTicks</code> 配置项，默认 200（10 秒），范围 20–24000。至此四个阶段全部可调。</p><p><strong>广播器弹窗颜色。</strong> 广播器界面新增一个颜色输入框，填 6 位十六进制 <code>RRGGBB</code>（如 <code>3AA0FF</code>），旁边有实时色块。收到红石上升沿时，范围内玩家右下角的弹窗按该颜色绘制左侧强调条，同时用 TTS 念出预设的朗读文本。标题、正文、颜色、朗读文本全部在 GUI 中设置；颜色随网络包与 NBT 一起保存，旧存档缺该字段时回落到默认青蓝。</p><p><strong>贾维斯音色（GPL-3.0）。</strong> rsaudio 与 AI 控制节点的广播默认音色改为 <code>en_GB-jarvis-high</code>（钢铁侠 J.A.R.V.I.S. 风格英文音色，源自 MIT 的 piper-jarvis-high）。随附 <code>jarvis-voice/</code> 分发包：GPL-3.0 全文 + NOTICE（保留上游 MIT 署名，明确未纳入不可再分发的 IndexTTS2.5）+ 参考音频。注意这是英文音色，中文朗读请换回中文模型。</p><p><strong>官网新曲。</strong> meltdown（3:00）、startup（2:00）两首已烧录 ID3 曲名、创作人 HBMZZ、HBMZZ OST 专辑与品牌封面，加入官网曲目表并上线。</p><h4>验证</h4><p><code>gradle assemble --offline</code> BUILD SUCCESSFUL；jar 常量池确认 <code>en_GB-jarvis-high.onnx</code> / <code>rearmTicks</code> / <code>getColor</code> 改动到位；官网曲目表 <code>node --check</code> 通过，线上文件与 ID3 已核对。</p><p>---</p><p>| 文件 | 说明 |</p><p>|---|---|</p><p>| <code>hbmzz-6.1.7.jar</code> | 放进 <code>mods/</code> 即可 |</p><p>| <code>hbmzz-6.1.7-sources.jar</code> | 源码，供参考/排查 |</p>"
       },
-      "downloads": 421,
+      "downloads": 428,
       "mirror": null,
       "pendingTag": null,
       "error": null,
